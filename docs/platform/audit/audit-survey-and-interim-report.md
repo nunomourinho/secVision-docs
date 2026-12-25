@@ -9,7 +9,6 @@ Num diagnóstico de preparação responde-se na escala do levantamento prelimina
 
 **Governar** > **Auditoria e Melhoria** > **Auditorias internas**, numa auditoria aberta (ver {doc}`internal-audit`).
 
-<!-- figuras: capturas/auditoria-levantamento -->
 
 ## A escala do levantamento
 
@@ -72,6 +71,58 @@ Os botões **Relatório DOCX** e **Relatório PDF** existem a partir do momento 
 A conformidade conta-se **por pergunta**: conformes ÷ (conformes + não conformes + observações). Não aplicável e por verificar ficam fora do denominador, que vai sempre escrito ao lado da percentagem. Uma pergunta cujo controlo não tem função do NIST CSF na norma conta no total, aparece como «sem função atribuída» e fica fora do gráfico; com menos de três funções avaliadas o gráfico não se desenha, e o relatório diz porquê.
 
 Com a auditoria **em curso**, o relatório diz-se **intercalar** — na capa, num aviso com o número de perguntas por verificar, no rodapé e no nome do ficheiro. Estes números são derivados no momento e **não entram** na conformidade declarada.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/376-levantamento-e-relatorio-intercalar/01.jpg
+:alt: Governar > Auditoria e melhoria > Auditorias internas
+
+**Governar > Auditoria e melhoria > Auditorias internas** — Em Auditorias internas, Planear auditoria.
+```
+
+```{figure} /_static/img/376-levantamento-e-relatorio-intercalar/02.jpg
+:alt: A checklist do diagnóstico
+
+**A checklist do diagnóstico** — Cada pergunta tem os quatro botões da escala, e ainda observação e não aplicável.
+```
+
+```{figure} /_static/img/376-levantamento-e-relatorio-intercalar/03.jpg
+:alt: As cinco caixas de texto
+
+**As cinco caixas de texto** — Cada pergunta tem cinco caixas, as colunas de um levantamento em Word.
+```
+
+```{figure} /_static/img/376-levantamento-e-relatorio-intercalar/04.jpg
+:alt: Exportar JSON
+
+**Exportar JSON** — Para preencher a checklist noutra ferramenta, com um programa, ou por um colega sem conta, Exportar JSON descarrega-a inteira: cada pergunta com a escala, os cinco textos e as unidades, pelo nome.
+```
+
+```{figure} /_static/img/376-levantamento-e-relatorio-intercalar/05.jpg
+:alt: Importar JSON · respostas escritas para o vídeo
+
+**Importar JSON · respostas escritas para o vídeo** — A equipa de informática preencheu o levantamento num ficheiro destes, a partir de outra auditoria com as mesmas perguntas.
+```
+
+```{figure} /_static/img/376-levantamento-e-relatorio-intercalar/06.jpg
+:alt: Ler primeiro, gravar depois
+
+**Ler primeiro, gravar depois** — Nada é gravado ainda.
+```
+
+```{figure} /_static/img/376-levantamento-e-relatorio-intercalar/07.jpg
+:alt: Relatório DOCX
+
+**Relatório DOCX** — Os botões Relatório DOCX e Relatório PDF existem desde que a auditoria é aberta.
+```
+
+```{figure} /_static/img/376-levantamento-e-relatorio-intercalar/08.jpg
+:alt: O relatório gerado, aberto no LibreOffice e mostrado em imagem
+
+**O relatório gerado, aberto no LibreOffice e mostrado em imagem** — Com a auditoria ainda em curso, o relatório diz-se intercalar: na capa, no aviso com as perguntas por verificar, no rodapé e no nome do ficheiro.
+```
 
 ## Resumo
 

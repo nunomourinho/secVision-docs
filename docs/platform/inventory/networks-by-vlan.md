@@ -9,7 +9,6 @@ A vista **Por VLAN** do Inventário de Redes mostra, VLAN a VLAN, os equipamento
 
 **Identificar** > **Inventário** > **Inventário de Redes**, botão **Por VLAN** (ao lado de **Tabela**).
 
-<!-- figuras: capturas/redes-vlan -->
 
 ## Finalidade
 
@@ -42,6 +41,46 @@ O botão **Relatório Word** gera o documento de segregação de redes e equipam
 4. os equipamentos fora das redes inventariadas;
 5. os equipamentos sem IP registado;
 6. os pares de redes sobrepostas e o método.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/375-redes-por-vlan/01.jpg
+:alt: Identificar > Inventário > Inventário de Redes
+
+**Identificar > Inventário > Inventário de Redes** — Em Identificar, Inventário, Inventário de Redes, a tabela mostra as redes inventariadas, com a gama de endereços e a VLAN de cada uma.
+```
+
+```{figure} /_static/img/375-redes-por-vlan/02.jpg
+:alt: Por VLAN
+
+**Por VLAN** — Cada VLAN abre nas suas redes, e cada rede nos equipamentos do Catálogo de Segurança cujo endereço lá cai.
+```
+
+```{figure} /_static/img/375-redes-por-vlan/03.jpg
+:alt: Fora das redes inventariadas
+
+**Fora das redes inventariadas** — No fim, Fora das redes inventariadas junta os equipamentos com endereço que não cai em nenhuma rede.
+```
+
+```{figure} /_static/img/375-redes-por-vlan/04.jpg
+:alt: Sem IP registado
+
+**Sem IP registado** — Depois, Sem IP registado: os sistemas sem endereço na ficha nem em nenhum ativo importado, de que não se sabe a rede.
+```
+
+```{figure} /_static/img/375-redes-por-vlan/05.jpg
+:alt: Relatório Word
+
+**Relatório Word** — O botão Relatório Word gera o documento de segregação de redes e equipamentos.
+```
+
+```{figure} /_static/img/375-redes-por-vlan/06.jpg
+:alt: O relatório gerado, aberto no LibreOffice e mostrado em imagem
+
+**O relatório gerado, aberto no LibreOffice e mostrado em imagem** — Abre com um resumo e com o diagrama de segregação: uma zona por VLAN, uma caixa por rede, e uma pastilha por equipamento, verde se monitorizado, vermelha se em GAP.
+```
 
 ## Resumo
 

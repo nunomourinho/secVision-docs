@@ -703,5 +703,41 @@
     "youtube": "5uz_7MypLUo",
     "privacidade": "unlisted",
     "legendas": "gravadas"
+  },
+  "518-a-evidencia-de-processos-no-windows": {
+    "titulo": "SecVision — A evidência de processos no Windows",
+    "youtube": "ScsGP1MwV8Q",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "519-o-sysmon-a-parte": {
+    "titulo": "SecVision — O Sysmon, à parte",
+    "youtube": "VrG-I5CT3-s",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "520-os-modos-do-agente-no-windows": {
+    "titulo": "SecVision — Os modos do agente no Windows",
+    "youtube": "zddzY_4zQeA",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "521-falsos-positivos-do-windows-update": {
+    "titulo": "SecVision — Os falsos positivos do Windows Update",
+    "youtube": "uB9tcQ0yxPk",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "523-varios-decoders-e-regras": {
+    "titulo": "SecVision — Vários decoders e várias regras",
+    "youtube": "zhWVw3GNHng",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "366-a-vigia-web": {
+    "titulo": "SecVision — A Vigia Web",
+    "youtube": "Mu7kHOsf_SE",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
   }
 }

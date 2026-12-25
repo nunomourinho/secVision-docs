@@ -11,7 +11,6 @@ Ver primeiro {doc}`web-watch` e {doc}`web-watch-evidence`.
 
 **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web**, sub-separadores **Histórico**, **Por país**, **Pedidos entregues** e **Padrões de deteção** (operador).
 
-<!-- figuras: capturas/vigia-web-rever -->
 
 ## Histórico
 
@@ -73,6 +72,46 @@ Em **Padrões de deteção**, marcar padrões (a caixa do cabeçalho marca a pá
 **Desativar**, sozinho, só faz o padrão deixar de propor: os IPs que já pôs ficam na lista até expirarem. Com um IP inteiro no filtro, cada padrão que o pôs na lista mostra **Retirar este IP**.
 
 **Retirar e não voltar a propor** — nas **Por confirmar**, na linha de um IP aceite ou já na lista, e em **Gestão**, ao apagar um IoC que um padrão lá pôs (**Sim, e não voltar a propor**) — apaga o IoC, rejeita o IP no padrão e em todos os que o tinham aceitado, e regenera os feeds.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/368-a-vigia-web-rever-e-desfazer/01.jpg
+:alt: Vigia Web > Histórico
+
+**Vigia Web > Histórico** — O Histórico é o primeiro sub-separador.
+```
+
+```{figure} /_static/img/368-a-vigia-web-rever-e-desfazer/02.jpg
+:alt: Vigia Web > Por país
+
+**Vigia Web > Por país** — Em Por país, os países de onde vieram os endereços, com quantos alertas e quantos estão na lista.
+```
+
+```{figure} /_static/img/368-a-vigia-web-rever-e-desfazer/03.jpg
+:alt: Vigia Web > Pedidos entregues
+
+**Vigia Web > Pedidos entregues** — Em Pedidos entregues, os caminhos que o servidor entregou com sucesso, no mesmo servidor onde um padrão apanhou erros, e que contêm a expressão desse padrão.
+```
+
+```{figure} /_static/img/368-a-vigia-web-rever-e-desfazer/04.jpg
+:alt: Marcar como legítimos e propor o desbloqueio
+
+**Marcar como legítimos e propor o desbloqueio** — Marcar como legítimos e propor o desbloqueio lista os padrões ativos que contêm esse caminho, com a prova.
+```
+
+```{figure} /_static/img/368-a-vigia-web-rever-e-desfazer/05.jpg
+:alt: Recusado num servidor, entregue noutro
+
+**Recusado num servidor, entregue noutro** — Mas um pedido entregue nem sempre é inocente.
+```
+
+```{figure} /_static/img/368-a-vigia-web-rever-e-desfazer/06.jpg
+:alt: Histórico · origem resposta 2xx legítima
+
+**Histórico · origem resposta 2xx legítima** — De volta ao Histórico, com a origem resposta 2xx legítima: os endereços que saíram, com a decisão e quem a tomou.
+```
 
 ## Resumo
 

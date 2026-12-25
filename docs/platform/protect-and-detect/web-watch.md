@@ -11,7 +11,6 @@ Esta página trata do circuito principal. As outras três páginas da Vigia Web 
 
 **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web** (operador). A Vigia Web abre também diretamente num sub-separador pelo endereço, por exemplo `/ioc?tab=ataques&sub=ip`.
 
-<!-- figuras: capturas/vigia-web -->
 
 ## Os conceitos
 
@@ -99,6 +98,64 @@ As regras da lista são as de sempre: **a whitelist nunca entra**, nem um endere
 ## O que sai
 
 Os IPs entram na lista de IoC — e por isso no feed `enderecos_ip_a_bloquear.txt` que a firewall lê, cerca de 30 segundos depois —, cada um com uma descrição como *Padrão «Ficheiros .env» (GET /.env…) detetado em eventos-ipvn (honeypot) — 3 pedidos, 25/12/2026*. Em **Gestão**, o filtro **Origem: Vigia Web** mostra-os, e cada um leva a marca *Vigia Web* na linha.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/366-a-vigia-web/01.jpg
+:alt: Painel do Wazuh > Threat Hunting · pedidos encenados, endereços de documentação
+
+**Painel do Wazuh > Threat Hunting · pedidos encenados, endereços de documentação** — No painel do Wazuh, os alertas dos servidores web do Instituto.
+```
+
+```{figure} /_static/img/366-a-vigia-web/02.jpg
+:alt: Detetar > IOC & Intelligence > Indicadores de Compromisso > Vigia Web
+
+**Detetar > IOC & Intelligence > Indicadores de Compromisso > Vigia Web** — No SecVision, em Indicadores de Compromisso, o separador Vigia Web abre com a explicação em cinco passos.
+```
+
+```{figure} /_static/img/366-a-vigia-web/03.jpg
+:alt: Recolha de alertas
+
+**Recolha de alertas** — A plataforma lê os alertas do Indexer do Wazuh sozinha, a cada quinze minutos, e cada leitura começa onde a anterior acabou.
+```
+
+```{figure} /_static/img/366-a-vigia-web/04.jpg
+:alt: Por endereço IP
+
+**Por endereço IP** — Em Por endereço IP, cada endereço que fez pedidos suspeitos, com o país, o programa que declarou, os alertas e os servidores.
+```
+
+```{figure} /_static/img/366-a-vigia-web/05.jpg
+:alt: + padrão de deteção
+
+**+ padrão de deteção** — Ao lado do pedido do ficheiro .env, mais padrão de deteção abre o formulário já preenchido.
+```
+
+```{figure} /_static/img/366-a-vigia-web/06.jpg
+:alt: Pré-visualizar
+
+**Pré-visualizar** — Pré-visualizar mostra, sem gravar nada, quantos endereços e que pedidos o padrão apanharia, e em que servidores.
+```
+
+```{figure} /_static/img/366-a-vigia-web/07.jpg
+:alt: Por confirmar
+
+**Por confirmar** — Em Por confirmar, escolhe-se o padrão, e aparecem os endereços que ele propõe.
+```
+
+```{figure} /_static/img/366-a-vigia-web/08.jpg
+:alt: Gestão · Origem Vigia Web
+
+**Gestão · Origem Vigia Web** — Em Gestão, o filtro Origem Vigia Web mostra os endereços que os padrões puseram na lista.
+```
+
+```{figure} /_static/img/366-a-vigia-web/09.jpg
+:alt: Feeds
+
+**Feeds** — Cerca de trinta segundos depois, os feeds regeneram-se, e o endereço está no ficheiro dos endereços a bloquear, que a firewall vai buscar.
+```
 
 ## Resumo
 

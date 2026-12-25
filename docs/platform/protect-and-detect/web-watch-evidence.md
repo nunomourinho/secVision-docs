@@ -11,7 +11,6 @@ Ver primeiro {doc}`web-watch`, com o circuito principal da Vigia Web.
 
 **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web**, sub-separadores **Servidores** e **Padrões de deteção** (operador).
 
-<!-- figuras: capturas/vigia-web-prova -->
 
 ## Onde conta como prova
 
@@ -64,6 +63,58 @@ Cada cartão diz o que o padrão faria aceite tal como está (ação, dias na li
 ## A lista dos padrões
 
 Por baixo das sugestões, os padrões, com quantos IPs apanham e quantos estão na lista, e os **filtros**: nome ou descrição, endereço IP (mostra os padrões que o apanham e os que já o puseram na lista), servidor, dias na lista, modo, ação e estado. A lista tem páginas de 50; marcar padrões abre as **ações em massa** — ver {doc}`web-watch-review`.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/367-a-vigia-web-o-que-conta-como-prova/01.jpg
+:alt: Vigia Web > Servidores
+
+**Vigia Web > Servidores** — Em Servidores, cada servidor que aparece nos alertas, com os pedidos por tecnologia que lá se viram.
+```
+
+```{figure} /_static/img/367-a-vigia-web-o-que-conta-como-prova/02.jpg
+:alt: Declarar perfil · honeypot
+
+**Declarar perfil · honeypot** — O servidor eventos é um clone estático do sítio dos eventos do Instituto: não tem formulários nem PHP.
+```
+
+```{figure} /_static/img/367-a-vigia-web-o-que-conta-como-prova/03.jpg
+:alt: Declarar perfil · normal
+
+**Declarar perfil · normal** — O servidor www é o sítio do Instituto, feito em WordPress.
+```
+
+```{figure} /_static/img/367-a-vigia-web-o-que-conta-como-prova/04.jpg
+:alt: Padrões de deteção > Sugestões do sistema
+
+**Padrões de deteção > Sugestões do sistema** — Em Padrões de deteção, no topo, as sugestões do sistema: assinaturas conhecidas de scanners e de ataques que apareceram nos alertas, cada uma com o porquê, e o que faria se fosse aceite tal como está.
+```
+
+```{figure} /_static/img/367-a-vigia-web-o-que-conta-como-prova/05.jpg
+:alt: Um padrão de tecnologia · phpMyAdmin
+
+**Um padrão de tecnologia · phpMyAdmin** — A sugestão do phpMyAdmin, a ferramenta de administração de bases de dados, é de tecnologia: só conta onde não é servida.
+```
+
+```{figure} /_static/img/367-a-vigia-web-o-que-conta-como-prova/06.jpg
+:alt: Um padrão por user agent
+
+**Um padrão por user agent** — Alguns programas identificam-se no próprio pedido, no user agent.
+```
+
+```{figure} /_static/img/367-a-vigia-web-o-que-conta-como-prova/07.jpg
+:alt: Só no servidor onde foi visto
+
+**Só no servidor onde foi visto** — A página /start.php existe em muitos sítios legítimos.
+```
+
+```{figure} /_static/img/367-a-vigia-web-o-que-conta-como-prova/08.jpg
+:alt: Novo padrão de deteção · varrimento num honeypot
+
+**Novo padrão de deteção · varrimento num honeypot** — Por fim, o varrimento: um padrão especial, que propõe o endereço que pede ao honeypot cinco ou mais caminhos diferentes com erro.
+```
 
 ## Resumo
 

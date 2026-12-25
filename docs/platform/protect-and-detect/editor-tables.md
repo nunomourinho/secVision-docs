@@ -18,7 +18,6 @@ Um levantamento de sistemas afetados, uma matriz de responsabilidades ou uma lis
 
 ## Colar uma tabela
 
-<!-- figuras: capturas/editor-tabelas -->
 
 1. Copie a tabela no Excel, no Word ou numa página web.
 2. Clique no campo com editor, no ponto onde a quer, e cole (**Ctrl+V**).
@@ -50,6 +49,46 @@ Fora de uma tabela, o grupo não aparece.
 - A **pré-visualização** e a **impressão** do relatório mostram a tabela como no editor.
 - No **Word** exportado, a tabela sai com bordas, a linha de cabeçalho repete-se em cada página e as células de cabeçalho levam fundo cinzento.
 - Num documento do SGSI, **⋯** > **Importar Word corrigido** traz as tabelas do corpo de volta, com as células juntas e a linha de cabeçalho: é pelo fundo cinzento que a célula volta a ser de cabeçalho. Num ficheiro escrito de raiz, fora da plataforma, as tabelas são quase sempre a capa e os metadados, e ficam de fora; o ecrã diz quantas.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/374-tabelas-no-editor/01.jpg
+:alt: Detetar > IOC & Intelligence > Relatórios de Recomendações
+
+**Detetar > IOC & Intelligence > Relatórios de Recomendações** — Em Relatórios de Recomendações, cria-se um relatório para o alerta.
+```
+
+```{figure} /_static/img/374-tabelas-no-editor/02.jpg
+:alt: Colar a tabela copiada do Excel · sistemas fictícios
+
+**Colar a tabela copiada do Excel · sistemas fictícios** — No sumário, escreve-se uma frase de contexto e cola-se a tabela copiada da folha de Excel, com Ctrl+V.
+```
+
+```{figure} /_static/img/374-tabelas-no-editor/03.jpg
+:alt: A barra «Tabela:»
+
+**A barra «Tabela:»** — Com o cursor numa célula, aparece a barra Tabela.
+```
+
+```{figure} /_static/img/374-tabelas-no-editor/04.jpg
+:alt: Guardar
+
+**Guardar** — Guardar grava o sumário com a tabela.
+```
+
+```{figure} /_static/img/374-tabelas-no-editor/05.jpg
+:alt: Descarregar .docx
+
+**Descarregar .docx** — A tabela segue para a pré-visualização, para a impressão e para o Word.
+```
+
+```{figure} /_static/img/374-tabelas-no-editor/06.jpg
+:alt: Proteger > SGSI > Procedimentos
+
+**Proteger > SGSI > Procedimentos** — Nos documentos do SGSI é igual.
+```
 
 ## Resumo
 

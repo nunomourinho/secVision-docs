@@ -2623,6 +2623,104 @@
       }
     ]
   },
+  "367-a-vigia-web-o-que-conta-como-prova": {
+    "titulo": "A Vigia Web: o que conta como prova",
+    "pagina": "platform/protect-and-detect/web-watch-evidence",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 298.0,
+    "resumo": "O mesmo pedido é um ataque num servidor e uma visita normal noutro. Declarar cada servidor como honeypot ou normal, com as tecnologias que serve, e criar os padrões que contam onde devem: universais, de tecnologia, por user agent, só num servidor, e o varrimento do honeypot.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 13.23,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 56.76,
+        "titulo": "Os perfis"
+      },
+      {
+        "t": 72.4,
+        "titulo": "Os perfis"
+      },
+      {
+        "t": 98.55,
+        "titulo": "Os perfis"
+      },
+      {
+        "t": 121.99,
+        "titulo": "As sugestões"
+      },
+      {
+        "t": 153.34,
+        "titulo": "Tecnologias"
+      },
+      {
+        "t": 179.77,
+        "titulo": "Outras provas"
+      },
+      {
+        "t": 213.36,
+        "titulo": "Outras provas"
+      },
+      {
+        "t": 238.0,
+        "titulo": "O varrimento"
+      },
+      {
+        "t": 271.49,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "368-a-vigia-web-rever-e-desfazer": {
+    "titulo": "A Vigia Web: rever e desfazer",
+    "pagina": "platform/protect-and-detect/web-watch-review",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 251.6,
+    "resumo": "Um padrão demasiado largo bloqueou utilizadores legítimos. O Histórico diz o que aconteceu e quem decidiu; Por país mostra onde estão; os Pedidos entregues provam que a página era da aplicação e propõem o desbloqueio; e um pedido entregue com sucesso pode também ser um ataque que resultou.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 17.86,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 49.94,
+        "titulo": "O que aconteceu"
+      },
+      {
+        "t": 79.64,
+        "titulo": "Onde estão"
+      },
+      {
+        "t": 110.13,
+        "titulo": "A prova dos pedidos entregues"
+      },
+      {
+        "t": 143.93,
+        "titulo": "A prova dos pedidos entregues"
+      },
+      {
+        "t": 175.48,
+        "titulo": "O caso grave"
+      },
+      {
+        "t": 206.21,
+        "titulo": "O que aconteceu"
+      },
+      {
+        "t": 219.57,
+        "titulo": "Resumo"
+      }
+    ]
+  },
   "374-tabelas-no-editor": {
     "titulo": "As tabelas no editor",
     "pagina": "platform/protect-and-detect/editor-tables",

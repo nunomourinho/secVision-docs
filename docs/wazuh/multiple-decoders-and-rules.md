@@ -7,7 +7,6 @@ Um registo das **Regras de Deteção** pode ter vários decoders e várias regra
 
 A página {doc}`detection-rules` mostra o caminho com a IA: uma linha de log que o Wazuh não conhece, o pedido anonimizado, a resposta separada em blocos e a aplicação. Esta mostra o caso de vários blocos num só registo, com uma aplicação fictícia, o portal de serviços do Instituto (`ipvn-portal`), no Wazuh de teste.
 
-<!-- figuras: img/523-varios-decoders-e-regras -->
 
 ## O conceito
 
@@ -44,6 +43,64 @@ No painel do Wazuh, **Ruleset Test** mostra o que o gestor faz com cada linha:
 
 - **antes**, nenhuma das duas variantes tem decoder («No decoder matched»);
 - **depois**, as duas são descodificadas, com o utilizador (`dstuser`) e o endereço (`srcip`), e a regra de base dispara em cada uma. À terceira falha do mesmo endereço em dois minutos dispara a regra de frequência, com o nível 10.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/523-varios-decoders-e-regras/01.jpg
+:alt: Painel do Wazuh > Ruleset Test · aplicação fictícia
+
+**Painel do Wazuh > Ruleset Test · aplicação fictícia** — No painel do Wazuh, o Ruleset Test mostra o que o gestor faz com uma linha.
+```
+
+```{figure} /_static/img/523-varios-decoders-e-regras/02.jpg
+:alt: Proteger > SOC > Regras de Deteção
+
+**Proteger > SOC > Regras de Deteção** — No SecVision, em Proteger, SOC, Regras de Deteção, colam-se primeiro as linhas de exemplo, uma de cada variante.
+```
+
+```{figure} /_static/img/523-varios-decoders-e-regras/03.jpg
+:alt: Colar XML direto
+
+**Colar XML direto** — Desta vez, o XML já existe: foi escrito pela equipa que mantém o portal.
+```
+
+```{figure} /_static/img/523-varios-decoders-e-regras/04.jpg
+:alt: Decoder(s) e Regra(s) de deteção
+
+**Decoder(s) e Regra(s) de deteção** — Os três decoders ficam no campo dos decoders, e as duas regras, com o grupo à volta, no campo das regras.
+```
+
+```{figure} /_static/img/523-varios-decoders-e-regras/05.jpg
+:alt: Validar tudo
+
+**Validar tudo** — Validar tudo confere o XML de cada bloco antes de tocar no gestor.
+```
+
+```{figure} /_static/img/523-varios-decoders-e-regras/06.jpg
+:alt: Aplicar ao Wazuh
+
+**Aplicar ao Wazuh** — Aplicar ao Wazuh faz, por esta ordem, a cópia de salvaguarda, a escrita, a validação, o reinício do gestor e a verificação.
+```
+
+```{figure} /_static/img/523-varios-decoders-e-regras/07.jpg
+:alt: O gestor reinicia
+
+**O gestor reinicia** — O reinício do gestor demora.
+```
+
+```{figure} /_static/img/523-varios-decoders-e-regras/08.jpg
+:alt: Aplicada
+
+**Aplicada** — A deteção ficou aplicada, e o logtest correu as linhas de exemplo.
+```
+
+```{figure} /_static/img/523-varios-decoders-e-regras/09.jpg
+:alt: Painel do Wazuh > Ruleset Test
+
+**Painel do Wazuh > Ruleset Test** — De volta ao Ruleset Test, as mesmas cinco linhas.
+```
 
 ## Resumo
 
