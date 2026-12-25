@@ -130,6 +130,10 @@ O SecVision lê o sistema operativo que o catálogo conhece e propõe o **Sistem
 
 Ver [Instalar o agente num Windows Server](install-on-windows.md) e [Servidores Windows antigos](legacy-servers.md).
 
+## Agentes já instalados
+
+O mesmo ecrã tem um segundo separador, **Com agente — reparar e atualizar**, para as máquinas que já têm agente e o têm avariado, desligado ou desatualizado: ver {doc}`repair-and-update-agents`.
+
 ## Assistente do Wazuh
 
 **Wazuh** > **Endpoints** > **Deploy new agent**

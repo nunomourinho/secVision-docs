@@ -83,6 +83,10 @@ Os outros motivos aceitam um complemento, por exemplo a tecnologia em causa. Os 
 
 Um relatório pode reunir vários feeds. Dentro do relatório, a ordem dos feeds muda-se com as setas **Subir** e **Descer**, e a pesquisa de relatórios encontra também o texto dos feeds ligados.
 
+## Atualizar, verificar e consultar
+
+**Atualizar feeds** com progresso feed a feed, a verificação anti-bot no navegador do servidor, **Colar o RSS** e a consulta **Que ativos podem ser afetados?** estão em {doc}`feeds-verification-and-impact`.
+
 ## Resumo
 
 - Centraliza a leitura dos alertas de todas as fontes, e assinala as datas suspeitas.

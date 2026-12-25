@@ -128,6 +128,12 @@ Os resultados e os sistemas propostos.
 
 Nenhum sistema é associado automaticamente. Os endereços que não pertencem a nenhum sistema ficam nos resultados como **fora do catálogo**, e são muitas vezes o achado mais importante.
 
+## Abrir no Censys
+
+**Abrir no Censys** abre a mesma pesquisa no Censys Platform (`platform.censys.io`), com a sua sessão de lá. A query é escrita na linguagem do Censys (CenQL) e aparece por baixo do seletor, ao lado da do Shodan. As gamas entram como `host.ip: "…/24"`, ligadas por `or`; a tecnologia vai sempre entre parênteses, porque o Censys não documenta se o `and` se aplica antes do `or` — sem parênteses, uma condição podia valer para a Internet inteira. Para os casos avançados há o campo **Query do Censys**, em CenQL; não escreva aí o `host.ip`, que a plataforma recusa, pela mesma razão que recusa o `net:`. A versão só se pesquisa por igualdade (`2.4.49`), porque o Censys compara versões como texto.
+
+Alguns modelos só existem de um dos lados: **APIs expostas (Swagger / OpenAPI / JSON)** só existe no Censys; as livrarias web (jQuery, Bootstrap) só existem no Shodan. Quando um modelo não existe de um dos lados, o botão desse lado fica desligado e diz porquê. Do Censys, a plataforma guarda apenas o registo de que a pesquisa foi aberta: nesta versão não importa os resultados do Censys. O mesmo botão existe nos relatórios de recomendações e na consulta **Que ativos podem ser afetados?** ({doc}`/platform/protect-and-detect/feeds-verification-and-impact`).
+
 ## Resumo
 
 - Pesquisa a tecnologia em todas as gamas públicas da instituição, sem ter de as escrever, e associa cada endereço ao sistema do catálogo.

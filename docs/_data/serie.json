@@ -2566,6 +2566,206 @@
       }
     ]
   },
+  "366-a-vigia-web": {
+    "titulo": "A Vigia Web",
+    "pagina": "platform/protect-and-detect/web-watch",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 310.8,
+    "resumo": "Os pedidos de quem procura falhas nos servidores web chegam ao Wazuh como alertas; a Vigia Web junta-os por endereço IP, reconhece-os com padrões de deteção e, depois de confirmados, põe esses endereços na lista de bloqueio que a firewall lê.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 13.69,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 60.21,
+        "titulo": "No Wazuh"
+      },
+      {
+        "t": 88.64,
+        "titulo": "A recolha"
+      },
+      {
+        "t": 106.3,
+        "titulo": "A recolha"
+      },
+      {
+        "t": 120.43,
+        "titulo": "Quem fez o quê"
+      },
+      {
+        "t": 161.64,
+        "titulo": "O padrão de deteção"
+      },
+      {
+        "t": 206.52,
+        "titulo": "O padrão de deteção"
+      },
+      {
+        "t": 221.26,
+        "titulo": "Confirmar"
+      },
+      {
+        "t": 250.33,
+        "titulo": "Na lista"
+      },
+      {
+        "t": 266.86,
+        "titulo": "Na lista"
+      },
+      {
+        "t": 278.93,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "374-tabelas-no-editor": {
+    "titulo": "As tabelas no editor",
+    "pagina": "platform/protect-and-detect/editor-tables",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 239.7,
+    "resumo": "Colar uma tabela do Excel, do Word ou de uma página web nos relatórios de recomendações e nos documentos do SGSI, acertá-la com a barra «Tabela:» — cabeçalho, linhas, colunas, células juntas — e criá-la de raiz. A tabela segue para a pré-visualização, a impressão e o Word.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 12.18,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 41.33,
+        "titulo": "Colar do Excel"
+      },
+      {
+        "t": 57.24,
+        "titulo": "Colar do Excel"
+      },
+      {
+        "t": 83.27,
+        "titulo": "Acertar a tabela"
+      },
+      {
+        "t": 128.25,
+        "titulo": "Guardar e exportar"
+      },
+      {
+        "t": 134.73,
+        "titulo": "Guardar e exportar"
+      },
+      {
+        "t": 148.74,
+        "titulo": "Uma tabela de raiz"
+      },
+      {
+        "t": 205.43,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "375-redes-por-vlan": {
+    "titulo": "As redes por VLAN e a segregação",
+    "pagina": "platform/inventory/networks-by-vlan",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 216.8,
+    "resumo": "Ver em que rede cai cada equipamento do Catálogo de Segurança, VLAN a VLAN; encontrar os equipamentos com IP fora das redes inventariadas e os que não têm IP registado; e gerar o relatório Word de segregação, com o diagrama.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 13.81,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 45.89,
+        "titulo": "Por VLAN"
+      },
+      {
+        "t": 65.18,
+        "titulo": "Por VLAN"
+      },
+      {
+        "t": 99.92,
+        "titulo": "O que não bate certo"
+      },
+      {
+        "t": 118.64,
+        "titulo": "O que não bate certo"
+      },
+      {
+        "t": 142.79,
+        "titulo": "O relatório de segregação"
+      },
+      {
+        "t": 152.06,
+        "titulo": "O relatório de segregação"
+      },
+      {
+        "t": 185.35,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "376-levantamento-e-relatorio-intercalar": {
+    "titulo": "O levantamento e o relatório intercalar",
+    "pagina": "platform/audit/audit-survey-and-interim-report",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 294.6,
+    "resumo": "Fazer um diagnóstico de preparação na escala do levantamento preliminar — implementada, parcialmente, não implementada, não determinada —, com as cinco caixas de cada pergunta e as unidades que confirmam; trazer as respostas de um ficheiro JSON; e tirar o relatório intercalar em Word ou PDF, com o sumário, os indicadores e o gráfico por função.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 11.31,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 39.27,
+        "titulo": "O diagnóstico"
+      },
+      {
+        "t": 74.9,
+        "titulo": "Responder"
+      },
+      {
+        "t": 90.33,
+        "titulo": "Responder"
+      },
+      {
+        "t": 139.31,
+        "titulo": "A checklist em JSON"
+      },
+      {
+        "t": 154.83,
+        "titulo": "A checklist em JSON"
+      },
+      {
+        "t": 168.82,
+        "titulo": "A checklist em JSON"
+      },
+      {
+        "t": 206.04,
+        "titulo": "O relatório intercalar"
+      },
+      {
+        "t": 218.64,
+        "titulo": "O relatório intercalar"
+      },
+      {
+        "t": 259.78,
+        "titulo": "Resumo"
+      }
+    ]
+  },
   "401-o-primeiro-ano": {
     "titulo": "O primeiro ano em sete passos",
     "pagina": "journey/first-year",
@@ -3882,6 +4082,63 @@
       },
       {
         "t": 248.72,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "523-varios-decoders-e-regras": {
+    "titulo": "Vários decoders e várias regras",
+    "pagina": "wazuh/multiple-decoders-and-rules",
+    "grupo": "Formação E — Wazuh",
+    "duracao": 240.2,
+    "resumo": "Um formato de log com duas variantes e uma regra de frequência sobre a regra de base: vários decoders e várias regras num só registo, colados como XML pronto, sem passar pela IA, validados e aplicados ao gestor, e vistos no Ruleset Test do Wazuh antes e depois.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 13.11,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 47.21,
+        "titulo": "O que o Wazuh não sabe ler"
+      },
+      {
+        "t": 63.92,
+        "titulo": "Colar o XML"
+      },
+      {
+        "t": 81.24,
+        "titulo": "Colar o XML"
+      },
+      {
+        "t": 99.14,
+        "titulo": "Vários blocos"
+      },
+      {
+        "t": 136.3,
+        "titulo": "Validar e aplicar"
+      },
+      {
+        "t": 144.7,
+        "titulo": "Validar e aplicar"
+      },
+      {
+        "t": 157.27,
+        "titulo": "Validar e aplicar"
+      },
+      {
+        "t": 165.75,
+        "titulo": "Validar e aplicar"
+      },
+      {
+        "t": 181.76,
+        "titulo": "De volta ao Wazuh"
+      },
+      {
+        "t": 212.36,
         "titulo": "Resumo"
       }
     ]

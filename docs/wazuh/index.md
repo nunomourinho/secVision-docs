@@ -9,6 +9,7 @@ nos dois sistemas: no SecVision e no painel do próprio Wazuh.
 
 wazuh-and-secvision
 installing-agents
+repair-and-update-agents
 explorer
 systems-and-agents
 software-and-cve-search

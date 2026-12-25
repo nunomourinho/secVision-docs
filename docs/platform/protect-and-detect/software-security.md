@@ -19,7 +19,7 @@ Caminho de acesso no menu lateral. Os números indicam a ordem dos cliques.
 
 ## Ferramentas
 
-O relatório SBOM enumera as dependências do software e as vulnerabilidades conhecidas de cada uma. A análise SAST analisa diariamente o código à procura de falhas. A conformidade do sistema operativo compara a configuração com perfis de referência, como os do CIS.
+O relatório SBOM enumera as dependências do software e as vulnerabilidades conhecidas de cada uma. Desde dezembro de 2026, cada vulnerabilidade leva a gravidade real — a do GitHub ou, sem ela, a pontuação base CVSS 3.x calculada pela fórmula da FIRST (um vetor 4.0 sozinho fica «desconhecida», em vez de adivinhada) — e a versão que a corrige («corrigida em 6.4.6»). O escudo da barra de cima mostra o mesmo. A análise SAST analisa diariamente o código à procura de falhas. A conformidade do sistema operativo compara a configuração com perfis de referência, como os do CIS.
 
 No Anexo IV, estas ferramentas respondem às medidas de atualizações de segurança, de controlos nos sistemas e, no Grupo A, de securização das configurações.
 

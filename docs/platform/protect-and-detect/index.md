@@ -22,6 +22,7 @@ ioc-asn
 ioc-api
 notifications
 security-feeds
+feeds-verification-and-impact
 editor-tables
 software-security
 ```
