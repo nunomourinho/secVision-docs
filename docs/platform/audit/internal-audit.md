@@ -31,7 +31,11 @@ A lista de verificação pode ser utilizada em papel, num PDF preenchível, nas 
 | Abrir | gera a lista de verificação, com uma linha por pergunta do guião da norma |
 | Responder | conforme, não conforme (maior ou menor), observação, não aplicável, com evidência |
 | Utilizar em papel | PDF preenchível, para visitas às instalações e auditores sem conta |
+| Utilizar em JSON | exportar e importar a checklist inteira, para outra ferramenta ou um colega sem conta |
+| Reportar | relatório DOCX ou PDF desde a abertura, intercalar enquanto a auditoria está em curso |
 | Encerrar | sem perguntas por verificar e com as conclusões registadas |
+
+Num diagnóstico, as respostas dão-se na escala do levantamento (I, PI, NI, ND), e cada pergunta tem cinco caixas de texto e as unidades que confirmam: ver {doc}`audit-survey-and-interim-report`.
 
 ## Configuração do ecrã
 

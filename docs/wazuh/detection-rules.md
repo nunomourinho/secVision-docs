@@ -146,6 +146,10 @@ Tal como qualquer alerta, é contabilizado nos indicadores e pode ser classifica
 Ecrã **Wazuh** > **Threat Hunting** > **Events**.
 ```
 
+## Vários blocos num registo
+
+Desde dezembro de 2026, os campos **Decoder(s)** e **Regra(s) de deteção** aceitam vários blocos, e **Colar XML direto** traz um XML que já existe sem passar pela IA: ver {doc}`multiple-decoders-and-rules`.
+
 ## Resumo
 
 A plataforma assegura o formato, a aplicação segura e a confirmação.

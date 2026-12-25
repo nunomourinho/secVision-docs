@@ -13,6 +13,15 @@ agents-and-surface
 wazuh-cheat-sheet
 detection-and-threats
 ioc
+firewall-activity
+web-watch
+web-watch-evidence
+web-watch-review
+web-watch-collection
+ioc-asn
+ioc-api
+notifications
 security-feeds
+editor-tables
 software-security
 ```

@@ -7,6 +7,7 @@ O parque informático e a informação que suporta: importação, consulta, cata
 
 import
 view-the-estate
+networks-by-vlan
 security-catalogue
 shodan-exposure
 information-assets

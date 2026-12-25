@@ -5,6 +5,10 @@ Os indicadores de compromisso (endereços IP, gamas e domínios maliciosos) bloq
 ```{video} 356-indicadores-de-compromisso
 ```
 
+```{note}
+**O que mudou desde esta gravação.** O vídeo mostra cinco separadores. Desde dezembro de 2026 há oito: **Atividade na firewall** ({doc}`firewall-activity`), **Vigia Web** ({doc}`web-watch`) e **Organizações (ASN)** ({doc}`ioc-asn`) juntaram-se aos cinco de sempre. A **Gestão** ganhou o filtro de origem **Vigia Web** e **ASN**, abre filtrada em **Estado: Ativo** e mostra a hora de inserção; a **Whitelist** recebe os alertas dos pedidos da API; e as **Configurações** têm o tempo de bloqueio por omissão em duas zonas e os **clientes da API** ({doc}`ioc-api`).
+```
+
 ## Acesso
 
 **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**
@@ -32,8 +36,11 @@ No ecrã, encontra os seguintes separadores:
 1. **Importar:** Introdução de indicadores.
 2. **Gestão:** Lista dos indicadores ativos.
 3. **Feeds:** Ficheiros publicados para as firewalls e o SIEM.
-4. **Whitelist:** Endereços e domínios que nunca devem ser bloqueados.
-5. **Configurações:** Prazos e endereço base.
+4. **Atividade na firewall:** O que a firewall fez com a lista, a partir dos logs do FortiAnalyzer — ver {doc}`firewall-activity`.
+5. **Vigia Web:** Os ataques aos servidores web, dos alertas do Wazuh à lista de bloqueio — ver {doc}`web-watch`.
+6. **Organizações (ASN):** Os prefixos de uma organização inteira, a partir do seu ASN — ver {doc}`ioc-asn`.
+7. **Whitelist:** Endereços e domínios que nunca devem ser bloqueados.
+8. **Configurações:** Prazos, endereço base e clientes da API.
 
 ## Importar
 
@@ -79,6 +86,8 @@ No ecrã, encontra os seguintes elementos:
 2. **Filtros.**
 3. **Seleção em massa:** Permite apagar ou alterar a data de expiração de vários indicadores em simultâneo.
 4. **Ações por linha:** O escudo ativa a emergência, o lápis edita e o caixote apaga.
+
+A lista abre filtrada em **Estado: Ativo** — o que os feeds estão a publicar, incluindo o que expira hoje —, e **Limpar** volta a isso; «Todos» escolhe-se no seletor. O filtro **Origem** separa *Manual*, *Resolvido por DNS*, *Emergência*, **Vigia Web** (os postos por um padrão de deteção, marcados *Vigia Web* na linha) e **ASN** (os prefixos de uma organização, marcados com o número). Por baixo do número de cada cartão está de que origem vem; um clique numa origem filtra a lista por ela. A coluna **Inserido em** mostra a data e a hora e, por baixo, quando o indicador foi alterado pela última vez. Apagar ou alterar um IoC chega à firewall em cerca de 30 segundos. Ao apagar um IoC que um padrão da Vigia Web lá pôs, **Sim, e não voltar a propor** impede que os padrões o voltem a pôr.
 
 A lista apresenta a ação, a validade e a origem de cada indicador. A coluna da expiração indica os dias restantes ou, se o indicador já tiver expirado, «há X dias». Os indicadores expirados deixam de constar dos feeds.
 
@@ -128,7 +137,7 @@ A whitelist manual.
 1. **Whitelist manual:** Para os restantes casos, como um parceiro ou um serviço na nuvem.
 2. **IP ou domínio:** Campo de introdução, acompanhado de uma nota com o motivo.
 
-Quando um indicador importado coincide com a whitelist, a plataforma apresenta um aviso no topo de todos os ecrãs até à decisão.
+Quando um indicador importado coincide com a whitelist, a plataforma apresenta um aviso no topo de todos os ecrãs até à decisão. No topo do separador aparecem também os **pedidos da API** (e os padrões da Vigia Web em automático) que tentaram bloquear um endereço da whitelist: um operador lê-os, decide e marca-os como vistos, com uma nota — ver {doc}`ioc-api`.
 
 ## Configurações
 
@@ -143,6 +152,8 @@ No ecrã, encontra os seguintes elementos:
 1. **Prazo de validade padrão.**
 2. **Validade dos IP resolvidos por DNS.**
 3. **URL base dos feeds.**
+
+O **tempo de bloqueio por omissão** tem duas zonas: a dos padrões novos da Vigia Web (60 dias; só o administrador o muda) e a dos restantes endereços importados à mão. Para o administrador há ainda os **clientes da API** ({doc}`ioc-api`).
 
 ## Resumo
 

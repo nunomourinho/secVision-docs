@@ -19,6 +19,7 @@ process-evidence-on-windows
 sysmon
 windows-update-false-positives
 detection-rules
+multiple-decoders-and-rules
 ai-classification-and-studio
 private-network
 connect-a-server

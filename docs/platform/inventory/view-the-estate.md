@@ -75,6 +75,8 @@ Ecrã **Identificar** > **Inventário** > **Inventário de Redes**.
 
 1. **Gamas de endereços:** Intervalos de endereços de cada rede.
 
+O botão **Por VLAN** mostra, VLAN a VLAN, os equipamentos do catálogo em cada rede, e **Relatório Word** gera o relatório de segregação: ver {doc}`networks-by-vlan`.
+
 ## Resumo
 
 Solicite à equipa de informática o mapa das redes e a lista dos equipamentos retirados. A plataforma guarda a evidência de cada abate, e o número total de equipamentos dos indicadores não se altera com um abate, uma vez que constitui evidência datada.

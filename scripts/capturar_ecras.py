@@ -268,6 +268,32 @@ class Captura:
                 pg.keyboard.press('Enter')
                 time.sleep(1.2)
                 self.por_mostrar = True
+        elif 'colar_html' in p:
+            # colar num editor rico o HTML que o Excel põe na área de transferência (vídeo 374): o mesmo
+            # evento `paste` do roteiro da gravação (secVision/videos/roteiros/ecra.py)
+            html = p.get('html')
+            if html is None:
+                f = next((d / p['ficheiro'] for d in self.gravacoes if (d / p['ficheiro']).exists()),
+                         self.gravacoes[0] / p['ficheiro'])
+                html = f.read_text(encoding='utf-8')
+            pg.locator(p['colar_html']).first.click(timeout=15000)
+            pg.keyboard.press('End')
+            pg.evaluate('''([html, texto]) => { const dt = new DataTransfer(); dt.setData('text/html', html);
+                 dt.setData('text/plain', texto); document.activeElement.dispatchEvent(
+                 new ClipboardEvent('paste', {clipboardData: dt, bubbles: true, cancelable: true})); }''',
+                        [html, str(p.get('texto', ''))])
+            time.sleep(1.0)
+            self.por_mostrar = True
+        elif 'arrastar' in p:
+            de, ate = p['arrastar']
+            pg.locator(de).first.evaluate('e => e.scrollIntoView({block: "center"})')
+            a = pg.locator(de).first.bounding_box()
+            b = pg.locator(ate).first.bounding_box()
+            pg.mouse.move(a['x'] + a['width'] / 2, a['y'] + a['height'] / 2)
+            pg.mouse.down()
+            pg.mouse.move(b['x'] + b['width'] / 2, b['y'] + b['height'] / 2, steps=10)
+            pg.mouse.up()
+            time.sleep(0.6)
         elif 'selecionar' in p:
             # `valor` é o value do <option>; `opcao` o texto que se vê (os roteiros da rede VPN)
             visto = str(p['opcao']) if 'opcao' in p else str(p['valor'])
