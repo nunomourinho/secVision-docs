@@ -770,5 +770,29 @@
     "youtube": "165U1yQHI8M",
     "privacidade": "unlisted",
     "legendas": "gravadas"
+  },
+  "365-atividade-na-firewall": {
+    "titulo": "SecVision — A atividade na firewall",
+    "youtube": "ElkZP0ZyWIY",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "370-organizacoes-por-asn": {
+    "titulo": "SecVision — As organizações pelo ASN",
+    "youtube": "oEetgCf7svY",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "371-o-webservice-dos-ioc": {
+    "titulo": "SecVision — O webservice dos IoC",
+    "youtube": "nrPuy2J5CEI",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "372-as-notificacoes": {
+    "titulo": "SecVision — As notificações",
+    "youtube": "a8Ly5v-OnUg",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
   }
 }

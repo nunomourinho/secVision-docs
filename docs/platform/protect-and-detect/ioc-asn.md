@@ -9,7 +9,6 @@ Os scanners e as organizações de varrimento usam centenas de endereços: bloqu
 
 **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Organizações (ASN)** (operador).
 
-<!-- figuras: capturas/ioc-asn -->
 
 ## O que entra
 
@@ -33,6 +32,34 @@ Todos os dias às 05:50 (ou com **Atualizar**), cada ASN ativo é consultado de 
 ## O que sai
 
 Os prefixos entram na lista de IoC como gamas `cidr` — e por isso nos feeds da firewall —, cada um com a nota *Prefixo anunciado pelo AS398324 (CENSYS-ARIN-01), segundo o RIPEstat, visto a …*, que se vê em **Gestão** com o filtro **Origem: ASN**.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/370-organizacoes-por-asn/01.jpg
+:alt: Detetar > IOC & Intelligence > Indicadores de Compromisso > Organizações (ASN)
+
+**Detetar > IOC & Intelligence > Indicadores de Compromisso > Organizações (ASN)** — No separador Organizações, ASN, indica-se o número do ASN, ou o nome da organização.
+```
+
+```{figure} /_static/img/370-organizacoes-por-asn/02.jpg
+:alt: Procurar · recusado na instância de teste
+
+**Procurar · recusado na instância de teste** — Procurar pelo nome devolve os ASN cujo nome contém esse texto, com o titular, e nenhum vem escolhido: um nome genérico traz organizações sem relação, e confirma-se pelo titular.
+```
+
+```{figure} /_static/img/370-organizacoes-por-asn/03.jpg
+:alt: ASN registados
+
+**ASN registados** — Em ASN registados, cada organização, com a ação, a validade e quantos prefixos estão na lista.
+```
+
+```{figure} /_static/img/370-organizacoes-por-asn/04.jpg
+:alt: Gestão · Origem ASN
+
+**Gestão · Origem ASN** — Em Gestão, o filtro Origem ASN mostra os prefixos, como gamas, cada um com a nota de onde veio: o ASN, o titular, o RIPEstat e a data.
+```
 
 ## Resumo
 

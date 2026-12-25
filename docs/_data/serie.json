@@ -2566,6 +2566,59 @@
       }
     ]
   },
+  "365-atividade-na-firewall": {
+    "titulo": "A atividade na firewall",
+    "pagina": "platform/protect-and-detect/firewall-activity",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 277.2,
+    "resumo": "Publicar a lista de IOC não diz se ela trabalha. Importar os logs do FortiAnalyzer das políticas que a aplicam diz quantas ligações foram cortadas, por que IOC, e que máquinas internas tentaram chegar a um — o sinal de um posto possivelmente comprometido.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 11.58,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 43.99,
+        "titulo": "Importar"
+      },
+      {
+        "t": 61.87,
+        "titulo": "Importar"
+      },
+      {
+        "t": 94.04,
+        "titulo": "Importar"
+      },
+      {
+        "t": 125.47,
+        "titulo": "Importar"
+      },
+      {
+        "t": 144.95,
+        "titulo": "O que a lista fez"
+      },
+      {
+        "t": 165.84,
+        "titulo": "O que a lista fez"
+      },
+      {
+        "t": 186.04,
+        "titulo": "O sinal mais importante"
+      },
+      {
+        "t": 219.0,
+        "titulo": "O sinal mais importante"
+      },
+      {
+        "t": 245.29,
+        "titulo": "Resumo"
+      }
+    ]
+  },
   "366-a-vigia-web": {
     "titulo": "A Vigia Web",
     "pagina": "platform/protect-and-detect/web-watch",
@@ -2717,6 +2770,207 @@
       },
       {
         "t": 219.57,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "369-a-vigia-web-a-recolha": {
+    "titulo": "A Vigia Web: a recolha",
+    "pagina": "platform/protect-and-detect/web-watch-collection",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 223.8,
+    "resumo": "De onde vêm os alertas da Vigia Web: as regras do Wazuh que se leem, o que cada recolha deixou de fora e porquê, os servidores que têm agente e não aparecem, e os servidores atrás de um proxy reverso, cujos pedidos contam para quem os fez, e uma vez só.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 11.53,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 39.17,
+        "titulo": "As regras lidas"
+      },
+      {
+        "t": 64.45,
+        "titulo": "O que ficou de fora"
+      },
+      {
+        "t": 83.27,
+        "titulo": "Os servidores que faltam"
+      },
+      {
+        "t": 116.14,
+        "titulo": "Atrás de um proxy reverso"
+      },
+      {
+        "t": 156.57,
+        "titulo": "Atrás de um proxy reverso"
+      },
+      {
+        "t": 175.57,
+        "titulo": "Atrás de um proxy reverso"
+      },
+      {
+        "t": 192.7,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "370-organizacoes-por-asn": {
+    "titulo": "As organizações pelo ASN",
+    "pagina": "platform/protect-and-detect/ioc-asn",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 199.7,
+    "resumo": "Bloquear uma organização de varrimento inteira pelos prefixos que ela anuncia na Internet: o ASN, ou o nome, a pré-visualização dos prefixos com o estado de cada um, e uma lista que se mantém sozinha, todos os dias.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 11.7,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 53.8,
+        "titulo": "Procurar"
+      },
+      {
+        "t": 64.19,
+        "titulo": "Procurar"
+      },
+      {
+        "t": 103.3,
+        "titulo": "A lista mantém-se sozinha"
+      },
+      {
+        "t": 155.09,
+        "titulo": "Na lista"
+      },
+      {
+        "t": 175.44,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "371-o-webservice-dos-ioc": {
+    "titulo": "O webservice dos IoC",
+    "pagina": "platform/protect-and-detect/ioc-api",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 207.4,
+    "resumo": "Um sistema de resposta põe um endereço na lista de IoC por um número de dias, com o motivo. O administrador cria o cliente, decide a ação e de onde pode chamar; o prazo nunca encurta, e um endereço da whitelist abre um alerta para uma pessoa decidir.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 11.62,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 40.88,
+        "titulo": "O cliente"
+      },
+      {
+        "t": 68.71,
+        "titulo": "O cliente"
+      },
+      {
+        "t": 100.95,
+        "titulo": "Os pedidos"
+      },
+      {
+        "t": 134.56,
+        "titulo": "Na lista"
+      },
+      {
+        "t": 151.2,
+        "titulo": "A whitelist"
+      },
+      {
+        "t": 174.81,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "372-as-notificacoes": {
+    "titulo": "As notificações",
+    "pagina": "platform/protect-and-detect/notifications",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 198.4,
+    "resumo": "Receber os alertas fora do ecrã: o administrador cria os canais (ntfy, Gotify, webhook) e decide o que pode sair por cada um; cada pessoa escolhe o que recebe, com que texto e a que ritmo — logo que chega, em resumo de tantas em tantas horas, ou a horas certas.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 9.32,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 37.78,
+        "titulo": "Os canais"
+      },
+      {
+        "t": 65.96,
+        "titulo": "A subscrição"
+      },
+      {
+        "t": 92.9,
+        "titulo": "A subscrição"
+      },
+      {
+        "t": 107.42,
+        "titulo": "O texto"
+      },
+      {
+        "t": 146.45,
+        "titulo": "O histórico"
+      },
+      {
+        "t": 173.41,
+        "titulo": "Resumo"
+      }
+    ]
+  },
+  "373-os-feeds-ler-verificar-e-consultar": {
+    "titulo": "Os feeds: ler, verificar e consultar",
+    "pagina": "platform/protect-and-detect/feeds-verification-and-impact",
+    "grupo": "Formação C — A plataforma",
+    "duracao": 236.3,
+    "resumo": "Pedir uma leitura dos feeds e vê-la avançar feed a feed; passar a barreira anti-bot de um site num navegador do servidor, ou colar o RSS à mão; e, antes de escrever um relatório, perguntar se a tecnologia de um alerta existe na organização, sem gravar nada.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 14.77,
+        "titulo": "Atualizar"
+      },
+      {
+        "t": 50.42,
+        "titulo": "A verificação"
+      },
+      {
+        "t": 99.63,
+        "titulo": "Colar o RSS"
+      },
+      {
+        "t": 145.66,
+        "titulo": "A pergunta antes do relatório"
+      },
+      {
+        "t": 175.72,
+        "titulo": "A pergunta antes do relatório"
+      },
+      {
+        "t": 203.45,
         "titulo": "Resumo"
       }
     ]

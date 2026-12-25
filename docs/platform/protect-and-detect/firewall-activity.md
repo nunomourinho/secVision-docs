@@ -9,7 +9,6 @@ Publicar a lista de IOC não diz se ela trabalha. O separador **Atividade na fir
 
 **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Atividade na firewall** (operador para importar e para ver os endereços internos).
 
-<!-- figuras: capturas/firewall-atividade -->
 
 ## O que entra
 
@@ -40,6 +39,58 @@ Com o filtro de período, sentido e política:
 | **Máquinas internas que tentaram chegar a um IOC** | o sinal mais importante do ecrã: um posto que contacta infraestrutura maliciosa pode estar comprometido. Com o nome que o inventário lhe dá, quando o encontra |
 | **Reputação de um IOC** | o ícone ao lado de cada IP de IOC abre um menu com a AlienVault OTX, o VirusTotal, o DomainTools Whois, a AbuseIPDB, o Shodan, o GreyNoise, o Cisco Talos, o IBM X-Force, o Spamhaus, o URLhaus, o Censys e o IPinfo, cada um num separador novo, e um botão que abre os três primeiros de uma vez. São só ligações: a plataforma não consulta nada, e o endereço segue do seu navegador para o serviço que abrir. Os endereços internos não têm ícone, para que um posto nunca saia para fora por engano |
 | **Importações** | cada ficheiro, a janela pedida e a real, os eventos novos e os repetidos |
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/365-atividade-na-firewall/01.jpg
+:alt: Detetar > IOC & Intelligence > Indicadores de Compromisso > Atividade na firewall
+
+**Detetar > IOC & Intelligence > Indicadores de Compromisso > Atividade na firewall** — No separador Atividade na firewall, importa-se uma exportação do FortiAnalyzer: em Log View, Traffic, filtrada pelas políticas que usam os feeds da plataforma, em texto ou em CSV, comprimida ou não, de qualquer tamanho.
+```
+
+```{figure} /_static/img/365-atividade-na-firewall/02.jpg
+:alt: A exportação · encenada, contra a lista de IOC de teste
+
+**A exportação · encenada, contra a lista de IOC de teste** — O navegador comprime o ficheiro e envia-o em partes pequenas.
+```
+
+```{figure} /_static/img/365-atividade-na-firewall/03.jpg
+:alt: As políticas e as interfaces
+
+**As políticas e as interfaces** — Marcam-se as políticas que aplicam a lista.
+```
+
+```{figure} /_static/img/365-atividade-na-firewall/04.jpg
+:alt: Importar
+
+**Importar** — Importar relê o ficheiro e grava.
+```
+
+```{figure} /_static/img/365-atividade-na-firewall/05.jpg
+:alt: O painel
+
+**O painel** — O painel começa pela cobertura: o tempo de registos efetivamente importado.
+```
+
+```{figure} /_static/img/365-atividade-na-firewall/06.jpg
+:alt: IOC com mais atividade
+
+**IOC com mais atividade** — IOC com mais atividade mostra cada endereço com o estado na lista de hoje: ativo, expirado, ou fora da lista.
+```
+
+```{figure} /_static/img/365-atividade-na-firewall/07.jpg
+:alt: Máquinas internas que tentaram chegar a um IOC
+
+**Máquinas internas que tentaram chegar a um IOC** — E o sinal mais importante do ecrã: as máquinas internas que tentaram chegar a um IOC, com o nome que o inventário lhes dá.
+```
+
+```{figure} /_static/img/365-atividade-na-firewall/08.jpg
+:alt: A reputação de um IOC
+
+**A reputação de um IOC** — O ícone ao lado de cada IOC abre doze serviços de reputação, como a AlienVault OTX, o VirusTotal e a AbuseIPDB, cada um num separador novo.
+```
 
 ## Resumo
 

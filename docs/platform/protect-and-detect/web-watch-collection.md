@@ -11,7 +11,6 @@ Ver primeiro {doc}`web-watch`.
 
 **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web**, sub-separadores **Recolha de alertas** e **Servidores** (operador; a configuração e a escolha das regras são do administrador).
 
-<!-- figuras: capturas/vigia-web-recolha -->
 
 ## O caminho de um alerta
 
@@ -66,6 +65,46 @@ Depois de declarar:
 ## Configuração
 
 Em **Recolha de alertas**, o administrador muda o intervalo da recolha, a janela das propostas (30 dias por omissão), o tecto do modo automático (500 IPs por leitura), o número de caminhos do varrimento e as listas de **O que conta como largo demais**. A recolha, quando falha a ligação ao Wazuh, retoma onde ficou na leitura seguinte.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/369-a-vigia-web-a-recolha/01.jpg
+:alt: Vigia Web > Recolha de alertas > Regras do Wazuh lidas
+
+**Vigia Web > Recolha de alertas > Regras do Wazuh lidas** — Em Recolha de alertas, Regras do Wazuh lidas pergunta ao Indexer, regra a regra, quantos alertas com endereço de origem lá estão, e quantos a plataforma guardou.
+```
+
+```{figure} /_static/img/369-a-vigia-web-a-recolha/02.jpg
+:alt: Recolhas anteriores
+
+**Recolhas anteriores** — Em Recolhas anteriores, cada leitura, com os alertas lidos, os novos e os ignorados.
+```
+
+```{figure} /_static/img/369-a-vigia-web-a-recolha/03.jpg
+:alt: Agentes do Wazuh que não aparecem aqui
+
+**Agentes do Wazuh que não aparecem aqui** — Agentes do Wazuh que não aparecem aqui responde a uma pergunta frequente: este servidor tem agente, porque não aparece?
+```
+
+```{figure} /_static/img/369-a-vigia-web-a-recolha/04.jpg
+:alt: Servidores > Proxies reversos
+
+**Servidores > Proxies reversos** — A intranet do Instituto só recebe pedidos através de um nginx na zona desmilitarizada.
+```
+
+```{figure} /_static/img/369-a-vigia-web-a-recolha/05.jpg
+:alt: Ver o que mudaria · Reatribuir
+
+**Ver o que mudaria · Reatribuir** — Os pedidos já recolhidos continuam com o endereço do proxy até alguém decidir.
+```
+
+```{figure} /_static/img/369-a-vigia-web-a-recolha/06.jpg
+:alt: Por endereço IP
+
+**Por endereço IP** — Em Por endereço IP, o atacante verdadeiro aparece agora, com os pedidos que fez à intranet.
+```
 
 ## Resumo
 

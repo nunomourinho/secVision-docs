@@ -9,7 +9,6 @@ Um sistema de resposta (um SOAR, um script que reage a um alerta) pode pôr um e
 
 **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Configurações**, bloco **Clientes da API** (administrador).
 
-<!-- figuras: capturas/ioc-api -->
 
 ## Criar um cliente
 
@@ -25,6 +24,40 @@ Um sistema de resposta (um SOAR, um script que reage a um alerta) pode pôr um e
 - Um pedido sobre um endereço da **whitelist** não é registado. Abre um alerta, com o motivo que o outro sistema deu, no topo do separador **Whitelist**, e aparece uma pastilha «alertas IoC» na barra de cima. Um operador lê-o, decide — se for para bloquear, tira o endereço da whitelist e importa-o à mão — e marca-o como visto, com uma nota. O alerta fica no histórico (**Vistos**).
 
 > **Atrás de um proxy:** se os pedidos chegam ao SecVision através de um proxy reverso que não é o nginx da própria máquina, o administrador do servidor declara o endereço desse proxy em `IOC_API_PROXIES` (ver `IOC.md`); sem isso, todos os pedidos parecem vir do proxy, e o pedido conta para quem o fez uma só vez.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/371-o-webservice-dos-ioc/01.jpg
+:alt: Indicadores de Compromisso > Configurações > Clientes da API
+
+**Indicadores de Compromisso > Configurações > Clientes da API** — Em Configurações, Clientes da API, só para o administrador.
+```
+
+```{figure} /_static/img/371-o-webservice-dos-ioc/02.jpg
+:alt: A chave, uma única vez
+
+**A chave, uma única vez** — Ao gravar, aparece a chave, com um exemplo de chamada.
+```
+
+```{figure} /_static/img/371-o-webservice-dos-ioc/03.jpg
+:alt: Pedidos
+
+**Pedidos** — Pedidos mostra-os, um a um.
+```
+
+```{figure} /_static/img/371-o-webservice-dos-ioc/04.jpg
+:alt: Gestão
+
+**Gestão** — Em Gestão, o endereço está na lista, com o motivo que o sistema de resposta deu e o prazo de dez dias.
+```
+
+```{figure} /_static/img/371-o-webservice-dos-ioc/05.jpg
+:alt: Whitelist · alertas
+
+**Whitelist · alertas** — No topo da Whitelist, o alerta do pedido recusado, com o motivo, e na barra de cima uma pastilha de alertas IoC.
+```
 
 ## Resumo
 

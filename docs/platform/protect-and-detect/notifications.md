@@ -10,7 +10,6 @@ Cada pessoa pode receber alertas fora do ecrã — no telemóvel, pelo **ntfy** 
 - **Governar** > **Integrações** > **Notificações** — os canais (administrador).
 - **Detetar** > **IOC & Intelligence** > **As minhas notificações** — as subscrições de cada pessoa.
 
-<!-- figuras: capturas/notificacoes -->
 
 ## Os canais (administrador)
 
@@ -43,6 +42,40 @@ Um resumo junta numa mensagem tudo o que chegou desde o anterior, com a priorida
 **Desativar e apagar.** **Desativar** pára os envios sem perder os filtros; ao reativar, o que se juntou enquanto esteve desligada não é enviado. **Apagar** tira a subscrição; o histórico do que já foi enviado fica.
 
 **O histórico.** Por baixo, os últimos envios: **Enviado**, **Na fila** (as mensagens saem no minuto seguinte; uma falha do canal volta a tentar sozinha, até cinco vezes ao longo de cerca de cinco horas), **Falhou** ou **Não enviado** — com a razão ao passar o rato: o canal foi desativado, a conta perdeu o papel que o evento pede, ou se está na instância de teste, que nunca envia para fora.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/372-as-notificacoes/01.jpg
+:alt: Governar > Integrações > Notificações
+
+**Governar > Integrações > Notificações** — Em Governar, Integrações, Notificações, o administrador cria um canal: o nome, o tipo, o endereço do tópico ntfy e, se for preciso, o token.
+```
+
+```{figure} /_static/img/372-as-notificacoes/02.jpg
+:alt: Detetar > IOC & Intelligence > As minhas notificações
+
+**Detetar > IOC & Intelligence > As minhas notificações** — Em As minhas notificações, Nova subscrição: o evento, máquina interna contactou um IoC, e o canal.
+```
+
+```{figure} /_static/img/372-as-notificacoes/03.jpg
+:alt: Quando chega
+
+**Quando chega** — Quando chega: logo que chega, que é o que se propõe para a firewall, um resumo de tantas em tantas horas, ou um resumo a horas certas, por exemplo às nove e às cinco, que é o que se propõe para os feeds.
+```
+
+```{figure} /_static/img/372-as-notificacoes/04.jpg
+:alt: A mensagem
+
+**A mensagem** — O texto vem do modelo, e por cima estão os campos do evento: a máquina, o endereço interno, os IoC, as portas, a política.
+```
+
+```{figure} /_static/img/372-as-notificacoes/05.jpg
+:alt: Enviados para mim
+
+**Enviados para mim** — Importada mais uma hora de registos da firewall, com o mesmo posto a tentar outra vez, a notificação nasceu.
+```
 
 ## Resumo
 
