@@ -742,9 +742,10 @@
   },
   "367-a-vigia-web-o-que-conta-como-prova": {
     "titulo": "SecVision — A Vigia Web: o que conta como prova",
-    "youtube": "QCk7FFtvxSo",
+    "substitui": "QCk7FFtvxSo",
+    "youtube": "oxiin6LNeaY",
     "privacidade": "unlisted",
-    "legendas": true
+    "legendas": "gravadas"
   },
   "368-a-vigia-web-rever-e-desfazer": {
     "titulo": "SecVision — A Vigia Web: rever e desfazer",
