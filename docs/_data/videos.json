@@ -739,5 +739,35 @@
     "youtube": "Mu7kHOsf_SE",
     "privacidade": "unlisted",
     "legendas": "gravadas"
+  },
+  "367-a-vigia-web-o-que-conta-como-prova": {
+    "titulo": "SecVision — A Vigia Web: o que conta como prova",
+    "youtube": "QCk7FFtvxSo",
+    "privacidade": "unlisted",
+    "legendas": true
+  },
+  "368-a-vigia-web-rever-e-desfazer": {
+    "titulo": "SecVision — A Vigia Web: rever e desfazer",
+    "youtube": "6wLcxhqNklo",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "374-tabelas-no-editor": {
+    "titulo": "SecVision — As tabelas no editor",
+    "youtube": "Na5pHW0vfcE",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "375-redes-por-vlan": {
+    "titulo": "SecVision — As redes por VLAN e a segregação",
+    "youtube": "pIszs9HSAow",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "376-levantamento-e-relatorio-intercalar": {
+    "titulo": "SecVision — O levantamento e o relatório intercalar",
+    "youtube": "165U1yQHI8M",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
   }
 }
