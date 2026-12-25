@@ -7,7 +7,6 @@ A fila do **Instalar agente Wazuh** só mostra os sistemas em `GAP`. Uma máquin
 
 Tudo foi feito no Wazuh de teste do laboratório, com um agente 4.13.1 real e um gestor 4.14.10, dos dois lados: no SecVision e na lista de agentes do painel do Wazuh.
 
-<!-- figuras: img/522-reparar-e-atualizar-agentes -->
 
 ## Acesso
 
@@ -44,6 +43,52 @@ No separador **Agente Wazuh**, o script de sempre já instala por cima (desfaz p
 ## O depósito acompanha o gestor
 
 Na montagem da rede VPN ({doc}`private-network`), **Publicar os instaladores** envia ao depósito o pacote do Wazuh da **versão do gestor**, descarregado de `packages.wazuh.com` e conferido pelo checksum que a Wazuh publica ao lado dele. Quando o gestor sobe de versão, o passo diz «Agente Wazuh no depósito: 4.14.10 · gestor: 4.14.11» e oferece **Atualizar o depósito**, com confirmação; os servidores instalados ou reparados daí em diante recebem a versão nova, e os pacotes da anterior saem do depósito. Sem o gestor a responder, só se publica a versão em que o SecVision foi provado.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/522-reparar-e-atualizar-agentes/01.jpg
+:alt: Painel do Wazuh > Endpoints · agente do laboratório na 4.13.1
+
+**Painel do Wazuh > Endpoints · agente do laboratório na 4.13.1** — No painel do Wazuh, o agente da máquina aplicação-004 está na versão 4.13.1, e o gestor na 4.14.10.
+```
+
+```{figure} /_static/img/522-reparar-e-atualizar-agentes/02.jpg
+:alt: Proteger > Instalar agente Wazuh > Com agente — reparar e atualizar
+
+**Proteger > Instalar agente Wazuh > Com agente — reparar e atualizar** — No SecVision, no ecrã da integração dos agentes, o separador Com agente, reparar e atualizar.
+```
+
+```{figure} /_static/img/522-reparar-e-atualizar-agentes/03.jpg
+:alt: Atualizar pelo gestor (WPK)
+
+**Atualizar pelo gestor (WPK)** — Escolhe-se o sistema e Atualizar pelo gestor.
+```
+
+```{figure} /_static/img/522-reparar-e-atualizar-agentes/04.jpg
+:alt: A atualizar…
+
+**A atualizar…** — A linha diz a atualizar, e depois atualizado, ou porque falhou.
+```
+
+```{figure} /_static/img/522-reparar-e-atualizar-agentes/05.jpg
+:alt: Atualizado
+
+**Atualizado** — O agente está na versão do gestor.
+```
+
+```{figure} /_static/img/522-reparar-e-atualizar-agentes/06.jpg
+:alt: Reparar / reinstalar
+
+**Reparar / reinstalar** — Reparar, reinstalar abre a mesma janela da integração, em modo de reparação.
+```
+
+```{figure} /_static/img/522-reparar-e-atualizar-agentes/07.jpg
+:alt: Painel do Wazuh > Endpoints
+
+**Painel do Wazuh > Endpoints** — De volta ao painel do Wazuh, o agente da aplicação-004 está na 4.14.10, ligado, com o mesmo identificador e o mesmo histórico.
+```
 
 ## Resumo
 

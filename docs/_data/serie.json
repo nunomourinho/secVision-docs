@@ -4438,6 +4438,55 @@
       }
     ]
   },
+  "522-reparar-e-atualizar-agentes": {
+    "titulo": "Reparar e atualizar os agentes",
+    "pagina": "wazuh/repair-and-update-agents",
+    "grupo": "Formação E — Wazuh",
+    "duracao": 230.1,
+    "resumo": "Os agentes já instalados também envelhecem e avariam. A lista mostra, sistema a sistema, o estado e a versão do agente face ao gestor; o gestor atualiza-os pelo canal que já têm (WPK), e os que o perfil não deixa atualizam-se pelo comando, reinstalando por cima ou do zero.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "Introdução"
+      },
+      {
+        "t": 15.75,
+        "titulo": "O conceito"
+      },
+      {
+        "t": 45.27,
+        "titulo": "No Wazuh"
+      },
+      {
+        "t": 57.77,
+        "titulo": "A lista"
+      },
+      {
+        "t": 91.88,
+        "titulo": "Pelo gestor"
+      },
+      {
+        "t": 118.94,
+        "titulo": "Pelo gestor"
+      },
+      {
+        "t": 126.94,
+        "titulo": "Pelo gestor"
+      },
+      {
+        "t": 136.39,
+        "titulo": "Pelo comando"
+      },
+      {
+        "t": 175.59,
+        "titulo": "No Wazuh"
+      },
+      {
+        "t": 196.2,
+        "titulo": "Resumo"
+      }
+    ]
+  },
   "523-varios-decoders-e-regras": {
     "titulo": "Vários decoders e várias regras",
     "pagina": "wazuh/multiple-decoders-and-rules",
