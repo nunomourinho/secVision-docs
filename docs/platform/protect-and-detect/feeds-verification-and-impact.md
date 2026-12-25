@@ -11,7 +11,6 @@ Ver primeiro {doc}`security-feeds`.
 
 **Detetar** > **IOC & Intelligence** > **Feeds de Segurança**.
 
-<!-- figuras: capturas/feeds-atualizar -->
 
 ## Atualizar
 
@@ -53,6 +52,34 @@ Antes de escrever um relatório, o botão da lupa (ao lado de **Adicionar a um r
 - **Por exposição (Shodan/Censys)** — só operador ou admin. **Correspondência local** procura a tecnologia nos varrimentos InternetDB já feitos às gamas públicas, não gasta nada e diz o que esse motor não vê; **Abrir no shodan.io** e **Abrir no Censys** abrem a pesquisa no site, com a sua sessão. A pesquisa pela API paga não está aqui: faça-a no separador do relatório.
 
 No rodapé fica quantos sistemas do catálogo o separador encontrou, e dois caminhos: **Adicionar a um relatório**, ou **Arquivar — tecnologia não presente**, que abre o arquivo com esse motivo já escolhido e o que consultou escrito no complemento. Na trilha de auditoria fica apenas que houve uma consulta de exposição (`shodan.consulta`) e quantos resultados deu — sem endereços.
+
+## Em imagens
+
+Fotogramas do vídeo, pela ordem do trabalho.
+
+```{figure} /_static/img/373-os-feeds-ler-verificar-e-consultar/01.jpg
+:alt: Detetar > IOC & Intelligence > Feeds de Segurança · Atualizar feeds
+
+**Detetar > IOC & Intelligence > Feeds de Segurança · Atualizar feeds** — Os feeds são lidos sozinhos, com a frequência que o administrador escolhe.
+```
+
+```{figure} /_static/img/373-os-feeds-ler-verificar-e-consultar/02.jpg
+:alt: O feed com erro · Colar o RSS
+
+**O feed com erro · Colar o RSS** — Aqui, o feed do CERT.PT aparece à parte, protegido pela barreira, com Resolver verificação e, ao lado, Colar o RSS, para quando o servidor não consegue ler o feed.
+```
+
+```{figure} /_static/img/373-os-feeds-ler-verificar-e-consultar/03.jpg
+:alt: Que ativos podem ser afetados?
+
+**Que ativos podem ser afetados?** — Este alerta da CISA junta quatro vulnerabilidades exploradas.
+```
+
+```{figure} /_static/img/373-os-feeds-ler-verificar-e-consultar/04.jpg
+:alt: Por exposição (Shodan/Censys)
+
+**Por exposição (Shodan/Censys)** — Por exposição procura a tecnologia nos endereços públicos do Instituto: a correspondência local, nos varrimentos já feitos, sem gastar nada, ou a pesquisa aberta no Shodan ou no Censys, com a sessão de cada pessoa.
+```
 
 ## Resumo
 
