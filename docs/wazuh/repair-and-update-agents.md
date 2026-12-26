@@ -20,7 +20,7 @@ Em cima, a versão do **gestor** e a do **depósito** da rede VPN. Por baixo, po
 
 ## Atualizar pelo gestor (WPK)
 
-*Administrador.* Escolhem-se os sistemas e confirma-se. O gestor descarrega o pacote WPK da versão **dele** (nunca acima: um agente mais novo do que o gestor não se liga) de `packages.wazuh.com` e envia-o pelo canal do agente, que reinicia sozinho. Cada linha diz depois «a atualizar…», «atualizado» ou porque falhou, em português.
+*Administrador.* Escolhem-se os sistemas e confirma-se. O gestor descarrega o pacote WPK da versão **dele** (nunca acima: um agente mais novo do que o gestor não se liga) de `packages.wazuh.com` e envia-o pelo canal do agente, que reinicia sozinho. Cada linha diz depois «a atualizar…», «o agente está a reiniciar…» (dura um ou dois minutos, e é normal), «atualizado» ou porque falhou, em português. «Atualizado» quer dizer que o agente voltou a ligar-se já na versão do gestor. Se ao fim de dez minutos o agente ainda não tiver voltado, a linha diz para ir ver a máquina.
 
 Falha, e diz-o, quando:
 
