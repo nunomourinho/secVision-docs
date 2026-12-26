@@ -1,13 +1,25 @@
 # O Sysmon, à parte
 
-O Sysmon acrescenta ao evento 4688 o SHA256 do executável e uma cadeia de processos que não depende do número do processo. É software a mais na máquina, por isso fica num instalador à parte, opcional: descarrega-o da Microsoft, confere a assinatura, pergunta antes de cada passo e diz como se desfaz.
-
 ```{video} 519-o-sysmon-a-parte
 ```
 
-A página {doc}`process-evidence-on-windows` mostra o evento 4688, que o próprio Windows dá. Esta mostra o Sysmon, da Microsoft, num **Windows 10 22H2** com o agente do SecVision 0.5.9: no SecVision, na consola da máquina e no painel do Wazuh. Tudo foi feito em máquinas reais do laboratório e no Wazuh de teste.
+## O que é e porque interessa
 
-## O conceito
+O evento 4688 do Windows diz quem executou cada processo e quem o lançou. Numa investigação, às vezes é preciso mais: saber se o programa é um malicioso conhecido, e seguir a cadeia de processos sem confundir um processo de hoje com outro de ontem.
+
+Para isso há o **Sysmon**, da Microsoft. Mas é um programa a mais na máquina — e cada programa a mais é mais uma coisa que pode falhar ou ser atacada. Por isso fica num instalador à parte, opcional, que pergunta antes de cada passo e diz como se desfaz.
+
+## Como funciona na prática
+
+Imagina a mesma ação suspeita da página {doc}`process-evidence-on-windows`, num Windows 10 do Instituto Politécnico de Vila Nova: um PowerShell lança uma linha de comandos que escreve no ficheiro `hosts`.
+
+1. Com o Sysmon, o evento chega ao Wazuh com o **SHA256** do programa — a impressão digital dele, que se compara com listas de programas maliciosos.
+2. Traz também o **ProcessGuid** do processo pai: um identificador que nunca se repete, ao contrário do número do processo.
+3. Uma regra de origem do Wazuh já o assinala: um PowerShell que lançou uma linha de comandos.
+
+Tudo foi feito num **Windows 10 22H2** real do laboratório, com o agente do SecVision 0.5.9, e mostrado no SecVision, na consola da máquina e no painel do Wazuh.
+
+### O conceito
 
 O Sysmon acrescenta:
 
@@ -28,7 +40,9 @@ A configuração que o instalador põe é mínima de propósito, e a pessoa vê-
 
 Sem a rede (evento 3), o fim de processos (5) e o carregamento de bibliotecas (7): são os que mais volume fazem.
 
-## Informação a solicitar
+## Como usar (passo a passo)
+
+### 1. Informação a solicitar
 
 | Informação | Responsável |
 |---|---|
@@ -38,7 +52,7 @@ Sem a rede (evento 3), o fim de processos (5) e o carregamento de bibliotecas (7
 
 Instalar o Sysmon aceita a licença da Sysinternals, da Microsoft, em nome da máquina.
 
-## 1. O instalador, no SecVision
+### 2. O instalador, no SecVision
 
 **Proteger** > **SOC** > **Falsos Positivos**
 
@@ -50,7 +64,7 @@ O instalador do Sysmon, opcional, com o SHA256 para conferir.
 
 Quando um alerta de integridade colado no ecrã não diz o processo (a máquina não tem whodata), o ecrã mostra os instaladores interativos. Ao lado dos do whodata está o do Sysmon, **Instalador do Sysmon (opcional) — Windows (.ps1)**. Ao descarregá-lo, o SecVision mostra o SHA256, para o conferir na máquina com `Get-FileHash sysmon-preparar.ps1`. O instalador também fica no depósito da rede privada.
 
-## 2. Instalar, com autorização
+### 3. Instalar, com autorização
 
 Na máquina, numa janela do PowerShell como administrador
 
@@ -98,7 +112,7 @@ O resumo diz como se desfaz:
 2. apague `C:\Windows\Sysmon64.exe`, que não se apaga a si próprio;
 3. tire o bloco `secvision:sysmon` do `ossec.conf` e reinicie o agente (`net stop WazuhSvc` e `net start WazuhSvc`).
 
-## 3. O evento, no Wazuh
+### 4. O evento, no Wazuh
 
 Repetimos a ação suspeita da página {doc}`process-evidence-on-windows`: na sessão do administrador, um PowerShell lança uma linha de comandos que escreve no ficheiro `hosts`.
 
@@ -119,14 +133,14 @@ Uma regra de origem do Wazuh já o assinala (92004, «Powershell process spawned
 - `data.win.eventdata.hashes`: o SHA256 do executável;
 - `data.win.eventdata.parentProcessGuid`: o identificador do processo pai, o mesmo que identifica o PowerShell no seu próprio evento.
 
-## O que fica de fora
+## Regras importantes e o porquê
 
-```{figure} /_static/img/519-o-sysmon-a-parte/07.jpg
-:alt: O que fica de fora
-
-Os limites.
-```
-
-- Um Sysmon que já esteja instalado não é mexido: o instalador não o reinstala nem muda a configuração dele.
-- Para uma versão nova, desinstala-se e corre-se o instalador outra vez. Este caminho ainda não foi medido.
-- Para mudar a configuração, use `Sysmon64.exe -c` com o ficheiro que o instalador deixou em `ProgramData\SecVision`.
+- **O instalador do agente nunca instala o Sysmon.** É um serviço e um controlador a mais no Windows: instala-se só onde fizer falta, com o instalador à parte.
+- **Descarrega-se da Microsoft, não vem com o SecVision.** A licença da Sysinternals não deixa redistribuí-lo.
+- **A assinatura Authenticode é conferida antes de correr.** Tem de ser válida e da Microsoft Corporation; se não for, nada é instalado, e um ficheiro trocado pelo caminho nunca chega a correr.
+- **Responder sim aceita a licença em nome da máquina.** Por isso a configuração aparece à vista antes da pergunta, e convém confirmar quem decide as licenças na organização.
+- **Sem consola visível, o instalador recusa: não há opção para responder sim a tudo.** Instalar software numa máquina é uma decisão que alguém toma a olhar para ela.
+- **A configuração é mínima: sem a rede, o fim de processos e as bibliotecas.** São os eventos que mais volume fazem; com eles, o gestor ficava afogado e o que importa perdia-se.
+- **Se o canal não chegar ao gestor, o instalador tira o bloco do agente.** Uma configuração a meio, que não funciona, é pior do que nenhuma.
+- **Um Sysmon já instalado não é mexido.** Pode ter sido configurado por outra equipa, e o instalador não o estraga. Para uma versão nova, desinstala-se e corre-se o instalador outra vez — um caminho que ainda não foi medido. Para mudar a configuração, `Sysmon64.exe -c` com o ficheiro que o instalador deixou em `ProgramData\SecVision`.
+- **O resumo diz como se desfaz:** `Sysmon64.exe -u`, apagar o executável (que não se apaga a si próprio) e tirar o bloco `secvision:sysmon` do agente — sem ficar nada para trás.

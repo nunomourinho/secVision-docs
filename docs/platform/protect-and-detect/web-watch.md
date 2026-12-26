@@ -1,18 +1,27 @@
 # Vigia Web
 
-Os pedidos de quem procura falhas nos servidores web — `GET /.env`, `GET /.git/config`, `GET /boaform/admin/formLogin` (routers), `GET /ISAPI/…` (câmaras) — chegam ao Wazuh como alertas. A **Vigia Web** junta esses alertas por endereço IP, reconhece-os com **padrões de deteção** e, depois de confirmados, põe os endereços na lista de IoC que a firewall bloqueia.
-
 ```{video} 366-a-vigia-web
 ```
 
 Esta página trata do circuito principal. As outras três páginas da Vigia Web tratam do que conta como prova em cada servidor ({doc}`web-watch-evidence`), de como rever e desfazer ({doc}`web-watch-review`) e da recolha, incluindo os servidores atrás de um proxy reverso ({doc}`web-watch-collection`). O guia completo vai com o produto, em `documentacao/vigia-web-passo-a-passo.md`.
 
-## Acesso
+## O que é e porque interessa
 
-**Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web** (operador). A Vigia Web abre também diretamente num sub-separador pelo endereço, por exemplo `/ioc?tab=ataques&sub=ip`.
+Todos os dias, programas automáticos batem à porta dos servidores web à procura de uma falha: `GET /.env` (um ficheiro que costuma guardar senhas), `GET /.git/config`, `GET /boaform/admin/formLogin` (routers), `GET /ISAPI/…` (câmaras). O servidor recusa, e o Wazuh levanta um alerta — mas um alerta, sozinho, não trava ninguém: o mesmo endereço volta amanhã, a outro servidor.
 
+A **Vigia Web** transforma esses alertas em bloqueios. Junta-os por endereço IP, reconhece os ataques com **padrões de deteção** e, depois de uma pessoa confirmar, põe os endereços na lista de IoC que a firewall bloqueia — em toda a rede.
 
-## Os conceitos
+## Como funciona na prática
+
+Imagina um endereço, algures na Internet, que pede `/.env` aos dois servidores públicos do Instituto Politécnico de Vila Nova.
+
+1. Os servidores recusam (nenhum serve esse ficheiro) e o Wazuh levanta um alerta por cada pedido.
+2. A Vigia Web recolhe os alertas e junta-os por endereço: em **Por endereço IP** vê-se o país, o programa que o endereço declarou, os pedidos e os servidores onde bateu.
+3. A técnica cria um **padrão de deteção** — «o caminho começa por `/.env`» — que reconhece este tipo de pedido, venha de quem vier.
+4. O padrão propõe o endereço; a técnica confirma em **Por confirmar**.
+5. Cerca de 30 segundos depois, o endereço está no ficheiro que a firewall vai buscar, e é cortado em todos os servidores do Instituto — não só naqueles onde foi visto.
+
+### Os conceitos
 
 | Termo | Significado |
 |---|---|
@@ -24,7 +33,7 @@ Esta página trata do circuito principal. As outras três páginas da Vigia Web 
 
 **O bloqueio vale para toda a rede.** Um IP na lista é cortado pela firewall em todos os servidores, não apenas naquele onde o alerta nasceu. É por isso que a plataforma é exigente quanto ao que conta como prova.
 
-## As palavras primeiro, o código ao lado
+### As palavras primeiro, o código ao lado
 
 O ecrã diz o que o servidor respondeu em palavras, com o código HTTP em letra pequena ao lado:
 
@@ -39,7 +48,7 @@ O ecrã diz o que o servidor respondeu em palavras, com o código HTTP em letra 
 
 Os países levam a bandeira, servida pela própria plataforma, com o nome ao lado. O país vem de uma **base local** (DB-IP «IP to Country Lite», CC BY 4.0, descarregada pelo `update.sh` uma vez por mês) ou do Wazuh, quando o alerta o traz: nenhum IP é enviado para fora para o saber.
 
-## Os sub-separadores
+### Os sub-separadores
 
 A Vigia Web tem oito sub-separadores e abre no primeiro, **Histórico**. Cada um começa com **Para que serve isto?**: o que se vê, quando usar e o que se pode decidir lá. Vem aberto na primeira visita.
 
@@ -54,7 +63,11 @@ A Vigia Web tem oito sub-separadores e abre no primeiro, **Histórico**. Cada um
 | **Servidores** | o perfil de cada servidor e os proxies reversos | {doc}`web-watch-evidence`, {doc}`web-watch-collection` |
 | **Recolha de alertas** | de onde vêm os alertas, as regras lidas, a configuração | {doc}`web-watch-collection` |
 
-## A recolha
+## Como usar (passo a passo)
+
+**Acesso:** **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web** (operador). A Vigia Web abre também diretamente num sub-separador pelo endereço, por exemplo `/ioc?tab=ataques&sub=ip`.
+
+### 1. A recolha
 
 Os alertas web do Wazuh entram em **Recolha de alertas**:
 
@@ -63,7 +76,7 @@ Os alertas web do Wazuh entram em **Recolha de alertas**:
 
 Um alerta que veio do Indexer e voltou num ficheiro, ou dois ficheiros que se sobrepõem, contam uma só vez. **O Wazuh só alerta erros**: o que o servidor serviu com sucesso não chega como alerta.
 
-## Por endereço IP
+### 2. Por endereço IP
 
 Cada IP aparece com o país, o user agent (o programa que declarou), os alertas e os servidores. Num ecrã largo é uma linha de tabela; quando a coluna da página tem menos de 1024 px (num telemóvel, ou num portátil com a barra lateral aberta), passa a um cartão, com a mesma informação.
 
@@ -75,7 +88,7 @@ Os filtros: **Servidor** (uma lista com procura), **O que o servidor respondeu**
 
 **Avaliar com IA.** Em cada pedido, o prompt leva os alertas do Wazuh desse pedido — user agent, linha de log, IP mascarado, e se chegou a um honeypot —; a resposta colada dá a probabilidade de ser malicioso, e a avaliação fica ao lado do pedido como pastilha (**IA 85%**). Como em todos os pedidos à IA da plataforma, o texto sai anonimizado.
 
-## O padrão de deteção
+### 3. O padrão de deteção
 
 **+ padrão de deteção**, ao lado de um pedido, abre o formulário numa janela, já preenchido com o pedido (o caminho exato, o método e a tecnologia provável), sem sair do IP.
 
@@ -89,13 +102,13 @@ Os filtros: **Servidor** (uma lista com procura), **O que o servidor respondeu**
 
 > **Por omissão, nenhum IP entra na lista sem ser confirmado.** Um padrão nasce em *proposta*. Só o **administrador** o pode pôr em *automático* — os IPs passam então a entrar a cada recolha. Mesmo aí há um tecto: se um padrão apanhar numa só leitura mais IPs do que o configurado (500 por omissão), não escreve nenhum e avisa.
 
-## Por confirmar
+### 4. Por confirmar
 
 Escolhe-se um padrão e vêem-se os IPs que ele propõe. Marcam-se (**Marcar todas**) e usa-se **Bloquear** (ou **Monitorizar**, conforme o padrão) ou **Rejeitar**, com o motivo. A confirmação volta a calcular as propostas no servidor: um IP que entretanto entrou na whitelist não é escrito. Acima de 500 IPs, a confirmação corre por lotes, com o progresso no ecrã.
 
 As regras da lista são as de sempre: **a whitelist nunca entra**, nem um endereço privado ou reservado; **o prazo nunca encurta**; e um IP já aceite só volta a ser proposto se voltar a atacar depois da decisão e o prazo que tem já não chegar. Um IP rejeitado não volta a ser proposto por esse padrão.
 
-## O que sai
+### 5. O que sai
 
 Os IPs entram na lista de IoC — e por isso no feed `enderecos_ip_a_bloquear.txt` que a firewall lê, cerca de 30 segundos depois —, cada um com uma descrição como *Padrão «Ficheiros .env» (GET /.env…) detetado em eventos-ipvn (honeypot) — 3 pedidos, 25/12/2026*. Em **Gestão**, o filtro **Origem: Vigia Web** mostra-os, e cada um leva a marca *Vigia Web* na linha.
 
@@ -157,10 +170,16 @@ Fotogramas do vídeo, pela ordem do trabalho.
 **Feeds** — Cerca de trinta segundos depois, os feeds regeneram-se, e o endereço está no ficheiro dos endereços a bloquear, que a firewall vai buscar.
 ```
 
-## Resumo
+## Regras importantes e o porquê
 
-- Lê os alertas web do Wazuh, do Indexer ou de um ficheiro exportado, e junta-os por endereço IP.
-- Os padrões de deteção propõem; uma pessoa confirma; a firewall bloqueia, durante o prazo do padrão.
-- O IP e o pedido do atacante ficam em claro (são infraestrutura dele, como a própria lista de IoC); o nome do servidor e a linha de log também, desde a migração 197. A lista por IP é para **operador**; o **visualizador** vê as contagens.
-- Os alertas podem ser apagados ao fim de seis meses pela regra «Alertas web do Wazuh (padrões de ataque)» dos prazos de conservação, desligada por omissão; as decisões e os IoC ficam.
-- O Wazuh só alerta erros: um ataque que resultou (2xx) só se vê pelos arquivos do Wazuh, em **Pedidos entregues** ({doc}`web-watch-review`).
+- **Os padrões propõem; uma pessoa confirma.** Um padrão nasce em *proposta*, e nenhum IP entra na lista sem confirmação. Como o bloqueio vale para a rede toda, um padrão mal escrito podia cortar utilizadores legítimos, e ninguém dava por isso até chegarem as queixas.
+- **Só o administrador põe um padrão em automático — e mesmo aí há um tecto.** Automático é confiar no padrão por completo, uma decisão de quem responde pela rede. Se um padrão apanhar numa só leitura mais IPs do que o configurado (500 por omissão), não escreve nenhum e avisa: é sinal de que apanha demais.
+- **Um padrão largo não é recusado, mas fica registado quem o aceitou.** Há casos legítimos para padrões largos; a plataforma avisa, e a responsabilidade fica escrita.
+- **A whitelist ganha sempre, e um endereço privado ou reservado nunca entra.** Parceiros e a própria rede interna nunca podem ser cortados por engano. A confirmação volta a calcular as propostas no servidor, por isso um IP que entrou na whitelist entretanto não é escrito.
+- **Cada IP fica na lista um prazo (60 dias por omissão), e o prazo nunca encurta.** Os endereços na Internet mudam de dono: um bloqueio para sempre acabaria por cortar inocentes. Se dois padrões apanharem o mesmo IP, fica o prazo maior, para que um padrão novo não liberte antes do tempo quem outro decidiu bloquear.
+- **Um IP rejeitado não volta a ser proposto por esse padrão.** A mesma decisão não se toma duas vezes, e o motivo fica escrito.
+- **Não há expressões regulares no caminho.** O caminho é escrito pelo atacante; uma expressão regular mal pensada podia ser usada contra o próprio ecrã, ou apanhar muito mais do que se queria.
+- **O país vem de uma base instalada no servidor.** Nenhum IP é enviado para fora só para se saber de onde é.
+- **O IP e o pedido do atacante ficam em claro; a lista por IP é para operador.** São infraestrutura do atacante, como a própria lista de IoC; o visualizador vê as contagens, não a lista.
+- **O Wazuh só alerta erros.** Um ataque que resultou (resposta 2xx) não chega como alerta; só se vê pelos arquivos do Wazuh, em **Pedidos entregues** ({doc}`web-watch-review`).
+- **Os alertas podem ser apagados ao fim de seis meses**, pela regra «Alertas web do Wazuh (padrões de ataque)» dos prazos de conservação, desligada por omissão. As decisões e os IoC ficam, porque são eles que explicam a lista.

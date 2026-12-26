@@ -1,18 +1,29 @@
 # Vigia Web: o que conta como prova
 
-O bloqueio de um IP vale para toda a rede, mas o mesmo pedido não diz o mesmo em todos os servidores: `GET /wp-login.php` num sítio WordPress é um utilizador a entrar; num servidor que não tem WordPress é um scanner. Por isso cada servidor tem um **perfil** e cada padrão de deteção diz **onde conta como prova**.
-
 ```{video} 367-a-vigia-web-o-que-conta-como-prova
 ```
 
 Ver primeiro {doc}`web-watch`, com o circuito principal da Vigia Web.
 
-## Acesso
+## O que é e porque interessa
 
-**Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web**, sub-separadores **Servidores** e **Padrões de deteção** (operador).
+O mesmo pedido não diz o mesmo em todos os servidores. `GET /wp-login.php` num sítio feito em WordPress é um funcionário a entrar; num servidor que não tem WordPress é um programa à procura de uma falha. E como a Vigia Web bloqueia em **toda a rede**, um pedido mal interpretado num servidor cortava um visitante legítimo em todos.
 
+Por isso cada servidor tem um **perfil** — o que serve e o que lá é normal — e cada padrão de deteção diz **onde conta como prova**.
 
-## Onde conta como prova
+## Como funciona na prática
+
+Imagina dois servidores do Instituto Politécnico de Vila Nova:
+
+- o **www**, o sítio principal, feito em WordPress — lá, pedir `/wp-login.php` é o dia a dia dos funcionários;
+- o **eventos**, uma cópia estática do sítio dos eventos, sem PHP nem WordPress — lá, ninguém tem razão nenhuma para pedir essa página.
+
+1. Declara-se o **eventos** como **honeypot** (um servidor-isco: nada além do seu sítio é legítimo) e o **www** como **normal, serve WordPress**.
+2. Um endereço pede `/wp-login.php` ao **eventos**. Num honeypot, conta como prova: o padrão propõe-no.
+3. Confirmado, fica bloqueado em toda a rede — incluindo no **www**, onde já não poderá tentar a sorte.
+4. O mesmo pedido feito ao **www** por um funcionário não conta: lá, o WordPress é servido.
+
+### Onde conta como prova
 
 | O padrão é… | Honeypot | Normal que **não** serve a tecnologia | Normal que a serve | Sem perfil |
 |---|---|---|---|---|
@@ -23,7 +34,22 @@ Ver primeiro {doc}`web-watch`, com o circuito principal da Vigia Web.
 | **em qualquer honeypot** | conta em todos os honeypots, os de hoje e os que vierem a ser | não conta | não conta | não conta |
 | **varrimento** | conta | não conta | não conta | não conta |
 
-## O perfil dos servidores — sub-separador «Servidores»
+### Os tipos de padrão
+
+| Tipo | Apanha |
+|---|---|
+| **um pedido** | o método e o caminho (*é exatamente*, *começa por*, *contém*, *acaba em*), opcionalmente os códigos de resposta e o tamanho da linha de log |
+| **user agent** | o cliente que o pedido declara, sem distinguir maiúsculas — por exemplo `artex-enrich/` (o ARTEX), `sqlmap`, `Nikto`. O sistema sugere-os quando aparecem nos alertas. Um que apanhe um navegador ou um cliente comum (`python-requests`) só é aceite num honeypot |
+| **uma regra do Wazuh** | os alertas de uma regra (31103 injeção de SQL, 31106 ataque com resposta 200…); os IPs desses alertas passam a ser propostos |
+| **varrimento num honeypot** | o IP que pede a um honeypot 5 ou mais caminhos diferentes com erro (o número é configurável). A página de entrada e os pedidos que qualquer motor de busca faz (`robots.txt`, `favicon.ico`, `sitemap.xml`…) não contam |
+
+**Só no servidor X.** Em **Onde conta como prova**, os primeiros da lista são os servidores onde o pedido foi detetado. Conta sempre nesses servidores, qualquer que seja o papel, e em nenhum outro. **+ padrão de deteção** num pedido visto num só servidor já vem assim preenchido. **+ acrescentar servidor** junta outros servidores ao mesmo padrão («só nos servidores X, Y»), e o × tira-os. Serve, por exemplo, para uma página legítima noutros servidores que, pedida ao honeypot, é um scan — `/start.php`: só é bloqueado quem a pediu ao honeypot, e o bloqueio vale para a rede toda.
+
+## Como usar (passo a passo)
+
+**Acesso:** **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web**, sub-separadores **Servidores** e **Padrões de deteção** (operador). Ver primeiro {doc}`web-watch`, com o circuito principal.
+
+### 1. O perfil dos servidores — sub-separador «Servidores»
 
 Cada servidor que aparece nos alertas mostra os pedidos por tecnologia que lá se viram. Um servidor **sem perfil** avisa quantos pedidos de tecnologia ficam por contar. **Declarar perfil** permite escolher:
 
@@ -35,7 +61,7 @@ Uma **nota** opcional diz porquê, para quem vier depois. Declarar ou mudar um p
 
 Quando a prova veio de um honeypot, a descrição na lista de IoC di-lo: «detetado em *servidor* (honeypot)». As descrições escritas antes desta versão dizem «(servidor isco)», o nome anterior.
 
-## As sugestões do sistema — sub-separador «Padrões de deteção»
+### 2. As sugestões do sistema — sub-separador «Padrões de deteção»
 
 No topo, as **sugestões do sistema**:
 
@@ -45,22 +71,11 @@ No topo, as **sugestões do sistema**:
 
 Cada cartão diz o que o padrão faria aceite tal como está (ação, dias na lista, modo e onde conta). **Aceitar…** abre o padrão já preenchido, para escolher onde conta, a ação, os dias e o modo, e pré-visualizar antes de gravar. **Dispensar** tira a sugestão. Uma sugestão contida num caminho que foi marcado como legítimo em **Pedidos entregues** mostra «provável falso positivo».
 
-## Os tipos de padrão
-
-| Tipo | Apanha |
-|---|---|
-| **um pedido** | o método e o caminho (*é exatamente*, *começa por*, *contém*, *acaba em*), opcionalmente os códigos de resposta e o tamanho da linha de log |
-| **user agent** | o cliente que o pedido declara, sem distinguir maiúsculas — por exemplo `artex-enrich/` (o ARTEX), `sqlmap`, `Nikto`. O sistema sugere-os quando aparecem nos alertas. Um que apanhe um navegador ou um cliente comum (`python-requests`) só é aceite num honeypot |
-| **uma regra do Wazuh** | os alertas de uma regra (31103 injeção de SQL, 31106 ataque com resposta 200…); os IPs desses alertas passam a ser propostos |
-| **varrimento num honeypot** | o IP que pede a um honeypot 5 ou mais caminhos diferentes com erro (o número é configurável). A página de entrada e os pedidos que qualquer motor de busca faz (`robots.txt`, `favicon.ico`, `sitemap.xml`…) não contam |
-
-**Só no servidor X.** Em **Onde conta como prova**, os primeiros da lista são os servidores onde o pedido foi detetado. Conta sempre nesses servidores, qualquer que seja o papel, e em nenhum outro. **+ padrão de deteção** num pedido visto num só servidor já vem assim preenchido. **+ acrescentar servidor** junta outros servidores ao mesmo padrão («só nos servidores X, Y»), e o × tira-os. Serve, por exemplo, para uma página legítima noutros servidores que, pedida ao honeypot, é um scan — `/start.php`: só é bloqueado quem a pediu ao honeypot, e o bloqueio vale para a rede toda.
-
-## A pré-visualização diz o que fica de fora
+### 3. A pré-visualização diz o que fica de fora
 
 **Pré-visualizar** mostra os IPs e os pedidos que o padrão apanharia e em que servidores, e também que servidores ficaram de fora e porquê («sem perfil», «serve WordPress», «não é um dos servidores escolhidos»). Um padrão largo não é recusado: mostra os avisos (por exemplo, um navegador comum fora de um honeypot, ou `GET /`), e grava-se se quem o grava os aceitar. As listas que decidem esses avisos editam-se em **Recolha de alertas** > **O que conta como largo demais** (administrador).
 
-## A lista dos padrões
+### 4. A lista dos padrões
 
 Por baixo das sugestões, os padrões, com quantos IPs apanham e quantos estão na lista, e os **filtros**: nome ou descrição, endereço IP (mostra os padrões que o apanham e os que já o puseram na lista), servidor, dias na lista, modo, ação e estado. A lista tem páginas de 50; marcar padrões abre as **ações em massa** — ver {doc}`web-watch-review`.
 
@@ -116,9 +131,15 @@ Fotogramas do vídeo, pela ordem do trabalho.
 **Novo padrão de deteção · varrimento num honeypot** — Por fim, o varrimento: um padrão especial, que propõe o endereço que pede ao honeypot cinco ou mais caminhos diferentes com erro.
 ```
 
-## Resumo
+## Regras importantes e o porquê
 
-- Declarar bem os servidores é o que evita bloquear visitantes legítimos e deixa os padrões de tecnologia trabalhar.
-- Universais contam em todo o lado; os de tecnologia, só onde ela não é servida; sem perfil, só os universais.
-- Há padrões por pedido, por user agent, por regra do Wazuh e o varrimento do honeypot.
-- «Só no servidor X» prende um padrão a um ou mais servidores; «em qualquer honeypot» a todos os honeypots.
+- **Um servidor sem perfil só deixa contar os padrões universais.** É como todos começam: a plataforma ainda não sabe o que lá é normal, e prefere deixar passar a bloquear visitantes legítimos. O ecrã avisa quantos pedidos de tecnologia ficam por contar, para se saber o que se perde.
+- **Um padrão de tecnologia só conta onde ela não é servida.** Onde o WordPress existe, pedi-lo é uso normal, não prova.
+- **O varrimento só conta num honeypot.** Num sítio verdadeiro, um visitante curioso ou um motor de busca também pede muitos caminhos diferentes. A página de entrada e o que qualquer motor de busca pede (`robots.txt`, `favicon.ico`…) nunca contam.
+- **Os pedidos frequentes só se sugerem a partir de honeypots.** Num servidor normal, um erro frequente é muitas vezes uma ligação partida, não um ataque.
+- **Um user agent comum (um navegador, `python-requests`) só é aceite num honeypot.** Fora dele apanharia pessoas reais.
+- **Declarar implica PHP quando a tecnologia o usa.** WordPress, Nextcloud, phpMyAdmin, Joomla e Drupal são escritos em PHP: quem os serve serve PHP, e esquecê-lo faria contar como ataque o que é uso normal.
+- **Declarar ou mudar um perfil não reescreve nada.** As propostas recalculam-se logo, e um IP já na lista fica lá: decisões tomadas não se desfazem por mudar uma etiqueta.
+- **Deixar de ser honeypot avisa ao gravar.** Os padrões «só no honeypot X» deixam de contar em lado nenhum, e isso tem de ser uma escolha consciente.
+- **A nota do perfil diz porquê, para quem vier depois.** Daqui a um ano, ninguém se lembrará de porque o eventos era honeypot.
+- **A pré-visualização diz que servidores ficaram de fora, e porquê.** Um padrão que não conta onde se esperava é quase sempre um perfil por declarar.

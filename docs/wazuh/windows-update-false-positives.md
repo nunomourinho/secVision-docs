@@ -1,13 +1,26 @@
 # Os falsos positivos do Windows Update
 
-Uma atualização do Windows faz o Wazuh alertar nos binários do sistema que muda. Com o whodata, o alerta diz que foi o TiWorker do Windows Update; o modelo do ecrã de falsos positivos baixa esses alertas, ancorado ao caminho do TiWorker, e um programa falso com o mesmo nome continua a alertar.
-
 ```{video} 521-falsos-positivos-do-windows-update
 ```
 
-A página {doc}`false-positives` mostra o ecrã de falsos positivos e a página {doc}`whodata` a receita para as atualizações em Linux (o `dpkg` a pedido do `apt`). Esta é a metade Windows: medida numa atualização cumulativa real num Windows 11, aplicada pelo ecrã de falsos positivos e provada num Windows 10 com o whodata, nas máquinas do laboratório e no Wazuh de teste.
+## O que é e porque interessa
 
-## O conceito
+Quando o Windows se atualiza, o Wazuh alerta em cada binário do sistema que muda. São alertas verdadeiros, mas não pedem ação — e uma equipa habituada a ignorá-los acaba por ignorar também o que importa.
+
+O modelo **FIM: Windows Update (TiWorker)** do ecrã de falsos positivos separa a atualização do Windows de uma alteração que merece atenção, sem silenciar os ficheiros que um atacante também troca.
+
+## Como funciona na prática
+
+Imagina a atualização cumulativa de novembro num Windows 11 do Instituto Politécnico de Vila Nova.
+
+1. O Wazuh levanta **11 alertas de integridade**, em binários como `cmd.exe`, `lsass.exe` e `sethc.exe` — exatamente os que um atacante troca. Silenciá-los pelo nome do ficheiro seria silenciar também o atacante.
+2. Com o **whodata** ligado, cada alerta diz que processo escreveu: os 11 foram escritos pelo **TiWorker.exe**, o processo da atualização do Windows, dentro da pasta `WinSxS`, onde só o próprio Windows escreve.
+3. A técnica cola um desses alertas no ecrã de falsos positivos, escolhe o modelo medido no laboratório e aplica-o.
+4. Na atualização seguinte, as escritas do TiWorker verdadeiro já não alertam. Um programa falso chamado `TiWorker.exe`, noutra pasta, continua a alertar.
+
+A página {doc}`false-positives` mostra o ecrã de falsos positivos, e a página {doc}`whodata` a receita para as atualizações em Linux. Esta é a metade Windows, medida numa atualização real e provada num Windows 10, no laboratório e no Wazuh de teste.
+
+### O conceito
 
 Medimos uma atualização cumulativa real num Windows 11 (KB5132061, 24/11/2026): **11 alertas de integridade** (regra 550), em binários do sistema como `cmd.exe`, `lsass.exe`, `schtasks.exe` e `sethc.exe`. São os ficheiros que a configuração de origem do Wazuh vigia em `System32`, e são exatamente os que um atacante troca. Por isso **não se pode silenciar pelo nome do ficheiro**.
 
@@ -25,7 +38,9 @@ Com o whodata ligado, o alerta diz que processo escreveu. Os 11 foram escritos p
 - O caminho é ancorado do princípio ao fim: um `TiWorker.exe` noutra pasta, como `C:\windows_winsxs\…`, que qualquer utilizador cria na raiz do C:, não casa.
 - Nível 1 e não 0: o evento continua nos arquivos e conta no histórico.
 
-## Informação a solicitar
+## Como usar (passo a passo)
+
+### 1. Informação a solicitar
 
 | Informação | Responsável |
 |---|---|
@@ -35,7 +50,7 @@ Com o whodata ligado, o alerta diz que processo escreveu. Os 11 foram escritos p
 
 O modelo só funciona nas máquinas com o whodata ligado, porque sem ele o alerta não diz o processo. Aplicar uma regra muda o gestor Wazuh de todos.
 
-## 1. O alerta, no Wazuh
+### 2. O alerta, no Wazuh
 
 **Wazuh** > **Threat Hunting** > **Events**
 
@@ -59,7 +74,7 @@ O processo que escreveu, com o caminho completo, dentro do WinSxS.
 
 Abra um deles: o campo `syscheck.audit.process.name` tem o processo que escreveu, com o caminho completo. No separador **JSON**, copie o documento do alerta.
 
-## 2. A regra, no SecVision
+### 3. A regra, no SecVision
 
 **Proteger** > **SOC** > **Falsos Positivos**
 
@@ -101,7 +116,7 @@ A plataforma guarda uma cópia das regras, escreve a nova, valida-a no próprio 
 Regra aplicada.
 ```
 
-## 3. O efeito, no Wazuh
+### 4. O efeito, no Wazuh
 
 Para ver o efeito, fizemos duas coisas num Windows 10 com o whodata ligado:
 
@@ -116,14 +131,13 @@ Nos minutos seguintes, um só alerta: o do TiWorker falso.
 
 De volta ao Wazuh, nos minutos seguintes, nesse Windows 10, há **um só alerta de integridade**. A escrita do TiWorker verdadeiro já não alerta: a regra baixou-a a nível 1, abaixo do limiar dos alertas, e fica só nos arquivos. Aplicar a regra reinicia o gestor: os eventos dessa janela podem chegar com uns minutos de atraso, quando o agente volta a ligar-se. O alerta que ficou é o do programa falso: o nome é TiWorker, mas o caminho não é o do Windows.
 
-## O que fica de fora
+## Regras importantes e o porquê
 
-```{figure} /_static/img/521-falsos-positivos-do-windows-update/09.jpg
-:alt: O que fica de fora
-
-Os limites do modelo.
-```
-
-- Só funciona nas máquinas com o whodata: sem ele, o alerta não diz o processo.
-- O que a própria atualização do Windows trouxer passa, como numa atualização em Linux: o modelo separa quem escreveu, não o que foi escrito.
-- As instalações pelo instalador de programas do Windows (`msiexec`) não são cobertas por este modelo: continuam a alertar.
+- **A regra ancora-se ao caminho completo do TiWorker, do princípio ao fim, e não ao nome.** Um atacante dá ao seu programa o nome que quiser; um `TiWorker.exe` noutra pasta, como `C:\windows_winsxs\…`, que qualquer utilizador cria na raiz do C:, não casa.
+- **A barra vai escrita como `\x5c`.** Com `\\`, o Wazuh trata as barras antes do pcre2 e a regra não casa (medido): pareceria aplicada, e não fazia nada.
+- **Baixa para nível 1, não para 0.** O evento continua nos arquivos e conta no histórico, se um dia for preciso investigar.
+- **Aplicar guarda uma cópia, valida no gestor e só então o reinicia.** Uma regra mal escrita nunca deixa o gestor parado: se a validação falhar, a cópia volta. Como muda o gestor de todos, precisa da autorização do responsável de cibersegurança.
+- **Aplicar reinicia o gestor.** Os eventos dessa janela podem chegar com uns minutos de atraso, quando os agentes voltam a ligar-se.
+- **Só funciona nas máquinas com o whodata.** Sem ele, o alerta não diz que processo escreveu, e não há como separar.
+- **O que a própria atualização do Windows trouxer passa.** O modelo separa quem escreveu, não o que foi escrito — o mesmo limite de qualquer atualização, também em Linux.
+- **As instalações pelo `msiexec` continuam a alertar.** Não foram medidas, e na dúvida o alerta fica.

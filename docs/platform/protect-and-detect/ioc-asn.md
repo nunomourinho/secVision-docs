@@ -1,20 +1,34 @@
 # Organizações (ASN)
 
-Os scanners e as organizações de varrimento usam centenas de endereços: bloqueá-los um a um, à medida que aparecem na Vigia Web, nunca acaba. Cada organização anuncia na Internet as suas redes sob um número de sistema autónomo (**ASN**) — a Censys, por exemplo, é o **AS398324**. O separador **Organizações (ASN)** vai buscar os prefixos que um ASN anuncia e põe-nos na lista de IoC como gamas.
-
 ```{video} 370-organizacoes-por-asn
 ```
 
-## Acesso
+## O que é e porque interessa
 
-**Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Organizações (ASN)** (operador).
+As organizações que varrem a Internet usam centenas de endereços, e vão-nos trocando. Bloqueá-los um a um, à medida que aparecem na Vigia Web, nunca acaba: quando se bloqueia um, já outro está a bater à porta.
 
+O separador **Organizações (ASN)** bloqueia a organização inteira de uma vez, pelas redes que ela própria anuncia na Internet, e mantém essa lista em dia sozinho.
 
-## O que entra
+## Como funciona na prática
+
+Na Internet, cada organização anuncia as suas redes sob um **número de sistema autónomo (ASN)**. É como o código de uma empresa no registo comercial: as redes mudam, o código fica. A Censys, uma empresa que varre a Internet inteira todos os dias, é o **AS398324**, e tem mais dois.
+
+Imagina que a equipa do Instituto Politécnico de Vila Nova decide que não quer ser varrida pela Censys.
+
+1. Em vez de bloquear endereços soltos, escreve «censys» e carrega em **Procurar**: aparecem os três ASN, com o titular de cada um.
+2. Confirma pelo titular e escolhe-os. **Pré-visualizar** pergunta ao **RIPEstat**, um serviço público do RIPE NCC, que prefixos cada ASN anuncia, e mostra o estado de cada um.
+3. **Importar** põe os prefixos na lista de IoC como gamas — e a firewall passa a cortá-los.
+4. Todos os dias às 05:50 a plataforma pergunta outra vez. Se a Censys anunciar uma rede nova, ela entra sozinha; se deixar de anunciar uma, essa expira.
+
+## Como usar (passo a passo)
+
+**Acesso:** **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Organizações (ASN)** (operador).
+
+### 1. O que entra
 
 O número do ASN (`398324` ou `AS398324`) **ou o nome da organização** (`censys`). A lista de prefixos e a pesquisa vêm do **RIPEstat**, um serviço público do RIPE NCC, sem chave: o servidor precisa de saída para `stat.ripe.net`. Na instalação de teste a consulta é recusada, como todas as que saem para serviços externos.
 
-## Passo a passo
+### 2. Passo a passo
 
 0. **Procurar pelo nome**, quando não se sabe o número — escreve-se parte do nome (pelo menos três letras) e carrega-se em **Procurar**. Aparecem os ASN cujo nome registado contém esse texto, com o titular e a marca *já registado* nos que já lá estão. **Nenhum vem escolhido**: a pesquisa compara texto, e um nome genérico traz organizações sem relação — confirme pelo titular. Uma organização tem muitas vezes mais do que um ASN: «censys» devolve três (AS398324, AS398705 e AS398722). Escolhem-se os que interessam e carrega-se em **Pré-visualizar N ASN**.
 1. **Pré-visualizar** — mostra o titular do ASN (para confirmar que é a organização certa) e cada prefixo, com o estado e o motivo. Nada é gravado neste passo.
@@ -25,11 +39,11 @@ O número do ASN (`398324` ou `AS398324`) **ou o nome da organização** (`censy
 
 Os prefixos desmarcados ficam **excluídos**: as atualizações não os trazem de volta («voltar a incluir» desfaz isso). Apagar um prefixo em **Gestão** tem o mesmo efeito.
 
-## A lista mantém-se sozinha
+### 3. A lista mantém-se sozinha
 
 Todos os dias às 05:50 (ou com **Atualizar**), cada ASN ativo é consultado de novo: os prefixos que continuam anunciados ficam com a validade renovada, e os novos que passam as regras entram. Um prefixo largo novo fica **à espera** de decisão, sem entrar. Um prefixo que o ASN deixou de anunciar deixa de ser renovado e **expira sozinho** no fim da validade; **Desativar** o ASN faz o mesmo a todos. Se o RIPEstat estiver em baixo, nada desaparece: o erro fica na lista e os prefixos mantêm a validade que tinham.
 
-## O que sai
+### 4. O que sai
 
 Os prefixos entram na lista de IoC como gamas `cidr` — e por isso nos feeds da firewall —, cada um com a nota *Prefixo anunciado pelo AS398324 (CENSYS-ARIN-01), segundo o RIPEstat, visto a …*, que se vê em **Gestão** com o filtro **Origem: ASN**.
 
@@ -61,8 +75,16 @@ Fotogramas do vídeo, pela ordem do trabalho.
 **Gestão · Origem ASN** — Em Gestão, o filtro Origem ASN mostra os prefixos, como gamas, cada um com a nota de onde veio: o ASN, o titular, o RIPEstat e a data.
 ```
 
-## Resumo
+## Regras importantes e o porquê
 
-- Bloqueia uma organização inteira pelos prefixos que anuncia, e mantém a lista em dia sozinha.
-- Nada entra sem pré-visualização; os prefixos largos e os que tocam a whitelist ou o catálogo ficam de fora.
-- **Um ASN não é tudo o que a organização usa.** Uma organização pode ter vários ASN, e os endereços que aluga em clouds de terceiros (AWS, Azure, Google) aparecem no ASN da cloud — esses não se bloqueiam por ASN, porque levariam consigo serviços legítimos.
+- **Procurar pelo nome não escolhe nada.** A pesquisa compara texto, e um nome genérico traz organizações sem relação nenhuma. Confirma-se pelo titular.
+- **Nada entra sem pré-visualização.** Bloquear redes inteiras é uma decisão grande, e a pré-visualização mostra exatamente que prefixos e com que estado.
+- **Um prefixo largo (mais de 65 536 endereços) chega desmarcado.** Bloquear uma gama assim é uma decisão que alguém tem de tomar de olhos abertos. Nas atualizações diárias, um prefixo largo novo fica à espera, sem entrar.
+- **Um prefixo que toque a whitelist ou o catálogo nunca entra; nem um privado ou de emergência.** Bloqueá-lo cortava um parceiro ou um sistema da própria casa.
+- **Importar volta a consultar o RIPEstat.** Um prefixo que deixou de ser anunciado entre a pré-visualização e a importação não entra: a decisão é tomada sobre o que é verdade naquele momento.
+- **O que deixa de ser anunciado expira sozinho.** Essa rede pode ter passado para outro dono, e bloqueá-la para sempre cortava inocentes.
+- **Um prefixo desmarcado ou apagado fica excluído.** As atualizações diárias não o trazem de volta: a decisão da pessoa ganha à rotina. **Voltar a incluir** desfaz isso.
+- **Com o RIPEstat em baixo, nada desaparece.** Uma falha do serviço não pode abrir a porta: o erro fica à vista, e os prefixos mantêm a validade que tinham.
+- **Só gamas IPv4.** A lista de IoC e os feeds só publicam IPv4; os prefixos IPv6 são contados e nomeados, para se saber o que fica de fora.
+- **Um ASN não é tudo o que a organização usa.** Os endereços que ela aluga em clouds de terceiros (AWS, Azure, Google) estão no ASN da cloud, e bloqueá-lo levaria consigo serviços legítimos.
+- **Na instalação de teste, a consulta ao RIPEstat é recusada**, como todas as que saem para serviços externos: a instância de teste não fala com o mundo.

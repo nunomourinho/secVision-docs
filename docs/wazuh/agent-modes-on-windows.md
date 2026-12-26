@@ -1,13 +1,26 @@
 # Os modos do agente no Windows
 
-O que cada modo do agente deixa num Windows 10 ou 11, o que sobrevive a um reinício e como se atualizam o agente e a configuração em cada modo: o gestor Wazuh atualiza o agente Desbloqueado e não consegue atualizar o Bloqueado, que se atualiza pelo comando do SecVision.
-
 ```{video} 520-os-modos-do-agente-no-windows
 ```
 
-As páginas {doc}`install-on-windows` e {doc}`whodata-on-windows` mostram a instalação e o whodata num Windows Server. Esta junta o que medimos num **Windows 10 22H2** e num **Windows 11 26H2**, com o agente do SecVision 0.5.9: em cada modo, uma fotografia do sistema antes e depois (ficheiros, serviços, chaves de registo, regras de firewall, tarefas agendadas), reinícios e atualizações. Tudo foi feito em máquinas reais do laboratório e no Wazuh de teste.
+## O que é e porque interessa
 
-## Os quatro níveis
+Cada modo do agente deixa coisas diferentes num Windows e permite coisas diferentes ao gestor Wazuh. Escolher mal tem um preço: ou o gestor controla demasiado a máquina — e quem tomar o gestor toma-a também —, ou não a consegue atualizar e ela fica para trás.
+
+Esta página junta o que medimos num **Windows 10 22H2** e num **Windows 11 26H2**, com o agente do SecVision 0.5.9: em cada modo, uma fotografia do sistema antes e depois (ficheiros, serviços, chaves de registo, regras de firewall, tarefas agendadas), reinícios e atualizações — para se escolher com conhecimento.
+
+## Como funciona na prática
+
+Imagina que o gestor Wazuh do Instituto Politécnico de Vila Nova pede a dois agentes que se atualizem:
+
+1. um **Windows 11**, instalado com o perfil **Desbloqueado**;
+2. um **Windows 10**, instalado com o perfil **Bloqueado**.
+
+O Windows 11 aceita: o gestor envia o pacote, o agente instala-o e volta a ligar-se, atualizado. O Windows 10 recusa, e nada muda na máquina — esse atualiza-se pelo comando do SecVision.
+
+As páginas {doc}`install-on-windows` e {doc}`whodata-on-windows` mostram a instalação e o whodata num Windows Server. Tudo o que aqui se mostra foi feito em máquinas reais do laboratório e no Wazuh de teste.
+
+### Os quatro níveis
 
 | Nível | O que o gestor Wazuh pode fazer | Evidência |
 |---|---|---|
@@ -20,7 +33,7 @@ No **Desbloqueado**, o gestor Wazuh pode atualizar o agente, mudar a configuraç
 
 Os dois níveis seguintes acrescentam evidência sem mudar isso. O **preparador** (`secvision-agente whodata preparar`) liga a auditoria do próprio Windows: o whodata ({doc}`whodata-on-windows`) e a evidência de processos ({doc}`process-evidence-on-windows`). O **Sysmon** é um programa à parte, opcional ({doc}`sysmon`).
 
-## O que cada nível deixa na máquina
+### O que cada nível deixa na máquina
 
 | Nível | Ficheiros e serviços | Desfaz-se com |
 |---|---|---|
@@ -31,7 +44,7 @@ Os dois níveis seguintes acrescentam evidência sem mudar isso. O **preparador*
 
 **Nenhum nível cria regras de firewall nem tarefas agendadas.**
 
-## Depois de um reinício
+### Depois de um reinício
 
 Reiniciámos a máquina em cada nível, também a meio de uma atualização do Windows. Em todos, a ligação à rede privada, o agente Wazuh, o whodata e o Sysmon voltaram sozinhos.
 
@@ -39,7 +52,7 @@ Reiniciámos a máquina em cada nível, também a meio de uma atualização do W
 - O primeiro arranque do whodata leva uns 4 minutos num Windows 10 ou 11.
 - Para reiniciar o agente Wazuh à mão, use `net stop WazuhSvc` e `net start WazuhSvc`. Com o whodata, a paragem demora uns 30 segundos, e o `Restart-Service` do PowerShell chegou a deixar o agente parado.
 
-## Como se atualiza, em cada modo
+### Como se atualiza, em cada modo
 
 | O quê | Desbloqueado | Bloqueado |
 |---|---|---|
@@ -50,7 +63,9 @@ Reiniciámos a máquina em cada nível, também a meio de uma atualização do W
 
 No Bloqueado, atualiza-se pelo SecVision: publica-se a versão nova no depósito e corre-se outra vez o comando curto. A reinstalação mantém o whodata e o Sysmon, e volta a aplicar as restrições.
 
-## 1. O gestor tenta atualizar
+## Como usar (passo a passo)
+
+### 1. O gestor tenta atualizar
 
 Consola do gestor Wazuh
 
@@ -78,14 +93,13 @@ O agente Desbloqueado atualiza-se e volta a ligar-se.
 
 O Windows 11, o Desbloqueado, **aceita**: o gestor envia o pacote, o agente instala-o e volta a ligar-se, atualizado. A configuração local do agente fica, incluindo o endereço da rede privada do SecVision. É o mesmo mecanismo que, num gestor comprometido, instalaria outra coisa: por isso o Bloqueado o desliga.
 
-## Antes de escolher
+## Regras importantes e o porquê
 
-```{figure} /_static/img/520-os-modos-do-agente-no-windows/04.jpg
-:alt: Recomendações antes de escolher o modo
-
-As recomendações.
-```
-
-- Instale e reinstale com o agente **0.5.9 ou mais recente**. Com as versões anteriores, uma reinstalação por cima do whodata podia perder, sem aviso, as restrições do Bloqueado.
-- No Bloqueado, conte com o comando do SecVision como único caminho de atualização.
-- Instale o Sysmon só onde o SHA256 do executável e a cadeia de processos forem precisos: é software a mais na máquina.
+- **O Bloqueado recusa as atualizações e a configuração que vêm do gestor.** O mesmo canal que atualiza o agente instalaria outra coisa qualquer, se alguém tomasse conta do gestor. A configuração do grupo (`agent.conf`) chega à máquina, mas não se aplica.
+- **No Bloqueado, a atualização é sempre o comando do SecVision.** Publica-se a versão nova no depósito e corre-se outra vez o comando curto, com alguém a decidir.
+- **A reinstalação volta a aplicar as restrições, e mantém o whodata e o Sysmon.** Atualizar nunca pode deixar a máquina mais aberta do que estava, nem apagar a evidência que lá se ligou.
+- **Instale e reinstale com o agente 0.5.9 ou mais recente.** Com as versões anteriores, uma reinstalação por cima do whodata podia perder, sem aviso, as restrições do Bloqueado — e a máquina ficava aberta sem ninguém saber.
+- **Nenhum nível cria regras de firewall nem tarefas agendadas.** O que o agente deixa na máquina está todo na tabela acima, e cada nível diz como se desfaz.
+- **Todos os níveis sobrevivem a reinícios, também a meio de uma atualização do Windows.** O serviço da ligação volta a tentar até a rede estar pronta, e o Windows reinicia-o se cair. O primeiro arranque do whodata leva uns 4 minutos.
+- **Reinicie o agente com `net stop WazuhSvc` e `net start WazuhSvc`.** Com o whodata, a paragem demora uns 30 segundos, e o `Restart-Service` do PowerShell chegou a deixar o agente parado.
+- **O Sysmon só onde o SHA256 e a cadeia de processos forem precisos.** É software a mais na máquina: {doc}`sysmon`.

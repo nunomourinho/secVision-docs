@@ -1,22 +1,34 @@
 # Feeds: atualizar, verificar e consultar
 
-Três novidades dos **Feeds de Segurança**: pedir uma leitura e vê-la avançar feed a feed; passar a barreira anti-bot de um site num navegador do servidor, ou colar o RSS à mão; e, antes de escrever um relatório, perguntar se a tecnologia de um alerta existe na organização — sem gravar nada.
-
 ```{video} 373-os-feeds-ler-verificar-e-consultar
 ```
 
 Ver primeiro {doc}`security-feeds`.
 
-## Acesso
+## O que é e porque interessa
 
-**Detetar** > **IOC & Intelligence** > **Feeds de Segurança**.
+Os feeds de segurança trazem os alertas da CISA, do CERT.PT, do CNCS e de outros. Há três problemas no dia a dia: esperar pela leitura agendada quando sai um alerta urgente; sites que não deixam um servidor ler os seus feeds; e muitos alertas que falam de tecnologia que a organização nem tem.
 
+Esta página trata das três respostas: **atualizar** a pedido, **passar as barreiras anti-bot** com uma pessoa (ou colar o RSS à mão), e perguntar **que ativos podem ser afetados** antes de escrever um relatório.
 
-## Atualizar
+## Como funciona na prática
+
+Imagina que chega um alerta da CISA, a agência de cibersegurança dos Estados Unidos, com quatro vulnerabilidades que já estão a ser exploradas.
+
+1. A técnica do Instituto Politécnico de Vila Nova não espera pela leitura agendada: carrega em **Atualizar feeds** e vê os feeds a serem lidos, um a um.
+2. O feed do CERT.PT aparece à parte, «protegido pela DiamWall»: o site pede uma verificação que só uma pessoa resolve. A técnica resolve-a no navegador do servidor, ou cola o RSS à mão.
+3. No alerta da CISA, a primeira pergunta não é «como corrigir», é «isto existe cá?». O botão da lupa procura nos agentes do Wazuh, no catálogo de segurança e nos endereços públicos do Instituto — sem gravar nada.
+4. Se a tecnologia existir, o alerta vai para um relatório. Se não existir, arquiva-se com o motivo «tecnologia não presente» e o que se consultou escrito, para quem vier depois saber porquê.
+
+## Como usar (passo a passo)
+
+**Acesso:** **Detetar** > **IOC & Intelligence** > **Feeds de Segurança**. Ver primeiro {doc}`security-feeds`.
+
+### 1. Atualizar
 
 Os feeds são lidos sozinhos com a frequência que o administrador escolhe; quem é **operador** ou **admin** pode pedir uma leitura já, em **Atualizar feeds**. Enquanto corre, a página mostra a barra de progresso, o feed que está a ler e, feed a feed, quantos artigos novos trouxe ou o erro que deu — um feed que falha não pára os outros. Só corre uma leitura de cada vez: se alguém (ou o agendamento) já a pediu, o botão fica desligado e vê-se o progresso dessa. No fim a lista recarrega e fica a linha **Última actualização**, com os artigos novos e os feeds com erro (clique para ver qual e porquê). O visualizador vê o progresso e essa linha, sem o botão. O pedido fica na trilha de auditoria (`feed.atualizacao_pedida`).
 
-## Verificação necessária
+### 2. Verificação necessária
 
 Alguns sites protegem-se com uma barreira anti-bot — os **Eventos** e as **Notícias** do CNCS estão atrás da DiamWall — e só deixam passar depois de uma pessoa resolver uma verificação (um clique num mosaico animado, ou arrastar pedras para o espaço vazio). Esses feeds não aparecem como erro: aparecem à parte, com «N feeds pedem verificação» e o botão **Resolver verificação** (operador ou admin).
 
@@ -32,7 +44,7 @@ Se carregar em **Já passei** antes de o site deixar passar, a janela diz-lho e 
 - Se a janela disser que o navegador do servidor não está disponível, falta o Chromium, o ecrã virtual (Xvfb) ou o servidor de VNC (x11vnc): o `update.sh` instala-os.
 - Na instância de teste, a verificação é recusada.
 
-## Colar o RSS à mão
+### 3. Colar o RSS à mão
 
 Quando o servidor não consegue ler um feed — a verificação no servidor não passa, ou o feed dá erro —, ao lado do feed aparece também **Colar o RSS** (operador ou admin; nos feeds com erro, abra primeiro a lista dos erros).
 
@@ -43,7 +55,7 @@ Quando o servidor não consegue ler um feed — a verificação no servidor não
 
 Artigos cujo link aponta para outro site ficam de fora e são contados, para um RSS colado no feed errado não ir parar a outro canal. Se colar a página de verificação em vez do feed, a janela diz-lho. A importação fica na trilha (`feed.importacao_manual`); a data da **Última actualização** não muda, porque não foi uma leitura do servidor.
 
-## Que ativos podem ser afetados?
+### 4. Que ativos podem ser afetados?
 
 Antes de escrever um relatório, o botão da lupa (ao lado de **Adicionar a um relatório**) responde se a tecnologia anunciada existe na organização. **É só uma consulta: nada do que se procura fica guardado** — nem a pesquisa, nem os resultados, nem nenhuma associação. Tem os mesmos três separadores do relatório:
 
@@ -81,9 +93,15 @@ Fotogramas do vídeo, pela ordem do trabalho.
 **Por exposição (Shodan/Censys)** — Por exposição procura a tecnologia nos endereços públicos do Instituto: a correspondência local, nos varrimentos já feitos, sem gastar nada, ou a pesquisa aberta no Shodan ou no Censys, com a sessão de cada pessoa.
 ```
 
-## Resumo
+## Regras importantes e o porquê
 
-- **Atualizar feeds** com progresso, feed a feed; um feed com erro não pára os outros.
-- A verificação anti-bot resolve-se num navegador do servidor, que só existe enquanto a janela está aberta; em alternativa, cola-se o RSS.
-- **Que ativos podem ser afetados?** consulta sem gravar, por nome, por CVE e por exposição, com o Shodan e o Censys.
-- Os feeds de notificação: um artigo novo num feed escolhido pode chegar ao telemóvel — ver {doc}`notifications`.
+- **Um feed que falha não pára os outros.** Um site em baixo não pode deixar a equipa sem os restantes alertas.
+- **Só corre uma leitura de cada vez.** Duas leituras ao mesmo tempo duplicavam artigos; quem chegar depois vê o progresso da que está a correr. O pedido fica na trilha de auditoria, para se saber quem o pediu.
+- **A verificação faz-se num navegador que corre no servidor.** A barreira decide pela rede e pelo navegador de quem pede, e quem pede os feeds é o servidor: uma passagem resolvida no seu computador não servia ao servidor. Esse navegador só consegue chegar ao site do feed.
+- **O navegador do servidor só existe enquanto a janela está aberta.** Ocupa cerca de 420 MB; fechada a janela (ou ao fim de 10 minutos), é fechado e a memória volta ao servidor.
+- **A passagem guarda-se cifrada.** Funciona como uma senha do site, e não pode ficar legível na base.
+- **Ao colar um RSS, os artigos de outro site ficam de fora e são contados.** Um RSS colado no feed errado não vai parar a outro canal. A data da última atualização não muda, porque não foi uma leitura do servidor.
+- **A consulta «Que ativos podem ser afetados?» não grava nada.** Nem a pesquisa, nem os resultados, nem associações: pode perguntar-se à vontade. Na trilha fica só que houve uma consulta de exposição e quantos resultados deu, sem endereços.
+- **A correspondência local não gasta nada; a pesquisa paga fica no relatório.** Para uma pergunta rápida chegam os varrimentos já feitos; gastar créditos é uma decisão para quando se está a escrever o relatório.
+- **Um site que bloqueia o endereço do servidor só se resolve com quem o gere.** Se a barreira disser que o acesso está bloqueado, sem nada em que clicar, a resposta é colar o RSS.
+- **Na instância de teste, a verificação é recusada**: o navegador do servidor falaria com o mundo.

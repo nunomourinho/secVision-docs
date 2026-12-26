@@ -1,48 +1,65 @@
 # Reparar e atualizar os agentes
 
-A fila do **Instalar agente Wazuh** só mostra os sistemas em `GAP`. Uma máquina que **já tem** agente — e que o tem avariado, desligado ou numa versão mais antiga do que a do gestor — está no segundo separador do mesmo ecrã, **Com agente — reparar e atualizar**. Há dois caminhos: a **atualização pelo gestor (WPK)** e a **reparação pelo comando**.
-
 ```{video} 522-reparar-e-atualizar-agentes
 ```
 
-Tudo foi feito no Wazuh de teste do laboratório, com um agente 4.13.1 real e um gestor 4.14.10, dos dois lados: no SecVision e na lista de agentes do painel do Wazuh.
+Tudo o que se vê no vídeo foi feito no laboratório, com um agente real na versão 4.13.1 e um gestor Wazuh na 4.14.10, e mostrado dos dois lados: no SecVision e no painel do Wazuh.
 
+## O que é e porque interessa
 
-## Acesso
+O agente do Wazuh é o vigilante que vive dentro de cada servidor: vê o que lá acontece e conta-o ao gestor. Com o tempo, o gestor sobe de versão, um agente fica para trás, outro desliga-se ou avaria — e o servidor deixa de ser vigiado sem que ninguém dê por isso, porque nada falha à vista.
 
-**Proteger** > **Instalar agente Wazuh**, separador **Com agente — reparar e atualizar**.
+O separador **Com agente — reparar e atualizar** serve para dar por isso e para pôr cada agente outra vez em dia, a partir da plataforma, sem ir máquina a máquina.
 
-## A lista
+## Como funciona na prática
 
-**Entra:** os sistemas do catálogo com agente associado, e o gestor Wazuh configurado (as credenciais da API no **Wazuh Explorer**).
+Imagina o Instituto Politécnico de Vila Nova. O gestor Wazuh foi atualizado para a versão 4.14.10, mas o agente da **aplicação-004** ficou na 4.13.1. O agente continua a funcionar, mas sem as correções e as regras de deteção novas: é um servidor vigiado com os olhos da versão anterior.
 
-Em cima, a versão do **gestor** e a do **depósito** da rede VPN. Por baixo, por sistema, o **estado** que o gestor dá ao agente (ligado, desligado, nunca ligou, ou *não existe no gestor*) e a **versão do agente**. *Desatualizado* é um agente abaixo da versão do gestor: é calculado ao abrir o ecrã, nunca guardado. Os filtros **Desatualizados** e **Sem ligação** mostram o que precisa de atenção; **Atualizar lista** volta a perguntar ao gestor.
+1. O administrador abre o separador e o filtro **Desatualizados** mostra-lhe a aplicação-004.
+2. Escolhe-a e pede ao gestor que a atualize. O gestor descarrega um pacote de atualização (chamado **WPK**) e envia-o pelo **mesmo canal** por onde o agente já lhe manda os eventos. Ninguém precisa de entrar na máquina, nem de abrir uma porta nova na firewall.
+3. O agente instala o pacote e **reinicia sozinho**. Durante um ou dois minutos o servidor não manda eventos; a linha diz «o agente está a reiniciar…» e espera.
+4. O agente volta a ligar-se na 4.14.10, com o **mesmo identificador e o mesmo histórico**: os alertas antigos continuam ligados a ele.
 
-## Atualizar pelo gestor (WPK)
+Quando este caminho não serve — o agente avariou, está desligado, ou o perfil dele recusa atualizações à distância — há um segundo: **reparar pelo comando**, como numa instalação.
 
-*Administrador.* Escolhem-se os sistemas e confirma-se. O gestor descarrega o pacote WPK da versão **dele** (nunca acima: um agente mais novo do que o gestor não se liga) de `packages.wazuh.com` e envia-o pelo canal do agente, que reinicia sozinho. Cada linha diz depois «a atualizar…», «o agente está a reiniciar…» (dura um ou dois minutos, e é normal), «atualizado» ou porque falhou, em português. «Atualizado» quer dizer que o agente voltou a ligar-se já na versão do gestor. Se ao fim de dez minutos o agente ainda não tiver voltado, a linha diz para ir ver a máquina.
+## Como usar (passo a passo)
 
-Falha, e diz-o, quando:
+**Acesso:** **Proteger** > **Instalar agente Wazuh**, separador **Com agente — reparar e atualizar**. É preciso ter o gestor Wazuh configurado (as credenciais da API no **Wazuh Explorer**): é a ele que a plataforma pergunta o estado e a versão de cada agente.
 
-- o gestor não tem Internet;
-- o agente está desligado;
-- o **perfil do agente** desliga as atualizações remotas — o perfil «Bloqueado» fá-lo de propósito (ver {doc}`agent-modes-on-windows`). Para esses, é o segundo caminho.
+### 1. Ver o estado dos agentes
 
-> A atualização pelo gestor é a única operação sobre o gestor Wazuh que funciona também no ambiente de teste: a plataforma pede ao gestor, nunca à máquina, e o pacote chega pelo canal que o próprio agente já tem aberto.
+Em cima aparecem a versão do **gestor** e a do **depósito** da rede VPN. Por baixo, cada sistema do catálogo com agente, com o **estado** que o gestor lhe vê (ligado, desligado, nunca ligou, ou «não existe no gestor») e a **versão** do agente.
 
-## Reparar / reinstalar pelo comando
+- **Desatualizados** deixa só os agentes abaixo da versão do gestor.
+- **Sem ligação** deixa só os que não estão ligados — muitas vezes são os mais urgentes, porque desses o gestor não está a receber nada.
+- **Atualizar lista** volta a perguntar ao gestor.
 
-**Reparar / reinstalar** abre a mesma janela do **Iniciar Integração**, em modo de reparação. No separador **Rede VPN** escolhe-se o que fazer ao agente que lá está:
+### 2. Atualizar pelo gestor (WPK)
 
-- **Instalar** — o comportamento de sempre; se o agente da máquina for mais antigo do que o do depósito, é atualizado por cima.
-- **Reinstalar por cima, mantendo o registo** — volta a instalar o pacote por cima do agente avariado; a chave, o ID no Wazuh e o histórico ficam.
-- **Reinstalar do zero, com um registo novo** — pede o **nome do sistema escrito** e, ao gerar o comando, **apaga já** o agente no gestor e devolve o sistema a `GAP`. O comando põe de lado a chave antiga (renomeia-a, não a apaga) e regista o agente de novo; quando ele aparecer, o sistema volta a `Monitorizado` sozinho.
+*Só o administrador.* Marcam-se os sistemas, carrega-se em **Atualizar pelo gestor (WPK)** e confirma-se. A confirmação existe porque cada agente vai reiniciar e, durante esse tempo, o servidor fica sem vigilância.
 
-No separador **Agente Wazuh**, o script de sempre já instala por cima (desfaz primeiro a configuração imutável); em modo de reparação propõe a **versão do gestor** em vez da do Agent Builder.
+Cada linha diz depois:
 
-## O depósito acompanha o gestor
+- **a atualizar…** — o gestor está a enviar e a instalar o pacote;
+- **o agente está a reiniciar…** — é normal e dura um ou dois minutos: o agente desliga-se para arrancar na versão nova;
+- **atualizado** — o agente já voltou a ligar-se na versão do gestor;
+- ou **porque falhou**, em português, com o que fazer a seguir.
 
-Na montagem da rede VPN ({doc}`private-network`), **Publicar os instaladores** envia ao depósito o pacote do Wazuh da **versão do gestor**, descarregado de `packages.wazuh.com` e conferido pelo checksum que a Wazuh publica ao lado dele. Quando o gestor sobe de versão, o passo diz «Agente Wazuh no depósito: 4.14.10 · gestor: 4.14.11» e oferece **Atualizar o depósito**, com confirmação; os servidores instalados ou reparados daí em diante recebem a versão nova, e os pacotes da anterior saem do depósito. Sem o gestor a responder, só se publica a versão em que o SecVision foi provado.
+Se ao fim de dez minutos o agente ainda não tiver voltado, a linha diz para ir ver a máquina: ou está desligada, ou alguma coisa impediu o agente de arrancar, e aí é o segundo caminho.
+
+### 3. Reparar / reinstalar pelo comando
+
+**Reparar / reinstalar** abre a mesma janela do **Iniciar Integração**, em modo de reparação:
+
+- no separador **Agente Wazuh**, o script de sempre instala por cima do que lá está e já propõe a **versão do gestor**;
+- no separador **Rede VPN**, quando a rede privada está montada, escolhe-se o que fazer:
+  - **Instalar** — o comportamento de sempre; se o agente da máquina for mais antigo do que o do depósito, é atualizado por cima;
+  - **Reinstalar por cima, mantendo o registo** — volta a pôr o pacote sobre o agente avariado; a chave, o identificador e o histórico ficam;
+  - **Reinstalar do zero, com um registo novo** — o último recurso, para quando o próprio registo está estragado.
+
+### 4. Manter o depósito em dia
+
+Na montagem da rede VPN ({doc}`private-network`), **Publicar os instaladores** põe no depósito o pacote do Wazuh da versão do gestor. Quando o gestor sobe de versão, o passo avisa («Agente Wazuh no depósito: 4.14.10 · gestor: 4.14.11») e oferece **Atualizar o depósito**, com confirmação.
 
 ## Em imagens
 
@@ -51,49 +68,54 @@ Fotogramas do vídeo, pela ordem do trabalho.
 ```{figure} /_static/img/522-reparar-e-atualizar-agentes/01.jpg
 :alt: Painel do Wazuh > Endpoints · agente do laboratório na 4.13.1
 
-**Painel do Wazuh > Endpoints · agente do laboratório na 4.13.1** — No painel do Wazuh, o agente da máquina aplicação-004 está na versão 4.13.1, e o gestor na 4.14.10.
+**Painel do Wazuh > Endpoints · agente do laboratório na 4.13.1** — Primeiro, o ponto de partida no painel do Wazuh: a aplicação-004 está na 4.13.1, e o gestor na 4.14.10.
 ```
 
 ```{figure} /_static/img/522-reparar-e-atualizar-agentes/02.jpg
 :alt: Proteger > Instalar agente Wazuh > Com agente — reparar e atualizar
 
-**Proteger > Instalar agente Wazuh > Com agente — reparar e atualizar** — No SecVision, no ecrã da integração dos agentes, o separador Com agente, reparar e atualizar.
+**Proteger > Instalar agente Wazuh > Com agente — reparar e atualizar** — No SecVision, no ecrã da integração dos agentes, abre-se o separador Com agente, reparar e atualizar.
 ```
 
 ```{figure} /_static/img/522-reparar-e-atualizar-agentes/03.jpg
 :alt: Atualizar pelo gestor (WPK)
 
-**Atualizar pelo gestor (WPK)** — Escolhe-se o sistema e Atualizar pelo gestor.
+**Atualizar pelo gestor (WPK)** — Escolhe-se o sistema e carrega-se em Atualizar pelo gestor.
 ```
 
 ```{figure} /_static/img/522-reparar-e-atualizar-agentes/04.jpg
 :alt: A atualizar…
 
-**A atualizar…** — A linha diz a atualizar, e depois atualizado, ou porque falhou.
+**A atualizar…** — A linha diz a atualizar.
 ```
 
 ```{figure} /_static/img/522-reparar-e-atualizar-agentes/05.jpg
 :alt: Atualizado
 
-**Atualizado** — O agente está na versão do gestor.
+**Atualizado** — Atualizado quer dizer que o agente já voltou a ligar-se na versão do gestor.
 ```
 
 ```{figure} /_static/img/522-reparar-e-atualizar-agentes/06.jpg
 :alt: Reparar / reinstalar
 
-**Reparar / reinstalar** — Reparar, reinstalar abre a mesma janela da integração, em modo de reparação.
+**Reparar / reinstalar** — Para um agente avariado, Reparar, reinstalar abre a janela da integração em modo de reparação.
 ```
 
 ```{figure} /_static/img/522-reparar-e-atualizar-agentes/07.jpg
 :alt: Painel do Wazuh > Endpoints
 
-**Painel do Wazuh > Endpoints** — De volta ao painel do Wazuh, o agente da aplicação-004 está na 4.14.10, ligado, com o mesmo identificador e o mesmo histórico.
+**Painel do Wazuh > Endpoints** — De volta ao painel do Wazuh, a aplicação-004 está na 4.14.10, ligada, com o mesmo identificador e o mesmo histórico.
 ```
 
-## Resumo
+## Regras importantes e o porquê
 
-- A lista mostra, por sistema, o estado e a versão do agente face ao gestor.
-- O gestor atualiza os agentes até à versão dele, nunca acima; o perfil «Bloqueado» recusa, de propósito.
-- A reparação pelo comando reinstala por cima (mantendo o registo) ou do zero (com registo novo).
-- Cada pedido de atualização ou de reinstalação do zero fica na trilha de auditoria.
-- A reparação pelo comando precisa do executável do agente **0.6.0** ou mais recente no depósito: **Publicar os instaladores** de novo depois de atualizar o SecVision.
+- **A atualização vai até à versão do gestor, nunca acima.** Um agente mais novo do que o gestor não se liga. Atualizar «a mais» deixava o servidor sem vigilância, que é o contrário do que se queria.
+- **O perfil «Bloqueado» recusa a atualização à distância, de propósito.** Esse perfil fecha tudo o que se pode mudar no agente a partir de fora: se alguém tomasse conta do gestor, não conseguia usar este canal para instalar o que quisesse nos servidores. O preço é que esses agentes se atualizam pelo comando, com alguém à frente da máquina (ver {doc}`agent-modes-on-windows`).
+- **«Desatualizado» calcula-se cada vez que o ecrã abre, nunca se guarda.** A versão de um agente muda sem a plataforma saber — basta alguém atualizá-lo à mão. Um valor guardado ontem podia estar errado hoje, e o filtro mostraria servidores que já não precisam, ou esconderia os que precisam.
+- **Reinstalar do zero pede o nome do sistema escrito.** Ao gerar o comando, a plataforma **apaga já** o agente no gestor. Escrever o nome funciona como uma segunda chave: evita apagar o servidor errado com um clique distraído.
+- **Depois do «do zero», o sistema volta a GAP.** Até o agente novo se registar, ninguém está a vigiar aquele servidor, e o painel não deve fingir o contrário. Quando o agente novo aparecer, o sistema volta a **Monitorizado** sozinho.
+- **A chave antiga não se apaga: põe-se de lado.** O comando muda-lhe o nome em vez de a destruir, para se poder voltar atrás se a reinstalação correr mal.
+- **O depósito acompanha o gestor.** Sem isso, uma reparação pelo comando instalaria outra vez a versão antiga. O pacote é conferido pelo código de verificação (*checksum*) que a Wazuh publica ao lado dele: um ficheiro alterado pelo caminho é recusado. Sem o gestor a responder, publica-se só a versão em que o SecVision foi provado, porque é a única de que se sabe que funciona.
+- **A reparação pelo comando precisa do executável do agente da plataforma na versão 0.6.0 ou mais recente.** As versões anteriores não sabem reinstalar por cima nem do zero. Depois de atualizar o SecVision, volte a **Publicar os instaladores**.
+- **Cada pedido fica na trilha de auditoria** — quem atualizou ou reinstalou do zero, que sistema, e quando — para se poder responder a essa pergunta numa auditoria ou depois de um incidente.
+- **No ambiente de teste, a atualização pelo gestor funciona.** É a única operação sobre o gestor Wazuh que lá corre, porque a plataforma pede ao gestor de teste, nunca à máquina, e o pacote viaja pelo canal que o agente já tem aberto.

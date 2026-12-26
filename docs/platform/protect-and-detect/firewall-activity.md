@@ -1,22 +1,38 @@
 # Atividade na firewall
 
-Publicar a lista de IOC não diz se ela trabalha. O separador **Atividade na firewall** lê o que a firewall registou ao aplicá-la — os logs do FortiAnalyzer das políticas que usam os feeds — e diz quantas ligações foram cortadas, por que IOC, e **que máquinas internas tentaram chegar a um**.
-
 ```{video} 365-atividade-na-firewall
 ```
 
-## Acesso
+## O que é e porque interessa
 
-**Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Atividade na firewall** (operador para importar e para ver os endereços internos).
+A plataforma publica uma lista de endereços maliciosos — os indicadores de compromisso (IOC) — e a firewall usa-a para cortar ligações. Mas publicar a lista não diz se ela está a trabalhar, nem se alguma máquina de dentro já está a falar com quem não devia.
 
+O separador **Atividade na firewall** lê os registos que a firewall guardou ao aplicar a lista e responde às duas perguntas: **o que a lista cortou**, e **que máquinas internas tentaram chegar a um IOC** — o sinal de um posto que pode estar comprometido.
 
-## O que entra
+## Como funciona na prática
+
+Imagina que um posto da secretaria do Instituto Politécnico de Vila Nova abre um anexo infetado.
+
+1. O programa malicioso tenta logo contactar o servidor de quem o controla (o chamado servidor de *comando e controlo*). Esse endereço está na lista de IOC.
+2. A firewall corta a ligação e regista o corte no **FortiAnalyzer**, o arquivo de registos da firewall.
+3. A equipa exporta do FortiAnalyzer os registos da última hora e importa-os aqui.
+4. O painel mostra o posto da secretaria em **Máquinas internas que tentaram chegar a um IOC**. É por ele que a equipa começa: isolá-lo, examiná-lo, limpá-lo.
+
+A diferença entre os dois sentidos é o que dá valor ao ecrã. Uma ligação **de fora para dentro** cortada é a lista a fazer o seu trabalho: alguém lá fora procurou o Instituto a partir de um endereço malicioso. Uma ligação **de dentro para fora** é um aviso: uma máquina da casa tentou falar com infraestrutura maliciosa, e isso raramente acontece por acaso.
+
+Os registos usados no vídeo foram encenados para a formação, com endereços reservados para documentação.
+
+## Como usar (passo a passo)
+
+**Acesso:** **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Atividade na firewall**. Importar e ver os endereços internos exige o papel de operador.
+
+### 1. O que entra
 
 Uma exportação de logs do **FortiAnalyzer**: **Log View** > **Traffic**, filtrada pelas políticas que usam os feeds deste módulo (por exemplo `policyname=IOCS_BLOCK_*`), descarregada em texto ou em CSV, comprimida (`.gz`) ou não, de qualquer tamanho. O navegador comprime o que não vier comprimido e envia-o em partes pequenas (menos de 1 MB), com a percentagem enviada no ecrã, e o servidor lê-o por fases, com as linhas já lidas a contar.
 
 > **O FortiAnalyzer corta cada exportação nas 100 000 linhas**, e o nome do ficheiro continua a dizer o período pedido. Uma exportação de «03/12 a 10/12» pode trazer meia hora. A pré-visualização mostra as duas janelas lado a lado — a pedida e a real, do primeiro ao último evento — e avisa quando o ficheiro bate no tecto. Para ter o período todo, exporte em fatias mais curtas; podem sobrepor-se, porque cada evento traz o identificador que a firewall lhe deu e conta uma só vez.
 
-## Importar
+### 2. Importar
 
 Escolhe-se o ficheiro e a plataforma mostra, sem gravar nada, o que leu. Marca-se:
 
@@ -27,7 +43,7 @@ A frase por baixo das escolhas diz quantos eventos ficam de entrada, de saída e
 
 > **Enganou-se nas escolhas? Importe outra vez.** Depois de importar, o botão passa a **Importar outra vez (substitui)**: os resultados dessa importação são apagados e gravados de novo com as escolhas de agora — não se somam. O mesmo vale para o mesmo ficheiro escolhido outra vez noutro dia. **Fechar** apaga o ficheiro do servidor; um que fique esquecido é apagado ao fim de 24 horas.
 
-## O painel
+### 3. O painel
 
 Com o filtro de período, sentido e política:
 
@@ -92,10 +108,15 @@ Fotogramas do vídeo, pela ordem do trabalho.
 **A reputação de um IOC** — O ícone ao lado de cada IOC abre doze serviços de reputação, como a AlienVault OTX, o VirusTotal e a AbuseIPDB, cada um num separador novo.
 ```
 
-## Resumo
+## Regras importantes e o porquê
 
-- Lê os logs do FortiAnalyzer contra a lista de IOC de hoje, e diz se a lista trabalha.
-- Aponta as máquinas internas que tentaram chegar a um IOC — o sinal de um posto possivelmente comprometido. Com uma subscrição, chega também ao telemóvel: ver {doc}`notifications`.
-- **Os endereços internos são para operador.** Identificam um posto de trabalho; estão cifrados na base, e o visualizador vê quantas máquinas são, não quais.
-- Os eventos podem ser apagados ao fim de seis meses pela regra «Eventos da firewall contra a lista de IOC» dos prazos de conservação, desligada por omissão.
-- Nesta versão lê o formato do FortiAnalyzer; outras firewalls não.
+- **Uma política que aparece pela primeira vez chega desmarcada.** O nome das políticas é escolha de quem administra a firewall. Se a plataforma adivinhasse, podia contar tráfego que nada tem a ver com a lista, e os números deixavam de querer dizer alguma coisa.
+- **Os números valem para a cobertura importada, não para o período pedido.** O FortiAnalyzer corta cada exportação nas 100 000 linhas. Se os números se apresentassem como do período inteiro, uma hora em falta parecia uma hora calma. Por isso a cobertura vem primeiro, e cada dia do gráfico diz quanto dele está coberto.
+- **Fatias sobrepostas contam cada evento uma vez.** Cada evento traz o identificador que a firewall lhe deu; exportar em fatias mais curtas, para cobrir o período todo, não duplica nada.
+- **Importar outra vez substitui, não soma.** Quem se enganou nas políticas ou nas interfaces corrige e importa de novo, sem contar os mesmos eventos duas vezes.
+- **Fechar apaga o ficheiro do servidor; um esquecido é apagado ao fim de 24 horas.** Os registos trazem endereços internos, e não devem ficar esquecidos no disco.
+- **Os endereços internos são só para operador.** Identificam postos de trabalho, e por trás deles pessoas. Estão cifrados na base; o visualizador vê quantas máquinas são, não quais.
+- **A reputação abre-se por ligação, e os endereços internos não têm ícone.** A plataforma não consulta nada por si: o endereço segue do seu navegador para o serviço que abrir. Sem ícone nos internos, um posto do Instituto nunca vai parar a um serviço externo por engano.
+- **A plataforma não liga à firewall.** Lê as exportações que lhe dão, por isso não precisa de credenciais da firewall nem lhe pode mudar nada. Nesta versão lê só o formato do FortiAnalyzer.
+- **Apontar uma máquina não a limpa.** A resposta ao incidente continua a ser da equipa. Uma subscrição pode avisar o telemóvel sempre que uma importação encontre uma máquina destas: ver {doc}`notifications`.
+- **Os eventos podem ser apagados ao fim de seis meses**, pela regra «Eventos da firewall contra a lista de IOC» dos prazos de conservação, desligada por omissão: guardar registos com endereços internos para sempre não se justifica, mas a decisão é da organização.

@@ -1,20 +1,30 @@
 # Redes por VLAN e segregação
 
-A vista **Por VLAN** do Inventário de Redes mostra, VLAN a VLAN, os equipamentos do Catálogo de Segurança cujo endereço cai em cada rede, aponta os que têm endereço fora das redes inventariadas e os que não têm endereço registado, e gera o relatório Word de segregação de redes e equipamentos.
-
 ```{video} 375-redes-por-vlan
 ```
 
-## Acesso
+## O que é e porque interessa
 
-**Identificar** > **Inventário** > **Inventário de Redes**, botão **Por VLAN** (ao lado de **Tabela**).
+Separar a rede em partes — servidores, postos de trabalho, interfaces de gestão, salas de aula — impede que um posto comprometido chegue diretamente aos servidores. Mas só se protege o que se sabe onde está, e é exatamente isso que um auditor pergunta.
 
+A vista **Por VLAN** do Inventário de Redes mostra em que rede está cada equipamento do Catálogo de Segurança, aponta o que não bate certo e gera o **relatório Word de segregação**, que serve de evidência.
 
-## Finalidade
+## Como funciona na prática
 
-Separar a rede em VLAN — servidores, postos de trabalho, interfaces de gestão, salas de aula — impede que um posto comprometido chegue diretamente aos servidores. A segregação de redes é o controlo 8.22 da ISO/IEC 27001, e a primeira pergunta de quem a audita é que equipamentos estão em cada rede. Esta vista responde-lhe a partir do inventário, e o relatório Word é a evidência.
+Uma **VLAN** (rede local virtual) é uma rede separada dentro dos mesmos comutadores — como andares diferentes do mesmo edifício, cada um com a sua porta. No Instituto Politécnico de Vila Nova, os servidores, os postos, as interfaces de gestão e as salas de aula estão em VLAN diferentes.
 
-## A vista Por VLAN
+Imagina que vem aí a auditoria ao controlo 8.22 da ISO/IEC 27001, a segregação de redes.
+
+1. A técnica abre **Por VLAN** e vê, VLAN a VLAN, que equipamentos estão em cada rede, com o nível e o estado de cada um.
+2. No fim da lista, **Sem IP registado** aponta a impressora da Reprografia: ninguém registou o endereço dela, por isso não se sabe em que rede está.
+3. A técnica completa a ficha da impressora no catálogo.
+4. **Relatório Word** gera o documento de segregação, com o diagrama, que vai para o auditor como evidência.
+
+## Como usar (passo a passo)
+
+**Acesso:** **Identificar** > **Inventário** > **Inventário de Redes**, botão **Por VLAN** (ao lado de **Tabela**).
+
+### 1. A vista Por VLAN
 
 O inventário aparece em acordeão:
 
@@ -24,14 +34,14 @@ O inventário aparece em acordeão:
 
 O endereço de um equipamento vem dos IPs escritos na ficha do sistema e dos ativos importados que lhe estão ligados: é o mesmo critério do filtro **Rede** do catálogo. Um equipamento com endereço em duas redes aparece nas duas (um servidor com uma placa na rede de servidores e outra na rede de gestão). Um equipamento com endereço em duas redes sobrepostas (um /16 e um /24 dentro dele) aparece também nas duas, e a rede di-lo.
 
-## O que não bate certo
+### 2. O que não bate certo
 
 No fim da vista há dois grupos à parte:
 
 - **Fora das redes inventariadas** — equipamentos com endereço que não cai em nenhuma rede do inventário. Ou falta a rede, ou o endereço do catálogo está desatualizado.
 - **Sem IP registado** — sistemas sem endereço na ficha nem em nenhum ativo importado ligado, de que não se sabe a rede. A ligação **Abrir no catálogo com o filtro «Sem IP registado»** abre o **Catálogo de Segurança** com esse filtro de rede já escolhido (a mesma opção existe no seletor **Rede: Todas** do catálogo), para se completar a ficha de cada um.
 
-## O relatório Word de segregação
+### 3. O relatório Word de segregação
 
 O botão **Relatório Word** gera o documento de segregação de redes e equipamentos:
 
@@ -82,10 +92,12 @@ Fotogramas do vídeo, pela ordem do trabalho.
 **O relatório gerado, aberto no LibreOffice e mostrado em imagem** — Abre com um resumo e com o diagrama de segregação: uma zona por VLAN, uma caixa por rede, e uma pastilha por equipamento, verde se monitorizado, vermelha se em GAP.
 ```
 
-## Resumo
+## Regras importantes e o porquê
 
-- Mostra, VLAN a VLAN, os equipamentos do catálogo em cada rede, com o nível, o estado e os endereços.
-- Aponta o que falta corrigir: equipamentos fora das redes inventariadas e sem IP registado.
-- Gera o relatório Word de segregação, com o diagrama, a partir do inventário no momento.
-- O relatório descreve o que está **inventariado**: não lê a configuração dos comutadores nem as regras de filtragem entre VLAN. Só IPv4.
+- **O endereço vem da ficha do sistema e dos ativos importados ligados a ele.** É o mesmo critério do filtro **Rede** do catálogo, para que os dois ecrãs nunca digam coisas diferentes.
+- **Um equipamento com endereço em duas redes aparece nas duas.** Está mesmo nas duas — por exemplo, um servidor com uma placa na rede de servidores e outra na de gestão — e é por ele que uma rede pode chegar à outra. Também aparece nas duas quando as redes se sobrepõem, e a rede di-lo.
+- **Fora das redes e sem IP aparecem à parte, no fim.** São o que o auditor procura: ou falta a rede no inventário, ou a ficha está errada. Os dois casos pedem correção antes de gerar o relatório.
+- **O relatório é tirado do inventário no momento em que se carrega no botão.** É uma fotografia daquele dia, e é assim que serve de evidência.
+- **O relatório descreve o que está inventariado.** Não lê a configuração dos comutadores nem as regras de filtragem entre as VLAN: se o inventário estiver errado, o relatório também está.
+- **Só endereços IPv4.** As redes inventariadas e os ativos importados são IPv4.
 - Ver também {doc}`view-the-estate`, secção «Redes», e {doc}`security-catalogue`.

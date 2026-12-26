@@ -706,110 +706,127 @@
   },
   "518-a-evidencia-de-processos-no-windows": {
     "titulo": "SecVision — A evidência de processos no Windows",
-    "youtube": "ScsGP1MwV8Q",
+    "substitui": "ScsGP1MwV8Q",
+    "youtube": "deYrB1wjEZE",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "519-o-sysmon-a-parte": {
     "titulo": "SecVision — O Sysmon, à parte",
-    "youtube": "VrG-I5CT3-s",
+    "substitui": "VrG-I5CT3-s",
+    "youtube": "uh2CCuM3rD8",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "520-os-modos-do-agente-no-windows": {
     "titulo": "SecVision — Os modos do agente no Windows",
-    "youtube": "zddzY_4zQeA",
+    "substitui": "zddzY_4zQeA",
+    "youtube": "lFZxEAy0ovo",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "521-falsos-positivos-do-windows-update": {
     "titulo": "SecVision — Os falsos positivos do Windows Update",
-    "youtube": "uB9tcQ0yxPk",
+    "substitui": "uB9tcQ0yxPk",
+    "youtube": "zJLZbU06ojU",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "523-varios-decoders-e-regras": {
     "titulo": "SecVision — Vários decoders e várias regras",
-    "youtube": "zhWVw3GNHng",
+    "substitui": "zhWVw3GNHng",
+    "youtube": "DQh6ynnlMX0",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "366-a-vigia-web": {
     "titulo": "SecVision — A Vigia Web",
-    "youtube": "Mu7kHOsf_SE",
+    "substitui": "Mu7kHOsf_SE",
+    "youtube": "cja8oumXGe0",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "367-a-vigia-web-o-que-conta-como-prova": {
     "titulo": "SecVision — A Vigia Web: o que conta como prova",
-    "substitui": "QCk7FFtvxSo",
-    "youtube": "oxiin6LNeaY",
+    "substitui": "oxiin6LNeaY",
+    "youtube": "B1VtH3-8co8",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "368-a-vigia-web-rever-e-desfazer": {
     "titulo": "SecVision — A Vigia Web: rever e desfazer",
-    "youtube": "6wLcxhqNklo",
+    "substitui": "6wLcxhqNklo",
+    "youtube": "QQL8BZFTUM4",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "374-tabelas-no-editor": {
     "titulo": "SecVision — As tabelas no editor",
-    "youtube": "Na5pHW0vfcE",
+    "substitui": "Na5pHW0vfcE",
+    "youtube": "ZQMWWbeP0J8",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "375-redes-por-vlan": {
     "titulo": "SecVision — As redes por VLAN e a segregação",
-    "youtube": "pIszs9HSAow",
+    "substitui": "pIszs9HSAow",
+    "youtube": "phgAcEqwLJI",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "376-levantamento-e-relatorio-intercalar": {
     "titulo": "SecVision — O levantamento e o relatório intercalar",
-    "youtube": "165U1yQHI8M",
+    "substitui": "165U1yQHI8M",
+    "youtube": "62J12-It5Ig",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "365-atividade-na-firewall": {
     "titulo": "SecVision — A atividade na firewall",
-    "youtube": "ElkZP0ZyWIY",
+    "substitui": "ElkZP0ZyWIY",
+    "youtube": "UfaSMmL08QU",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "370-organizacoes-por-asn": {
     "titulo": "SecVision — As organizações pelo ASN",
-    "youtube": "oEetgCf7svY",
+    "substitui": "oEetgCf7svY",
+    "youtube": "HG3TXvHHJZo",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "371-o-webservice-dos-ioc": {
     "titulo": "SecVision — O webservice dos IoC",
-    "youtube": "nrPuy2J5CEI",
+    "substitui": "nrPuy2J5CEI",
+    "youtube": "pL5aNN3nrIs",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "372-as-notificacoes": {
     "titulo": "SecVision — As notificações",
-    "youtube": "a8Ly5v-OnUg",
+    "substitui": "a8Ly5v-OnUg",
+    "youtube": "bw7qMBwTP2E",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "369-a-vigia-web-a-recolha": {
     "titulo": "SecVision — A Vigia Web: a recolha",
-    "youtube": "kJYjavAxAzc",
+    "substitui": "kJYjavAxAzc",
+    "youtube": "9EXnnzkueUM",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "373-os-feeds-ler-verificar-e-consultar": {
     "titulo": "SecVision — Os feeds: ler, verificar e consultar",
-    "youtube": "gPf38vuW8jU",
+    "substitui": "gPf38vuW8jU",
+    "youtube": "aTlpQxam24c",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   },
   "522-reparar-e-atualizar-agentes": {
     "titulo": "SecVision — Reparar e atualizar os agentes",
-    "youtube": "tlfGpzJI3Rk",
+    "substitui": "tlfGpzJI3Rk",
+    "youtube": "IlD_MtKgE_k",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   }

@@ -1,18 +1,33 @@
 # Vigia Web: rever e desfazer
 
-Um padrão de deteção demasiado largo pode bloquear quem não devia. A Vigia Web tem quatro instrumentos para rever e desfazer: o **Histórico**, **Por país**, os **Pedidos entregues** (as respostas 2xx) e as **ações em massa** sobre os padrões. Nada é desativado nem desbloqueado sem pré-visualização e confirmação, e tudo fica registado.
-
 ```{video} 368-a-vigia-web-rever-e-desfazer
 ```
 
 Ver primeiro {doc}`web-watch` e {doc}`web-watch-evidence`.
 
-## Acesso
+## O que é e porque interessa
 
-**Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web**, sub-separadores **Histórico**, **Por país**, **Pedidos entregues** e **Padrões de deteção** (operador).
+Um padrão de deteção criado à pressa pode apanhar quem não devia — e um utilizador legítimo bloqueado na firewall simplesmente deixa de conseguir trabalhar. Desfazer tem de ser tão seguro como bloquear: com prova, com pré-visualização, e a saber quem decidiu.
 
+A Vigia Web tem quatro instrumentos para isso: o **Histórico**, **Por país**, os **Pedidos entregues** (as respostas que o servidor deu com sucesso) e as **ações em massa** sobre os padrões.
 
-## Histórico
+## Como funciona na prática
+
+Imagina que o caminho `/ServletAPI/selfService` dava muitos erros no sítio do Instituto Politécnico de Vila Nova.
+
+1. Alguém criou um padrão de deteção para esse caminho e confirmou os endereços que ele propôs.
+2. Na manhã seguinte, funcionários do Instituto não conseguem entrar na aplicação.
+3. O **Histórico** mostra o que aconteceu: que endereços entraram na lista, por que padrão, e quem confirmou. **Por país** confirma a suspeita: há endereços de Portugal na lista de bloqueio.
+4. Os **Pedidos entregues** dão a prova: o mesmo caminho, `/ServletAPI/selfService/login`, foi entregue com sucesso a muitos utilizadores. Os erros eram da aplicação — a página de entrada esgotava o tempo e respondia que não existia.
+5. A partir dessa prova, propõe-se o desbloqueio: o padrão fica desativado e os endereços saem da lista, depois de pré-visualizar e confirmar.
+
+Os pedidos do vídeo foram encenados, com endereços reservados para documentação, e o padrão errado foi criado de propósito, para mostrar como se desfaz.
+
+## Como usar (passo a passo)
+
+**Acesso:** **Detetar** > **IOC & Intelligence** > **Indicadores de Compromisso**, separador **Vigia Web**, sub-separadores **Histórico**, **Por país**, **Pedidos entregues** e **Padrões de deteção** (operador). Ver primeiro {doc}`web-watch` e {doc}`web-watch-evidence`.
+
+### 1. Histórico
 
 O que aconteceu à lista de bloqueio e aos padrões de deteção, do mais recente para o mais antigo:
 
@@ -29,7 +44,7 @@ Regista a lista toda, venha a mudança de onde vier, e diz a **origem**: um padr
 
 O Histórico é de operador, porque diz quem decidiu.
 
-## Por país
+### 2. Por país
 
 Os países de onde vieram os IPs da janela, com quantos IPs, quantos alertas e quantos desses IPs estão na lista de IoC. Os de país desconhecido ficam numa linha à parte. O país vem de uma base local (DB-IP «IP to Country Lite») ou do Wazuh: nenhum IP é enviado para fora. Sem base instalada, o ecrã diz que falta e como a obter.
 
@@ -39,7 +54,7 @@ Escolher um país mostra os IPs dele, com os mesmos filtros de **Por endereço I
 
 **Retirar IPs da lista em massa.** Na lista de um país, marque os IPs (só os que estão na lista têm caixa; **Marcar os N desta página que estão na lista** marca a página) e use **Retirar da lista os N marcado(s)…**, ou **Retirar da lista todos os IPs de <país>…**. A pré-visualização separa os IPs que já nenhum padrão apanha, que saem sem mais, dos que algum padrão ativo ainda deteta; para estes **sugere desativar** os padrões, um a um, e nenhum vem marcado. Os IPs **não** vão para a whitelist: saem da lista de IoC e dos feeds, e **voltam** se um padrão ativo os voltar a detetar, com alertas posteriores à retirada. Os de emergência ficam.
 
-## Pedidos entregues
+### 3. Pedidos entregues
 
 Os caminhos que tiveram resposta **2xx** no mesmo servidor onde um padrão de deteção apanhou erros, e que contêm a expressão desse padrão. Por exemplo, `/ServletAPI/selfService/login` com 200, num servidor onde o padrão `/ServletAPI/selfService` apanhou 404 que eram, afinal, tempos de espera esgotados da aplicação.
 
@@ -55,11 +70,11 @@ O Wazuh só alerta os 4xx e 5xx; os 2xx vêm do índice **`wazuh-archives-*`**, 
 
 As sugestões contidas num caminho marcado legítimo mostram «provável falso positivo». **A mesma prova aparece nas outras vistas**: onde quer que um padrão apareça, um padrão com 2xx no servidor onde apanhou erros mostra a pastilha **«entregue em <servidor>»**; clicar nela abre esta lista só com esse padrão.
 
-## O caso grave: recusado num servidor, entregue noutro
+### 4. O caso grave: recusado num servidor, entregue noutro
 
 Quando o mesmo pedido aparece em mais de um servidor, a resposta vem **por servidor** (`eventos-ipvn: recusado 404 · www-ipvn: entregue 200`), com o entregue a vermelho. Quando foi recusado num servidor e entregue noutro, leva a marca **recusado num servidor, entregue noutro** e passa para o topo da linha e da janela do IP. É o caso grave: o atacante encontrou num servidor o que procurava. Não é um falso positivo — trate-o como um possível incidente. Um redirecionamento (3xx) é quase sempre para HTTPS ou para o login e não fica a vermelho.
 
-## Ações em massa sobre os padrões
+### 5. Ações em massa sobre os padrões
 
 Em **Padrões de deteção**, marcar padrões (a caixa do cabeçalho marca a página; **Marcar todos os N filtrados** marca todos os que o filtro deixa ver) abre as ações em massa: mudar o **tempo de bloqueio**, o **modo** ou a **ação**, cada uma com pré-visualização e um «Sim» que repete o que vai acontecer. Mudar a ação pode valer também para os IPs que esses padrões já puseram na lista (os de emergência e os expirados ficam de fora). Pôr em automático, ou mudar a ação de um automático, é só do administrador. Acima de 200 padrões, a ação corre por lotes de 200, com «lote k de N».
 
@@ -113,9 +128,16 @@ Fotogramas do vídeo, pela ordem do trabalho.
 **Histórico · origem resposta 2xx legítima** — De volta ao Histórico, com a origem resposta 2xx legítima: os endereços que saíram, com a decisão e quem a tomou.
 ```
 
-## Resumo
+## Regras importantes e o porquê
 
-- O Histórico diz o que mudou na lista e nos padrões, a origem e quem decidiu.
-- Por país mostra os IPs por país, desativa falsos positivos e retira IPs em massa.
-- Os Pedidos entregues provam um falso positivo e propõem o desbloqueio; um 2xx também pode ser um ataque que resultou.
-- Um IP retirado não vai para a whitelist: volta se um padrão ativo o voltar a apanhar. Para que um IP nunca entre por nenhuma via, use a whitelist.
+- **Nada é desativado nem desbloqueado sem pré-visualização e confirmação.** Desfazer à pressa é tão perigoso como bloquear à pressa: a pré-visualização diz quem sai da lista e quem fica, porque outro padrão ativo também o apanhou.
+- **Nenhum padrão vem marcado para desativar.** A plataforma mostra a prova, mas desativar um padrão é uma decisão, e é da pessoa.
+- **Um 2xx tanto pode ser uma página legítima como um ataque que resultou.** Por isso nos Pedidos entregues nada é automático: marca-se como legítimo só o que se reconhece como parte da aplicação.
+- **Recusado num servidor e entregue noutro vai para o topo, a vermelho.** É o sinal de que o atacante encontrou num servidor o que procurava noutro. Não é um falso positivo: trata-se como um possível incidente.
+- **Um IP retirado da lista não vai para a whitelist.** Se mais tarde voltar a fazer alguma coisa suspeita, com alertas novos, volta a ser proposto. A whitelist é para os endereços que nunca devem entrar, e isso é outra decisão.
+- **Os IPs da emergência ficam.** Foram postos à mão numa situação grave; uma ação em massa não os pode tirar por arrasto.
+- **Desativar, sozinho, só faz o padrão deixar de propor.** Os IPs que ele já pôs ficam na lista até expirarem; para os tirar, há **Retirar os IPs da lista…**, que também os deixa rejeitados nesse padrão, para não voltarem.
+- **O Histórico regista tudo, venha de onde vier, e é de operador.** Saber o que entrou, saiu ou mudou, e quem decidiu, é o que permite confiar na lista e responder a quem pergunte porque foi bloqueado. É de operador porque diz quem decidiu.
+- **As expirações não ficam gravadas: calculam-se do prazo de cada IP.** Aparecem no dia seguinte ao último dia; guardá-las seria guardar uma data que o próprio prazo já diz.
+- **O que aconteceu antes desta versão vem marcado «reconstruído».** Foi refeito do que os dados guardavam; as mudanças intermédias que nada guardou não aparecem, e o Histórico não as inventa.
+- **Pôr em automático, ou mudar a ação de um automático, é só do administrador** — também nas ações em massa.
