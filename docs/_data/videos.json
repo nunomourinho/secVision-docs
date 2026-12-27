@@ -829,5 +829,23 @@
     "youtube": "IlD_MtKgE_k",
     "privacidade": "unlisted",
     "legendas": "gravadas"
+  },
+  "524-as-regras-do-honeypot": {
+    "titulo": "SecVision — As regras do honeypot no Wazuh",
+    "youtube": "LbQFGM79nvY",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "525-instalar-um-honeypot": {
+    "titulo": "SecVision — Instalar um honeypot",
+    "youtube": "dy3FnKp4wgg",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
+  },
+  "526-bloquear-quem-ataca-o-honeypot": {
+    "titulo": "SecVision — Bloquear quem ataca o honeypot",
+    "youtube": "MqPp5Wot1qE",
+    "privacidade": "unlisted",
+    "legendas": "gravadas"
   }
 }

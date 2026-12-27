@@ -7,7 +7,7 @@ compila o manual com o builder JSON do Sphinx (o corpo de cada página em HTML, 
 listas numeradas e as figuras) e escreve, no destino:
 
     indice.json                 página → título, vídeo do YouTube, endereço no Read the Docs
-    paginas/<pagina>.json       {titulo, html, video, url}
+    paginas/<pagina>.json       {titulo, html, video, url[, mais_videos]}
     img/<caminho>.webp          as imagens usadas, recomprimidas
 
 O HTML sai pronto para o modal de ajuda:
@@ -55,17 +55,23 @@ def mapa_imagens(saida):
 
 
 def videos_por_pagina():
-    """Página → ID do YouTube, pela diretiva ``{video}`` de cada página (uma página pode mostrar o
-    vídeo de outra, como a do IOC mostra o 334)."""
+    """Página → vídeos do YouTube, pela ordem das diretivas ``{video}`` da página (uma página pode mostrar o
+    vídeo de outra, como a do IOC mostra o 334; e pode ter vários, como a dos honeypots, 524–526). Só os
+    que já estão no YouTube: sem ID não há o que mostrar. Cada um: ``{'id', 'titulo'}``."""
     import re
     ids = json.loads((DOCS / '_data' / 'videos.json').read_text(encoding='utf-8'))
     res = {}
     for md in DOCS.rglob('*.md'):
         if '_build' in md.parts:
             continue
-        m = re.search(r'^```\{video\}\s+(\S+)', md.read_text(encoding='utf-8'), re.M)
-        if m:
-            res[md.relative_to(DOCS).with_suffix('').as_posix()] = (ids.get(m.group(1)) or {}).get('youtube')
+        lista = []
+        for m in re.finditer(r'^\s*```\{video\}\s+(\S+)', md.read_text(encoding='utf-8'), re.M):
+            info = ids.get(m.group(1)) or {}
+            if info.get('youtube'):
+                lista.append({'id': info['youtube'],
+                              'titulo': re.sub(r'^SecVision\s+—\s+', '', info.get('titulo') or m.group(1))})
+        if lista:
+            res[md.relative_to(DOCS).with_suffix('').as_posix()] = lista
     return res
 
 
@@ -157,7 +163,12 @@ def main():
                 continue
             dados = json.loads(f.read_text(encoding='utf-8'))
             titulo = BeautifulSoup(dados['title'], 'html.parser').get_text()
-            registo = {'titulo': titulo, 'video': videos.get(pagina), 'url': f'{URL}/{pagina}.html'}
+            vs = videos.get(pagina) or []
+            registo = {'titulo': titulo, 'video': vs[0]['id'] if vs else None, 'url': f'{URL}/{pagina}.html'}
+            # Os outros vídeos da página (o modal desenha o primeiro e liga aos restantes). Só quando os há, para
+            # que as páginas de um vídeo fiquem iguais byte a byte.
+            if len(vs) > 1:
+                registo['mais_videos'] = vs[1:]
             html = tratar(pagina, dados['body'], imagens, usadas, ligacoes)
             alvo = destino / 'paginas' / f'{pagina}.json'
             alvo.parent.mkdir(parents=True, exist_ok=True)
