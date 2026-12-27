@@ -148,6 +148,29 @@ IOC > Whitelist: o aviso do honeypot sobre um endereço da casa.
    Proteger > SOC > Honeypots: o honeypot ligado, com a hora do último autoteste.
    ```
 
+6. **Opcional: denuncie os atacantes a plataformas externas.** Na instalação, nada sai do honeypot
+   para fora da organização. Se quiser partilhar os IPs que o atacam com plataformas de reputação,
+   para que outras organizações os bloqueiem também, siga o cartão **Denúncias a plataformas
+   externas**:
+   1. **Crie as contas e tire as chaves.** A tabela do cartão diz onde, plataforma a plataforma:
+      AbuseIPDB, AlienVault OTX, Blocklist.de e VirusTotal.
+   2. **Copie a lista de exclusão.** O cartão faz a lista a partir da whitelist, com os IPs e as
+      gamas públicos, numa linha pronta a colar.
+   3. **Corra o comando na máquina do honeypot,** numa sessão com terminal:
+      `sudo bash /opt/secvision-honeypot/honeypot-instalar.sh --denuncias`. Primeiro pede a lista de
+      exclusão. Depois pergunta cada plataforma, uma de cada vez, com «não» por omissão, e lê as
+      chaves sem as mostrar. No fim mede, de dentro do contentor, o que ficou ligado.
+
+   O mesmo comando muda uma plataforma, ou desliga tudo e apaga as chaves. Uma reinstalação mantém
+   as escolhas que estiverem feitas.
+
+   ```{figure} /_static/img/honeypots/denuncias-cartao.jpg
+   :alt: Proteger > SOC > Honeypots > Denúncias a plataformas externas: os três passos, o comando, a lista de exclusão e as plataformas
+
+   Proteger > SOC > Honeypots > Denúncias a plataformas externas: os três passos, o comando, a lista
+   de exclusão e o que sai para cada plataforma.
+   ```
+
 ## Regras importantes e o porquê de existirem
 
 **O SecVision nunca instala nada sozinho.** Gera um comando que expira ao fim de uma hora, e o
@@ -184,11 +207,32 @@ fazem os motores de busca e os projetos que medem a Internet. Bloqueá-los a tod
 IoC sem ganho. Ligue a opção só num honeypot onde nem isso devia acontecer, por exemplo um que esteja
 numa rede interna.
 
-**Nada do que o atacante escreve sai da máquina.** A IA do honeypot corre na própria máquina. O
-honeypot não denuncia endereços a plataformas externas e não descarrega o malware que o atacante tenta
-trazer: regista só o endereço de onde o tentou trazer.
+**Nada do que o atacante escreve sai da máquina.** A IA do honeypot corre na própria máquina. Por
+omissão, o honeypot não denuncia endereços a plataformas externas e não descarrega o malware que o
+atacante tenta trazer: regista só o endereço de onde o tentou trazer. As duas coisas podem ligar-se,
+como se explica a seguir, e mesmo assim o texto do atacante nunca sai.
+
+**As denúncias a plataformas externas são opcionais e ligam-se na própria máquina.** As chaves das
+plataformas são segredos da organização. Ficam só na máquina do honeypot, num ficheiro que só o
+administrador lê, e nunca passam pelo SecVision, onde seriam mais um segredo a guardar. O que sai em
+cada denúncia é o IP, a porta, a categoria e uma frase fixa por protocolo. Nunca sai o que o atacante
+escreveu, porque pode trazer dados de terceiros e não acrescenta nada à reputação do IP.
+
+**A lista de exclusão existe porque o honeypot não vê a whitelist.** Um teste de intrusão contratado,
+ou um endereço público da própria organização, seria denunciado ao mundo como um ataque. Se uma
+entrada da lista estiver mal escrita, o honeypot desliga todas as denúncias e diz porquê, porque uma
+proteção que se julga ligada e não está é pior do que nenhuma.
+
+**O DShield não se oferece.** O SANS ISC recebe os registos por e-mail, identificados pelo número da
+conta, e o caminho que o honey-ai usa não está na documentação do ISC. Oferecer uma opção que
+provavelmente não chega a lado nenhum seria pior do que não a oferecer.
+
+**O VirusTotal obriga a ligar o descarregador de amostras.** Para haver uma amostra a analisar, o
+honeypot tem de ir buscar o ficheiro que o atacante pede, e isso põe malware no disco da máquina.
+Por isso são três perguntas separadas, cada uma com o seu aviso: descarregar, consultar e enviar.
 
 **Para desfazer,** corra `sudo bash /opt/secvision-honeypot/honeypot-instalar.sh --remover`. O
 instalador pergunta antes de parar os contentores e antes de tirar a leitura do agente. Os registos,
 o *Docker* e o agente ficam. O SSH também não volta sozinho para a 22, porque isso deixava a máquina
 sem SSH falso e com o verdadeiro exposto de novo. O guia do administrador explica como o voltar à 22.
+
