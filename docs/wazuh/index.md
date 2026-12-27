@@ -21,6 +21,7 @@ sysmon
 windows-update-false-positives
 detection-rules
 multiple-decoders-and-rules
+honeypots
 ai-classification-and-studio
 private-network
 connect-a-server
