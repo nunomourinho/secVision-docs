@@ -40,6 +40,39 @@ De cinco em cinco minutos, o SecVision lê as ações e põe o endereço IP do r
 bloquear, por 30 dias. A firewall, que lê os feeds de IoC, bloqueia-o **na rede toda**, e não só no
 honeypot: o mesmo robô deixa de conseguir chegar aos servidores verdadeiros.
 
+Na **Gestão** de IoC, o endereço aparece com o selo **Honeypot** e o nome do honeypot que o
+bloqueou, e o filtro **Origem: Honeypot** mostra só esses.
+
+O vídeo mostra este caminho inteiro no laboratório: um ataque a sério a partir de outra máquina da
+mesma rede, e dois atacantes da Internet simulados com endereços reservados para documentação.
+
+```{video} 526-bloquear-quem-ataca-o-honeypot
+```
+
+```{figure} /_static/img/526-bloquear-quem-ataca-o-honeypot/06.jpg
+:alt: Painel do Wazuh > Threat Hunting: os alertas de ação do honeypot
+
+Painel do Wazuh > Threat Hunting: os alertas de ação do honeypot.
+```
+
+```{figure} /_static/img/526-bloquear-quem-ataca-o-honeypot/08.jpg
+:alt: Proteger > SOC > Honeypots > Bloqueio dos IPs: bloqueado, aviso da whitelist e privado recusado
+
+Proteger > SOC > Honeypots > Bloqueio dos IPs: bloqueado, aviso da whitelist e privado recusado.
+```
+
+```{figure} /_static/img/526-bloquear-quem-ataca-o-honeypot/09.jpg
+:alt: IOC > Gestão: o endereço na lista a bloquear, com a origem Honeypot
+
+IOC > Gestão: o endereço na lista a bloquear, com a origem Honeypot.
+```
+
+```{figure} /_static/img/526-bloquear-quem-ataca-o-honeypot/10.jpg
+:alt: IOC > Whitelist: o aviso do honeypot sobre um endereço da casa
+
+IOC > Whitelist: o aviso do honeypot sobre um endereço da casa.
+```
+
 ## Como usar, passo a passo
 
 **Proteger** > **SOC** > **Honeypots**
@@ -48,6 +81,22 @@ honeypot: o mesmo robô deixa de conseguir chegar aos servidores verdadeiros.
    SecVision cria um registo de deteção com as regras do honeypot e com dez linhas de exemplo. Abra-o
    em [Regras de deteção](detection-rules.md) e aplique-o. Esse ecrã faz a cópia de segurança, a
    validação, o reinício do gestor e o teste com os exemplos, e repõe o que lá estava se algo falhar.
+
+   ```{video} 524-as-regras-do-honeypot
+   ```
+
+   ```{figure} /_static/img/524-as-regras-do-honeypot/01.jpg
+   :alt: Painel do Wazuh > Ruleset Test, antes: o evento é lido, mas nenhuma regra do honeypot dispara
+
+   Painel do Wazuh > Ruleset Test, antes: o evento é lido, mas nenhuma regra do honeypot dispara.
+   ```
+
+   ```{figure} /_static/img/524-as-regras-do-honeypot/10.jpg
+   :alt: Painel do Wazuh > Ruleset Test, depois: o ficheiro-isco lido dispara a regra do honeypot, com nível 12
+
+   Painel do Wazuh > Ruleset Test, depois: o ficheiro-isco lido dispara a regra do honeypot, com nível 12.
+   ```
+
 2. **Escolha a máquina.** Tem de ser uma máquina dedicada, sem dados nem serviços reais: Debian 12 ou
    13, Ubuntu 22.04 ou 24.04, Rocky, Alma ou RHEL 9, em x86_64, com 4 GB de RAM (2 GB sem a IA) e
    8 GB livres em disco.
@@ -67,9 +116,37 @@ honeypot: o mesmo robô deixa de conseguir chegar aos servidores verdadeiros.
    5. mandar o agente ler os registos do honeypot.
 
    No fim escreve um evento de teste, que prova que o caminho até ao gestor funciona.
+
+   ```{video} 525-instalar-um-honeypot
+   ```
+
+   ```{figure} /_static/img/525-instalar-um-honeypot/06.jpg
+   :alt: Proteger > SOC > Honeypots > Instalar um honeypot: o comando gerado e as cinco perguntas
+
+   Proteger > SOC > Honeypots > Instalar um honeypot: o comando gerado e as cinco perguntas.
+   ```
+
+   ```{figure} /_static/img/525-instalar-um-honeypot/13.jpg
+   :alt: O instalador, no terminal da máquina: «Conseguiu entrar pela porta nova?»
+
+   O instalador, no terminal da máquina: «Conseguiu entrar pela porta nova?».
+   ```
+
+   ```{figure} /_static/img/525-instalar-um-honeypot/19.jpg
+   :alt: O resumo do instalador
+
+   O resumo do instalador.
+   ```
+
 5. **Confirme.** Passados alguns minutos, a lista mostra o agente **Ligado** e a hora do
    **autoteste**. Em **Opções** pode mudar os dias de bloqueio, ou passar a bloquear também as
    sondagens.
+
+   ```{figure} /_static/img/525-instalar-um-honeypot/20.jpg
+   :alt: Proteger > SOC > Honeypots: o honeypot ligado, com a hora do último autoteste
+
+   Proteger > SOC > Honeypots: o honeypot ligado, com a hora do último autoteste.
+   ```
 
 ## Regras importantes e o porquê de existirem
 

@@ -4544,6 +4544,249 @@
       }
     ]
   },
+  "524-as-regras-do-honeypot": {
+    "titulo": "As regras do honeypot no Wazuh",
+    "pagina": "wazuh/honeypots",
+    "grupo": "Formação E — Wazuh",
+    "duracao": 327.1,
+    "resumo": "O honeypot escreve um evento por cada coisa que o atacante faz. Sem regras, o Wazuh lê-os e não os classifica. O SecVision prepara as regras do honeypot, o ecrã Regras de Deteção aplica-as ao gestor, e o Ruleset Test mostra os mesmos eventos antes e depois.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "O que é e porque interessa"
+      },
+      {
+        "t": 25.41,
+        "titulo": "Como funciona"
+      },
+      {
+        "t": 67.87,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 103.06,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 117.17,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 141.68,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 156.74,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 169.36,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 177.25,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 188.48,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 196.43,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 205.71,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 245.68,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 256.02,
+        "titulo": "Regras e porquê"
+      },
+      {
+        "t": 288.42,
+        "titulo": "Regras e porquê"
+      }
+    ]
+  },
+  "525-instalar-um-honeypot": {
+    "titulo": "Instalar um honeypot",
+    "pagina": "wazuh/honeypots",
+    "grupo": "Formação E — Wazuh",
+    "duracao": 407.4,
+    "resumo": "O SecVision gera um comando de uso único; na máquina dedicada, o instalador pergunta cada passo: o Docker, o SSH verdadeiro para outra porta, o honeypot com a IA local, o agente Wazuh pela rede privada e a leitura dos eventos. No fim, o honeypot aparece ligado no SecVision e o agente no painel do Wazuh.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "O que é e porque interessa"
+      },
+      {
+        "t": 24.43,
+        "titulo": "Como funciona"
+      },
+      {
+        "t": 60.69,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 76.05,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 85.75,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 104.63,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 119.6,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 132.32,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 145.2,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 153.69,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 168.29,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 178.43,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 190.88,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 203.06,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 227.28,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 249.86,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 266.52,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 271.98,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 278.37,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 292.66,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 304.91,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 314.41,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 328.73,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 346.94,
+        "titulo": "Regras e porquê"
+      },
+      {
+        "t": 373.19,
+        "titulo": "Regras e porquê"
+      }
+    ]
+  },
+  "526-bloquear-quem-ataca-o-honeypot": {
+    "titulo": "Bloquear quem ataca o honeypot",
+    "pagina": "wazuh/honeypots",
+    "grupo": "Formação E — Wazuh",
+    "duracao": 293.6,
+    "resumo": "Um ataque real ao honeypot do laboratório e dois atacantes simulados com endereços de documentação: os alertas no painel do Wazuh, e o SecVision a pôr o endereço da Internet na lista a bloquear, a avisar sobre o da whitelist e a recusar o privado.",
+    "capitulos": [
+      {
+        "t": 0.0,
+        "titulo": "O que é e porque interessa"
+      },
+      {
+        "t": 18.96,
+        "titulo": "Como funciona"
+      },
+      {
+        "t": 53.16,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 74.48,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 88.67,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 103.58,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 115.38,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 138.88,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 157.12,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 167.03,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 197.75,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 212.89,
+        "titulo": "Como usar"
+      },
+      {
+        "t": 227.86,
+        "titulo": "Regras e porquê"
+      },
+      {
+        "t": 259.92,
+        "titulo": "Regras e porquê"
+      }
+    ]
+  },
   "516-o-mapa-da-politica": {
     "titulo": "A política da rede privada, em mapa",
     "pagina": "wazuh/policy-map",
