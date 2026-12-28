@@ -148,7 +148,32 @@ IOC > Whitelist: o aviso do honeypot sobre um endereço da casa.
    Proteger > SOC > Honeypots: o honeypot ligado, com a hora do último autoteste.
    ```
 
-6. **Opcional: denuncie os atacantes a plataformas externas.** Na instalação, nada sai do honeypot
+6. **Num Debian 13, a máquina fica também endurecida.** Depois dos cinco passos, o instalador continua com o
+   endurecimento da máquina pelo **CIS Level 1 Server**, um passo de cada vez e com «não» por omissão:
+   1. mede a máquina com o Lynis e o OpenSCAP;
+   2. liga as atualizações de segurança automáticas;
+   3. dá dono aos ficheiros do honeypot e fecha os registos, o cron e o relógio;
+   4. aplica os parâmetros do núcleo do CIS, sem desligar o encaminhamento de que o Docker precisa, e liga o
+      AppArmor no arranque;
+   5. aplica a política de palavras-passe, de sessões e do sudo;
+   6. endurece o SSH verdadeiro (só com chave, se houver uma), com reposição automática se não confirmar;
+   7. liga a firewall, também com reposição automática;
+   8. liga o fail2ban, só no SSH verdadeiro;
+   9. mede de novo e agenda uma medição todas as semanas.
+
+   Num Debian 13 limpo, o Lynis passou de 69 para 84 e o CIS Level 1 Server de 65,9 % para 95,9 %. Na lista,
+   cada honeypot mostra uma pastilha com as três medições. Em **Opções** vê-se a última medição por extenso e
+   as regras do CIS que falham de propósito, cada uma com a razão. Num honeypot já instalado, os mesmos passos
+   correm com `sudo bash /opt/secvision-honeypot/honeypot-instalar.sh --endurecer`.
+
+   ```{figure} /_static/img/honeypots/endurecimento.jpg
+   :alt: Proteger > SOC > Honeypots: a pastilha do endurecimento e, em Opções, a medição e as exceções declaradas do CIS
+
+   Proteger > SOC > Honeypots: a pastilha do endurecimento (CIS, Lynis e SCA do Wazuh) e, em Opções, a última
+   medição e as regras do CIS que falham de propósito, com a razão.
+   ```
+
+7. **Opcional: denuncie os atacantes a plataformas externas.** Na instalação, nada sai do honeypot
    para fora da organização. Se quiser partilhar os IPs que o atacam com plataformas de reputação,
    para que outras organizações os bloqueiem também, siga o cartão **Denúncias a plataformas
    externas**:
@@ -231,8 +256,26 @@ provavelmente não chega a lado nenhum seria pior do que não a oferecer.
 honeypot tem de ir buscar o ficheiro que o atacante pede, e isso põe malware no disco da máquina.
 Por isso são três perguntas separadas, cada uma com o seu aviso: descarregar, consultar e enviar.
 
+**Um honeypot é atacado de propósito, por isso a máquina por baixo tem de estar fechada.** O honeypot é falso,
+mas a máquina é verdadeira. Se alguém escapar do contentor, ou se aparecer uma falha no Docker, ela é a próxima
+linha de defesa. Por isso o endurecimento segue uma referência pública, o CIS Level 1 Server, e é **medido**
+com duas ferramentas independentes, antes e depois e todas as semanas. Uma medida que uma atualização desfaça
+aparece na medição seguinte, em vez de ficar escondida.
+
+**Algumas regras do CIS falham de propósito, e cada uma diz porquê.** Desligar o encaminhamento IPv4 faria o
+honeypot deixar de responder, porque o Docker precisa dele. A porta 25 é o SMTP falso do honeypot. Uma
+palavra-passe no GRUB deixaria a máquina parada no arranque depois de uma atualização. O AIDE faria o mesmo que
+o FIM do agente Wazuh já faz. Em vez de esconder estas falhas, o ecrã mostra-as com a razão, para quem audita
+distinguir uma escolha de um esquecimento. Uma falha que não esteja nessa lista é um defeito, e a medição di-lo
+pelo nome.
+
+**O SSH verdadeiro e a firewall nunca o deixam trancado fora.** Antes de aplicar, o instalador arma uma
+reposição automática: se não confirmar que entrou por uma sessão nova, o SSH volta ao que era em 5 minutos e a
+firewall desliga-se em 3. A palavra-passe do SSH só deixa de servir se a sua conta tiver uma chave.
+
 **Para desfazer,** corra `sudo bash /opt/secvision-honeypot/honeypot-instalar.sh --remover`. O
 instalador pergunta antes de parar os contentores e antes de tirar a leitura do agente. Os registos,
-o *Docker* e o agente ficam. O SSH também não volta sozinho para a 22, porque isso deixava a máquina
+o *Docker* e o agente ficam. O endurecimento também fica, a menos que responda que sim a «Tirar o
+endurecimento?», porque protege a máquina mesmo sem o honeypot. O SSH também não volta sozinho para a 22, porque isso deixava a máquina
 sem SSH falso e com o verdadeiro exposto de novo. O guia do administrador explica como o voltar à 22.
 
