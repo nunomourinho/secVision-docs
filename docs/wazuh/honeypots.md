@@ -196,7 +196,19 @@ IOC > Whitelist: o aviso do honeypot sobre um endereço da casa.
    de exclusão e o que sai para cada plataforma.
    ```
 
-8. **Mude o modelo de IA, o nome falso ou a porta do SSH verdadeiro, sem reinstalar.** Em **Opções**,
+8. **Veja os ataques, filtre-os e abra-os no Wazuh.** O cartão **Ataques** mostra o que os honeypots
+   viram, lido do Wazuh:
+   - **Filtros:** honeypot, período (até 90 dias), tipo de ataque, protocolo, regra, IP e país. Por
+     cima da tabela, os tipos, protocolos, países, regras e IPs mais ativos filtram ao clicar.
+   - **Detalhe:** uma linha abre o evento inteiro, como o honeypot o escreveu: o utilizador e a
+     palavra-passe tentados, o comando, o caminho pedido, a técnica do MITRE ATT&CK.
+   - **No Wazuh:** a ligação de cada linha abre esse alerta no painel do Wazuh, e **Ver estes alertas no
+     Wazuh** abre a mesma consulta que está no ecrã. Um admin declara uma vez o endereço do painel, o
+     que abre no browser, que não é o da API.
+   - **O país** vem de uma base instalada no próprio SecVision: nenhum endereço é enviado para fora.
+   - Na lista dos bloqueios, clicar num IP filtra os ataques desse IP.
+
+9. **Mude o modelo de IA, o nome falso ou a porta do SSH verdadeiro, sem reinstalar.** Em **Opções**,
    a secção **Mudar a máquina do honeypot** mostra os três valores em vigor. Escolha o novo e carregue
    em **Aplicar no honeypot**. O SecVision manda o pedido ao agente pela resposta ativa do Wazuh, e a
    máquina valida-o, aplica-o e responde. O estado passa de **Enviado** a **Aplicado**, ou a **Falhou**
