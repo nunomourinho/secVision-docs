@@ -254,9 +254,12 @@ organização. Também pode querer dizer que essa máquina foi comprometida. As 
 pessoa, por isso o aviso aparece em **Inteligência** > **IOC** > **Whitelist** e na pastilha da barra
 de cima.
 
-**Os endereços privados e reservados nunca se bloqueiam.** Bloquear um `10.x` ou um `192.168.x` na
-firewall podia cortar a rede interna. Um ataque vindo de dentro é um caso para a resposta a
-incidentes, e não uma linha da lista de IoC.
+**Os endereços privados e reservados nunca se bloqueiam, mas deixam um aviso.** Bloquear um `10.x`
+ou um `192.168.x` na firewall podia cortar a rede interna. Mas um ataque vindo de dentro é o que
+mais importa: ou uma máquina da casa foi comprometida, ou alguém de dentro anda a experimentar. Por
+isso abre o mesmo aviso que um IP da whitelist, na pastilha da barra de cima e em **Inteligência ›
+IOC › Whitelist**, marcado como não bloqueável, e alguém tem de o marcar como visto. É um caso para a
+resposta a incidentes, e não uma linha da lista de IoC.
 
 **Um IP que alguém retirou da lista não volta pelo mesmo honeypot.** Se uma pessoa decidiu que aquele
 endereço não devia ser bloqueado, o honeypot não a desautoriza no ciclo seguinte. O fim natural do
