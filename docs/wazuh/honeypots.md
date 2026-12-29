@@ -214,6 +214,10 @@ IOC > Whitelist: o aviso do honeypot sobre um endereço da casa.
    máquina valida-o, aplica-o e responde. O estado passa de **Enviado** a **Aplicado**, ou a **Falhou**
    com o motivo.
    - **O nome falso** é o que a shell falsa mostra a quem lá entra. Muda em segundos.
+   - **Os protocolos ligados:** marque os que o honeypot deve fingir ter. A máquina abre e fecha as
+     portas e reinicia o honey-ai. Um protocolo cuja porta outro programa já ocupa não se liga, e a
+     máquina diz qual. Uma porta nova também tem de chegar à máquina: veja a firewall ou o
+     encaminhamento da rede à frente dela.
    - **O modelo** tem de ser descarregado primeiro, e pode levar até meia hora. Se o download falhar, o
      modelo de antes continua a responder.
    - **A porta** tem um passo a mais. A máquina abre a nova ao lado da atual, e o estado fica **À espera
