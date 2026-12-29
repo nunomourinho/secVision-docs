@@ -1,6 +1,9 @@
 # Servidores Windows antigos
 
-O agente moderno do SecVision não corre num Windows anterior ao Server 2016. O caminho é uma **ponte**.
+O agente normal do SecVision não corre num Windows anterior ao Server 2016. Há dois caminhos:
+
+- **Windows 7, 8, 8.1 e Server 2008 R2, 2012 e 2012 R2 (64 bits):** o **agente legado**. O servidor entra na rede privada como os outros.
+- **Windows Server 2003 e Linux muito antigo:** uma **ponte**.
 
 ```{video} 514-servidores-windows-antigos-pela-ponte
 ```
@@ -9,9 +12,26 @@ O agente moderno do SecVision não corre num Windows anterior ao Server 2016. O 
 
 **Proteger** > **Instalar agente Wazuh** > **Iniciar Integração**, e **Rede VPN** > **Convites** > **Avançado**
 
+## O agente legado
+
+O agente normal é escrito em Go, e o Go deixou de suportar estes Windows na versão 1.21. O agente legado é o mesmo programa, compilado com o **go-legacy-win7**, uma versão do Go mantida por terceiros que mantém esse suporte. Foi preciso também corrigir uma biblioteca do Tailscale que parava qualquer Windows anterior ao 10. Foi provado num Windows Server 2008 R2 sem atualizações: o servidor entrou na rede privada, e o agente Wazuh 4.14 ficou ligado ao gestor por ela.
+
+**Porque foi compilado uma só vez.** O compilador é de terceiros. Para que um problema futuro desse projeto não chegue aos seus servidores, a versão ficou fixada pelo sha256, e o executável guardado com um manifesto que diz o compilador, a correção e a versão do agente. Uma mudança no agente não chega ao legado sozinha.
+
+**Como instalar:**
+
+1. Em **Rede VPN** > **Convites** > **Avançado**, gere o token da máquina.
+2. Estes Windows não têm o PowerShell moderno, e muitos não negociam TLS 1.2: descarregue `secvision-agente-windows-legado-amd64.exe` noutra máquina e copie-o para o servidor.
+3. Numa consola `cmd` como administrador, confira-o: `certutil -hashfile secvision-agente-windows-legado-amd64.exe SHA256` tem de dar o sha256 do ecrã.
+4. Na pasta do executável, cole o comando «Windows antigo» que o ecrã mostra.
+
+Antes do primeiro uso, confira o executável no VirusTotal, na coluna **VirusTotal** dos instaladores.
+
+Um servidor sem atualizações da Microsoft continua sem elas: a rede privada leva-o ao gestor, mas não o torna seguro.
+
 ## Porque não usam o comando único
 
-- O agente do SecVision precisa do Windows Server 2016 ou mais recente.
+- O agente normal do SecVision precisa do Windows Server 2016 ou mais recente (o legado, acima, não).
 - O comando único pede o PowerShell moderno e o protocolo TLS 1.2, que estes sistemas não têm.
 - O Wazuh ainda tem um agente para eles (versão 4.3), mas esse agente não sabe entrar na rede privada.
 
