@@ -18,12 +18,14 @@ O agente normal é escrito em Go, e o Go deixou de suportar estes Windows na ver
 
 **Porque foi compilado uma só vez.** O compilador é de terceiros. Para que um problema futuro desse projeto não chegue aos seus servidores, a versão ficou fixada pelo sha256, e o executável guardado com um manifesto que diz o compilador, a correção e a versão do agente. Uma mudança no agente não chega ao legado sozinha.
 
+**64 ou 32 bits.** Há duas versões do mesmo executável: `secvision-agente-windows-legado-amd64.exe` (64 bits) e `secvision-agente-windows-legado-386.exe` (32 bits). O Windows Server 2008 R2, 2012 e 2012 R2 só existem em 64 bits; a versão de 32 bits é para o Windows 7, 8 e 8.1 de 32 bits. Para saber qual é a da máquina, numa consola `cmd`: `wmic os get osarchitecture`. As duas instalam o mesmo agente Wazuh, porque a Wazuh publica um só instalador para Windows, que serve as duas arquiteturas.
+
 **Como instalar:**
 
 1. Em **Rede VPN** > **Convites** > **Avançado**, gere o token da máquina.
-2. Estes Windows não têm o PowerShell moderno, e muitos não negociam TLS 1.2: descarregue `secvision-agente-windows-legado-amd64.exe` noutra máquina e copie-o para o servidor.
-3. Numa consola `cmd` como administrador, confira-o: `certutil -hashfile secvision-agente-windows-legado-amd64.exe SHA256` tem de dar o sha256 do ecrã.
-4. Na pasta do executável, cole o comando «Windows antigo» que o ecrã mostra.
+2. Estes Windows não têm o PowerShell moderno, e muitos não negociam TLS 1.2: descarregue o executável da arquitetura da máquina noutra máquina e copie-o para o servidor.
+3. Numa consola `cmd` como administrador, confira-o: `certutil -hashfile <nome do executável> SHA256` tem de dar o sha256 que o ecrã mostra para essa versão.
+4. Na pasta do executável, cole o comando «Windows antigo» dessa versão.
 
 Antes do primeiro uso, confira o executável no VirusTotal, na coluna **VirusTotal** dos instaladores.
 
