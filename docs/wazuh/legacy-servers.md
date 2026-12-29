@@ -2,8 +2,8 @@
 
 O agente normal do SecVision não corre num Windows anterior ao Server 2016. Há dois caminhos:
 
-- **Windows 7, 8, 8.1 e Server 2008 R2, 2012 e 2012 R2 (64 bits):** o **agente legado**. O servidor entra na rede privada como os outros.
-- **Windows Server 2003 e Linux muito antigo:** uma **ponte**.
+- **Windows 7, 8, 8.1 e Server 2008 R2, 2012 e 2012 R2 (64 ou 32 bits):** o **agente legado**. O servidor entra na rede privada como os outros.
+- **Windows Server 2003, Windows XP e Linux muito antigo:** uma **ponte**.
 
 ```{video} 514-servidores-windows-antigos-pela-ponte
 ```
@@ -30,6 +30,12 @@ O agente normal é escrito em Go, e o Go deixou de suportar estes Windows na ver
 Antes do primeiro uso, confira o executável no VirusTotal, na coluna **VirusTotal** dos instaladores.
 
 Um servidor sem atualizações da Microsoft continua sem elas: a rede privada leva-o ao gestor, mas não o torna seguro.
+
+## Porque o Windows 2003 e o XP ficam com a ponte
+
+Foi experimentado num Windows Server 2003 R2. O Windows recusa o agente legado logo ao abrir: o programa declara que precisa do Windows 7, e o 2003 não passa daí. Numa cópia de ensaio sem essa declaração, o Windows chega a abrir o programa, mas falta-lhe uma função que só existe desde o Windows Vista e de que o próprio Go precisa para arrancar.
+
+A causa é a mesma do agente legado, mas mais funda. O Go deixou o Windows XP e o 2003 em 2018, e o cliente da rede privada nasceu depois disso: precisa de um Go moderno, e não há nenhum Go mantido que corra nestes sistemas. Fazer um só para o SecVision seria manter sozinho um compilador para um sistema que não recebe atualizações desde 2015. Isso trazia mais risco do que tira. O Windows XP é da mesma família do 2003, por isso o mesmo vale para ele. Para os dois, o caminho é a ponte, que já está provada.
 
 ## Porque não usam o comando único
 
