@@ -196,6 +196,30 @@ IOC > Whitelist: o aviso do honeypot sobre um endereço da casa.
    de exclusão e o que sai para cada plataforma.
    ```
 
+8. **Mude o modelo de IA, o nome falso ou a porta do SSH verdadeiro, sem reinstalar.** Em **Opções**,
+   a secção **Mudar a máquina do honeypot** mostra os três valores em vigor. Escolha o novo e carregue
+   em **Aplicar no honeypot**. O SecVision manda o pedido ao agente pela resposta ativa do Wazuh, e a
+   máquina valida-o, aplica-o e responde. O estado passa de **Enviado** a **Aplicado**, ou a **Falhou**
+   com o motivo.
+   - **O nome falso** é o que a shell falsa mostra a quem lá entra. Muda em segundos.
+   - **O modelo** tem de ser descarregado primeiro, e pode levar até meia hora. Se o download falhar, o
+     modelo de antes continua a responder.
+   - **A porta** tem um passo a mais. A máquina abre a nova ao lado da atual, e o estado fica **À espera
+     da sua confirmação**. Abra uma sessão SSH pela porta nova e, **sem a fechar**, carregue em **Já
+     entrei pela porta nova**. A máquina só fecha a porta antiga se vir essa sessão. Se ninguém
+     confirmar em 30 minutos, volta sozinha à porta de antes. **Cancelar** volta já.
+
+   Um honeypot instalado antes desta função responde **Sem resposta**. Nesse caso, descarregue o
+   instalador (botão em **Instalar um honeypot**) e corra-o na máquina com
+   `sudo bash secvision-honeypot-instalar.sh --aceitar-gestao`.
+
+   ```{figure} /_static/img/honeypots/mudar-maquina.jpg
+   :alt: Proteger > SOC > Honeypots > Opções > Mudar a máquina do honeypot: o modelo aplicado e a porta nova à espera de confirmação
+
+   Proteger > SOC > Honeypots > Opções > Mudar a máquina do honeypot: o modelo já aplicado e a mudança
+   de porta à espera da confirmação, com o aviso de que a máquina ainda não viu ninguém entrar pela nova.
+   ```
+
 ## Regras importantes e o porquê de existirem
 
 **O SecVision nunca instala nada sozinho.** Gera um comando que expira ao fim de uma hora, e o
@@ -206,6 +230,17 @@ de ser uma decisão de quem a administra, tomada passo a passo.
 **Uma máquina dedicada, nunca um servidor de produção.** O honeypot atrai ataques de propósito. Num
 servidor com dados reais, abria a porta a quem devia denunciar. Por isso o instalador recusa correr
 num gestor Wazuh e no servidor do SecVision.
+
+**Mudar a porta do SSH verdadeiro nunca o tranca fora.** A porta antiga só fecha quando a máquina vê
+uma sessão aberta pela nova, de alguém que entrou depois do pedido. Não chega carregar no botão. Sem
+essa prova, ao fim de 30 minutos volta tudo ao que era. É a mesma regra da instalação, agora sem
+ninguém ao terminal da máquina.
+
+**Um pedido de mudança é dados, nunca um comando.** A máquina aceita só as três mudanças declaradas,
+os modelos da lista e portas que não sejam de um protocolo do honeypot, e recusa o resto. Para os
+pedidos chegarem, o perfil de agente **Honeypot** deixa ligada a resposta ativa do Wazuh. Isso não
+abre a máquina ao gestor: os outros scripts de resposta ativa são apagados na instalação, e o do
+SecVision só faz estas três mudanças.
 
 **O SSH verdadeiro só sai da porta 22 depois de confirmar.** Os atacantes procuram SSH na 22. Para o
 SSH falso ficar lá, o verdadeiro passa para outra porta. O instalador põe-no a escutar nas duas e
