@@ -2,8 +2,8 @@
 
 O agente normal do SecVision não corre num Windows anterior ao Server 2016. Há dois caminhos:
 
-- **Windows 7, 8, 8.1 e Server 2008 R2, 2012 e 2012 R2 (64 ou 32 bits):** o **agente legado**. O servidor entra na rede privada como os outros.
-- **Windows Server 2003, Windows XP e Linux muito antigo:** uma **ponte**.
+- **Windows XP, Server 2003, 7, 8, 8.1 e Server 2008 R2, 2012 e 2012 R2:** o **agente legado**. O servidor entra na rede privada como os outros.
+- **Linux muito antigo e Windows 2000:** uma **ponte**.
 
 ```{video} 514-servidores-windows-antigos-pela-ponte
 ```
@@ -27,15 +27,24 @@ O agente normal é escrito em Go, e o Go deixou de suportar estes Windows na ver
 3. Numa consola `cmd` como administrador, confira-o: `certutil -hashfile <nome do executável> SHA256` tem de dar o sha256 que o ecrã mostra para essa versão.
 4. Na pasta do executável, cole o comando «Windows antigo» dessa versão.
 
+**Windows XP e Windows Server 2003.** Têm uma terceira versão, `secvision-agente-windows-legado-xp.exe`. É de 32 bits e serve também o 2003 de 64 bits. Instala-se da mesma maneira, com duas diferenças:
+
+- o XP e o 2003 não calculam o sha256 sozinhos, por isso confira-o na máquina onde descarregou o ficheiro, antes de o copiar;
+- o *whodata* e a evidência de processos do Wazuh não existem nestes Windows, porque precisam da auditoria que só chegou com o Vista. O instalador avisa disso.
+
 Antes do primeiro uso, confira o executável no VirusTotal, na coluna **VirusTotal** dos instaladores.
 
 Um servidor sem atualizações da Microsoft continua sem elas: a rede privada leva-o ao gestor, mas não o torna seguro.
 
-## Porque o Windows 2003 e o XP ficam com a ponte
+## Como o Windows 2003 e o XP passaram a ter agente
 
-Foi experimentado num Windows Server 2003 R2. O Windows recusa o agente legado logo ao abrir: o programa declara que precisa do Windows 7, e o 2003 não passa daí. Numa cópia de ensaio sem essa declaração, o Windows chega a abrir o programa, mas falta-lhe uma função que só existe desde o Windows Vista e de que o próprio Go precisa para arrancar.
+O Go deixou o Windows XP e o 2003 em 2018, e o cliente da rede privada nasceu depois disso. Num Windows Server 2003 R2, o Windows recusava logo o agente legado: o programa declara que precisa do Windows 7, e usa funções que só existem desde o Vista.
 
-A causa é a mesma do agente legado, mas mais funda. O Go deixou o Windows XP e o 2003 em 2018, e o cliente da rede privada nasceu depois disso: precisa de um Go moderno, e não há nenhum Go mantido que corra nestes sistemas. Fazer um só para o SecVision seria manter sozinho um compilador para um sistema que não recebe atualizações desde 2015. Isso trazia mais risco do que tira. O Windows XP é da mesma família do 2003, por isso o mesmo vale para ele. Para os dois, o caminho é a ponte, que já está provada.
+Por isso a versão XP/2003 é compilada com um **fork** do mesmo Go, feito para o SecVision a partir de um projeto público que já seguia este caminho. Cada alteração foi lida antes de entrar, e as que estavam erradas ficaram de fora. A regra é sempre a mesma: quando falta uma função do Vista, o programa usa a maneira antiga de fazer a mesma coisa.
+
+A prova foi feita no próprio servidor. Cada falha que apareceu foi medida e corrigida, até o 2003 entrar na rede privada como serviço e voltar sozinho depois de reiniciar. O agente Wazuh atual (4.14) instalou-se e ficou ligado ao gestor. As alterações ficam guardadas no código do SecVision, em texto revisto, com o porquê de cada uma. O manifesto do executável diz com que alterações foi feito.
+
+O Windows XP é da mesma família do 2003 e usa o mesmo executável. Ainda não foi experimentado num XP verdadeiro.
 
 ## Porque não usam o comando único
 
@@ -60,7 +69,9 @@ Uma **ponte** é uma máquina Linux da mesma rede, com o agente do SecVision em 
 |---|---|
 | Windows Server 2012 R2 | Provado pela ponte: o agente fica Active no gestor. |
 | Windows Server 2008 R2 | Provado pela ponte: o agente fica Active no gestor. |
-| Windows Server 2003 R2 | Ligado uma vez em laboratório; **uma segunda instalação de ensaio não ficou ligada** (o pacote deixou o endereço do gestor a `0.0.0.0`): por esclarecer. |
+| Windows Server 2003 R2 | Pela ponte: ligado uma vez em laboratório; **uma segunda instalação de ensaio não ficou ligada** (o pacote deixou o endereço do gestor a `0.0.0.0`): por esclarecer. |
+| Windows Server 2003 R2 (32 bits) | Provado com o **agente legado XP/2003**: entra na rede privada, o agente Wazuh 4.14 fica Active no gestor e volta sozinho depois de reiniciar. |
+| Windows Server 2008 R2 e 2012 R2 | Provados com o **agente legado**: o agente Wazuh 4.14 fica Active no gestor. |
 
 ## Limites
 
