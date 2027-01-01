@@ -100,8 +100,8 @@ Gestão**. É sempre uma pessoa que decide, porque corta mesmo a rede interna.
 
 ## Vídeo
 
-O vídeo foi gravado com a versão anterior, que só tratava o ataque NemesIIS. A explicação do problema do
-*proxy* e das duas camadas continua certa, mas o ecrã mudou: siga os passos desta página.
+O vídeo cria uma resposta ativa, aplica-a no Wazuh e ataca um servidor por SSH: o atacante de fora é
+cortado, e uma máquina da casa, com o mesmo comportamento, é poupada.
 
 ```{video} 527-resposta-ativa-duas-camadas
 ```

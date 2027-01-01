@@ -4788,94 +4788,134 @@
   ]
  },
  "527-resposta-ativa-duas-camadas": {
-  "titulo": "Resposta Ativa — detetar e parar sem cortar a rede",
+  "titulo": "Resposta Ativa — parar o ataque, e não só vê-lo",
   "pagina": "wazuh/active-response",
   "grupo": "Formação E — Wazuh",
-  "duracao": 891.4,
-  "resumo": "Detetar um ataque não é pará-lo, e parar à toada errada corta a rede. A Resposta Ativa do SecVision bloqueia em duas camadas — o host (netsh) e a rede (Vigia Web) — e nenhuma toca num endereço interno, no proxy reverso ou na whitelist. Tudo mostrado ao vivo no ecrã, e provado no gestor: um ataque interno não se bloqueia, um externo sim.",
+  "duracao": 683.4,
+  "resumo": "Um alerta diz que alguém está a atacar, mas não o impede. Criamos uma resposta ativa no SecVision, aplicamo-la no Wazuh e atacamos um servidor por SSH: o atacante é cortado no servidor e na rede toda, e uma máquina da casa, com o mesmo comportamento, é poupada. Com a regra de exceção, a whitelist, a lista de emergência e o diagnóstico.",
   "capitulos": [
    {
     "t": 0.0,
     "titulo": "O problema"
    },
    {
-    "t": 49.26,
+    "t": 31.82,
     "titulo": "O problema"
    },
    {
-    "t": 119.65,
+    "t": 72.35,
     "titulo": "A solução"
    },
    {
-    "t": 169.95,
+    "t": 100.26,
     "titulo": "O ecrã"
    },
    {
-    "t": 198.09,
+    "t": 117.54,
     "titulo": "O ecrã"
    },
    {
-    "t": 234.58,
+    "t": 133.54,
     "titulo": "O ecrã"
    },
    {
-    "t": 269.82,
-    "titulo": "O host"
+    "t": 159.66,
+    "titulo": "Criar"
    },
    {
-    "t": 311.45,
-    "titulo": "No gestor"
+    "t": 177.97,
+    "titulo": "Criar"
    },
    {
-    "t": 376.24,
-    "titulo": "No gestor"
+    "t": 209.01,
+    "titulo": "Criar"
+   },
+   {
+    "t": 230.32,
+    "titulo": "Aplicar"
+   },
+   {
+    "t": 267.34,
+    "titulo": "Aplicar"
+   },
+   {
+    "t": 277.32,
+    "titulo": "O que foi escrito"
+   },
+   {
+    "t": 317.59,
+    "titulo": "O que foi escrito"
+   },
+   {
+    "t": 341.59,
+    "titulo": "O ataque"
+   },
+   {
+    "t": 369.94,
+    "titulo": "O ataque"
+   },
+   {
+    "t": 384.51,
+    "titulo": "O ataque"
+   },
+   {
+    "t": 405.57,
+    "titulo": "O ataque"
    },
    {
     "t": 423.61,
-    "titulo": "A prova"
+    "titulo": "O interno"
    },
    {
-    "t": 490.26,
-    "titulo": "A prova"
+    "t": 436.77,
+    "titulo": "O interno"
    },
    {
-    "t": 548.3,
-    "titulo": "A lista-segura"
+    "t": 457.28,
+    "titulo": "O rasto"
    },
    {
-    "t": 589.81,
-    "titulo": "A rede"
+    "t": 472.18,
+    "titulo": "O rasto"
    },
    {
-    "t": 630.42,
-    "titulo": "A rede"
+    "t": 494.71,
+    "titulo": "O rasto"
    },
    {
-    "t": 660.85,
-    "titulo": "A rede"
-   },
-   {
-    "t": 695.06,
-    "titulo": "A rede"
-   },
-   {
-    "t": 719.77,
+    "t": 509.97,
     "titulo": "A whitelist"
    },
    {
-    "t": 755.23,
+    "t": 527.01,
+    "titulo": "A emergência"
+   },
+   {
+    "t": 544.74,
+    "titulo": "Uma regra sua"
+   },
+   {
+    "t": 564.92,
+    "titulo": "Uma regra sua"
+   },
+   {
+    "t": 580.06,
+    "titulo": "Uma regra sua"
+   },
+   {
+    "t": 597.91,
     "titulo": "O diagnóstico"
    },
    {
-    "t": 788.74,
-    "titulo": "A emergência"
+    "t": 615.74,
+    "titulo": "O diagnóstico"
    },
    {
-    "t": 827.39,
-    "titulo": "A emergência"
+    "t": 640.1,
+    "titulo": "Desligar"
    },
    {
-    "t": 852.2,
+    "t": 659.1,
     "titulo": "Em resumo"
    }
   ]

@@ -849,8 +849,9 @@
     "legendas": "gravadas"
   },
   "527-resposta-ativa-duas-camadas": {
-    "titulo": "SecVision — Resposta Ativa — detetar e parar sem cortar a rede",
-    "youtube": "myvYLD8vwZs",
+    "titulo": "SecVision — Resposta Ativa — parar o ataque, e não só vê-lo",
+    "substitui": "myvYLD8vwZs",
+    "youtube": "RMeJja3bdKQ",
     "privacidade": "unlisted",
     "legendas": "gravadas"
   }
