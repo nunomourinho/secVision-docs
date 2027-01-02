@@ -74,6 +74,11 @@ Em **Diagnóstico por agente**, carregue em **Correr diagnóstico**. Para cada s
 resposta bloqueia no servidor, na rede, nas duas ou em nenhuma, e porquê. Se um agente tiver a
 resposta ativa desligada, veja [Reparar e atualizar agentes](repair-and-update-agents.md).
 
+**Windows Server 2003 e Windows XP.** Nestes sistemas o agente tem de preparar a máquina, e fá-lo ao
+instalar: acerta o registo do IIS, para o Wazuh o conseguir ler, e monta a política que bloqueia os
+atacantes. Se o diagnóstico disser **Por preparar**, reinstale o agente por cima, com a versão 0.6.8 ou
+mais recente. Sem isso, o Wazuh regista o bloqueio e o atacante continua a passar.
+
 As **Execuções recentes** mostram quem fez disparar cada resposta. «Poupado» quer dizer que o endereço
 é da casa: ficou o alerta, e não se bloqueou.
 
