@@ -12,8 +12,9 @@ continua a tentar. Com uma resposta ativa, o endereço dele fica bloqueado antes
 Bloquear sem cuidado também faz estragos. Muitos servidores estão atrás de um *proxy* reverso, uma
 máquina que recebe os pedidos de fora e os encaminha para dentro. O servidor vê todos os pedidos a
 chegar com o endereço do *proxy*. Se bloqueasse esse endereço, cortava o acesso a toda a gente por
-causa de um só atacante. Por isso o SecVision nunca bloqueia endereços internos, *proxies* declarados
-nem os da *whitelist*.
+causa de um só atacante. Por isso o SecVision nunca bloqueia sozinho endereços internos, *proxies*
+declarados nem os da *whitelist*. Esses, só uma pessoa os bloqueia, na
+[lista de emergência](#a-lista-de-emergência-bloquear-uma-máquina-da-casa).
 
 ## Como funciona na prática
 
@@ -76,6 +77,47 @@ resposta ativa desligada, veja [Reparar e atualizar agentes](repair-and-update-a
 As **Execuções recentes** mostram quem fez disparar cada resposta. «Poupado» quer dizer que o endereço
 é da casa: ficou o alerta, e não se bloqueou.
 
+## A lista de emergência: bloquear uma máquina da casa
+
+O computador `10.20.1.12`, na sala 3, apanhou um programa malicioso e está a adivinhar contas no
+servidor ao lado. As respostas ativas poupam-no, porque é da casa. Para o travar, uma pessoa põe-no na
+lista de emergência, e ele fica bloqueado na rede **e** na *firewall* de cada servidor.
+
+### Passo a passo
+
+1. **Pôr na lista.** Em **Detetar › IOC › Importar**, no cartão **Bloqueio de Emergência**, escreva a
+   razão e o endereço, por exemplo `10.20.1.12,bloquear`.
+2. **Escolher os servidores.** **Bloquear também na firewall de cada servidor** já vem ligado. Pode
+   deixar **Todos os servidores** ou escolher **Só alguns**.
+3. **Ler os avisos.** Se o endereço estiver no catálogo, na *whitelist* ou for um *proxy*, o SecVision
+   diz o que deixa de funcionar e pede que confirme.
+4. **Confirmar.** Em **Gestão**, por baixo do endereço, «Servidores: 12 de 14» diz quantos aceitaram o
+   pedido. Carregue nessa etiqueta para ver os que faltam, e porquê.
+5. **Desfazer.** Resolvido o problema, carregue no **X** da linha, ou apague-a. Os servidores soltam o
+   endereço sozinhos, em 15 minutos no máximo.
+
+O cartão **Lista de emergência nos servidores**, em **Proteger › SOC › Resposta Ativa**, mostra todos os
+endereços e o estado de cada um. Na primeira vez é preciso carregar em **Aplicar no gestor**. Daí em
+diante a lista muda sem reiniciar nada.
+
+### O que precisa de saber
+
+- **Corta em dois sítios, e fazem falta os dois.** A *firewall* da rede só vê o que passa de uma rede
+  para outra. Entre duas máquinas da mesma rede, só a *firewall* do próprio servidor as pode separar.
+- **Não espera por um ataque.** O pedido segue logo. E se a máquina atacar um servidor que tenha perdido
+  o bloqueio, uma regra à parte volta a fechá-lo.
+- **Cada bloqueio dura 15 minutos e renova-se sozinho.** Assim nenhum servidor fica com um bloqueio
+  esquecido. O reverso: se o SecVision ou o gestor Wazuh pararem mais tempo do que isso, o bloqueio nos
+  servidores cai, e volta quando eles voltarem.
+- **Há endereços que os servidores recusam sempre bloquear:** o do gestor Wazuh, o do SecVision, o da
+  entrada da VPN e o da própria máquina. Bloqueá-los cortava o controlo dos servidores. Ficam só na rede.
+- **Uma gama, como `10.20.4.0/24`, bloqueia-se em cada servidor à primeira deteção.** O pedido imediato
+  só aceita um endereço de cada vez.
+- **«Aceitou» não é «bloqueou».** O servidor confirma que recebeu o pedido. Um Linux sem `iptables`
+  aceita-o e não tem com que bloquear.
+- **O que já estava na emergência antes desta versão fica «por decidir».** Continua bloqueado na rede, e
+  nenhum servidor o corta até alguém confirmar. O cartão propõe-os.
+
 ## Regras importantes, e porque existem
 
 - **Nada se liga sem prova.** O SecVision passa a linha de exemplo pelo Wazuh antes de gravar, sem
@@ -95,13 +137,16 @@ As **Execuções recentes** mostram quem fez disparar cada resposta. «Poupado»
 - **As respostas que outra pessoa escreveu no Wazuh não se alteram.** Aparecem à parte, com um aviso
   se puderem cortar a rede interna.
 
-Para bloquear à força um endereço interno, existe a **lista de emergência**, em **Detetar › IOC ›
-Gestão**. É sempre uma pessoa que decide, porque corta mesmo a rede interna.
+## Vídeos
 
-## Vídeo
-
-O vídeo cria uma resposta ativa, aplica-a no Wazuh e ataca um servidor por SSH: o atacante de fora é
+O primeiro vídeo cria uma resposta ativa, aplica-a no Wazuh e ataca um servidor por SSH: o atacante de fora é
 cortado, e uma máquina da casa, com o mesmo comportamento, é poupada.
 
 ```{video} 527-resposta-ativa-duas-camadas
+```
+
+O segundo começa onde o primeiro acaba: uma máquina da casa está mesmo comprometida, e a lista de
+emergência corta-a, na rede do servidor e vinda de outra rede.
+
+```{video} 528-lista-de-emergencia
 ```

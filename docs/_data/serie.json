@@ -4920,6 +4920,103 @@
    }
   ]
  },
+ "528-lista-de-emergencia": {
+  "titulo": "A lista de emergência — bloquear uma máquina da casa",
+  "pagina": "wazuh/active-response",
+  "grupo": "Formação E — Wazuh",
+  "duracao": 459.6,
+  "resumo": "Um computador da casa apanhou um programa malicioso e ataca o servidor ao lado. As respostas ativas poupam-no, porque é interno. Uma pessoa põe-no na lista de emergência, e vê-se o corte: na mesma rede fecha-se a firewall do servidor, e noutra rede trava-o a da organização. O posto do lado continua a trabalhar, e no fim o acesso volta.",
+  "capitulos": [
+   {
+    "t": 0.0,
+    "titulo": "O problema"
+   },
+   {
+    "t": 27.45,
+    "titulo": "A solução"
+   },
+   {
+    "t": 55.51,
+    "titulo": "O ataque"
+   },
+   {
+    "t": 86.09,
+    "titulo": "O ataque"
+   },
+   {
+    "t": 97.81,
+    "titulo": "O ataque"
+   },
+   {
+    "t": 120.85,
+    "titulo": "A decisão"
+   },
+   {
+    "t": 136.97,
+    "titulo": "A decisão"
+   },
+   {
+    "t": 152.49,
+    "titulo": "A decisão"
+   },
+   {
+    "t": 174.81,
+    "titulo": "A decisão"
+   },
+   {
+    "t": 192.83,
+    "titulo": "A decisão"
+   },
+   {
+    "t": 202.62,
+    "titulo": "A decisão"
+   },
+   {
+    "t": 222.91,
+    "titulo": "Na mesma rede"
+   },
+   {
+    "t": 244.95,
+    "titulo": "Na mesma rede"
+   },
+   {
+    "t": 266.7,
+    "titulo": "Noutra rede"
+   },
+   {
+    "t": 286.18,
+    "titulo": "Noutra rede"
+   },
+   {
+    "t": 302.17,
+    "titulo": "Noutra rede"
+   },
+   {
+    "t": 317.79,
+    "titulo": "Noutra rede"
+   },
+   {
+    "t": 338.93,
+    "titulo": "E se atacar"
+   },
+   {
+    "t": 369.71,
+    "titulo": "Voltar atrás"
+   },
+   {
+    "t": 388.02,
+    "titulo": "Voltar atrás"
+   },
+   {
+    "t": 408.2,
+    "titulo": "Voltar atrás"
+   },
+   {
+    "t": 432.13,
+    "titulo": "Em resumo"
+   }
+  ]
+ },
  "516-o-mapa-da-politica": {
   "titulo": "A política da rede privada, em mapa",
   "pagina": "wazuh/policy-map",

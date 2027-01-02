@@ -71,6 +71,7 @@ O **Bloqueio de Emergência**, no mesmo separador.
 
 1. **Bloqueio de Emergência:** Destinado a incidentes em curso, como um C2 confirmado.
 2. **Indicadores de emergência:** Registados como **permanentes**, sem validade, até ao desbloqueio manual.
+3. **Bloquear também na firewall de cada servidor:** Corta o endereço dentro da própria rede, mesmo que seja interno. Veja [a lista de emergência](../../wazuh/active-response.md#a-lista-de-emergência-bloquear-uma-máquina-da-casa).
 
 ## Gestão
 
